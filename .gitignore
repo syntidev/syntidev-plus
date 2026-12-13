@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# grafo de graphify (se regenera con: graphify update .)
+graphify-out/

@@ -20,11 +20,12 @@ const whatsapp = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(c
     </summary>
     <nav class="menu__panel" aria-label="Principal">
       {nav.enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
+      <a href={whatsapp}>{nav.secundario}</a>
     </nav>
   </details>
   <div class="cab__botones">
-    <a class="boton boton--claro" href={whatsapp}>{nav.secundario}</a>
-    <a class="boton boton--noche" href="#contacto">{nav.cta}</a>
+    <a class="boton boton--claro cab__secundario" href={whatsapp}>{nav.secundario}</a>
+    <a class="boton boton--noche" href="/#contacto">{nav.cta}</a>
   </div>
 </header>
 
@@ -77,12 +78,17 @@ const whatsapp = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(c
   .menu__panel a { display: flex; align-items: center; min-height: var(--toque); padding-inline: var(--s-3); text-decoration: none; }
 
   @media (max-width: 1099px) {
-    .cab__nav { display: none; }
+    .cab__nav, .cab__secundario { display: none; }
     .menu { display: block; order: 1; }
     .marca { margin-right: auto; }
   }
+  /* una sola fila: logo, CTA compacto, menú */
   @media (max-width: 759px) {
-    .cab { --cab-pad-x: var(--s-5); row-gap: var(--s-3); }
-    .cab__botones { order: 2; width: 100%; }
+    .cab { --cab-pad-x: var(--s-5); --cab-pad-y: var(--cab-pad-y-movil); --pad-boton: var(--pad-boton-compacto); flex-wrap: nowrap; gap: var(--s-2); }
+  }
+  /* en 320px no cabe la palabra: queda el isotipo, con el nombre para lectores de pantalla */
+  @media (max-width: 374px) {
+    .cab { --cab-pad-x: var(--s-4); }
+    .marca__txt { position: absolute; clip-path: inset(50%); white-space: nowrap; }
   }
 </style>

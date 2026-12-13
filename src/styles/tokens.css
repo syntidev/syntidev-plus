@@ -6,8 +6,7 @@
   --hundido:      #F4F6F7;  /* paneles internos */
   --superficie:   #FFFFFF;  /* hojas y tarjetas */
   --tinta:        #1C262C;  /* texto principal */
-  --texto-suave:  #6A757B;  /* texto secundario */
-  --texto-tenue:  #9AA5AA;  /* pie legal (referencia) */
+  --texto-suave:  #5F6B71;  /* texto secundario */
   --marca-agua:   #E7EBEC;  /* palabra gigante del pie */
   --caribe:       #0B5D7A;  /* estructura, enlaces, acción secundaria */
   --caribe-claro: #2E8BA8;  /* degradados, pulsos, flechas */
@@ -73,6 +72,8 @@
   --fs-marca: 20px;
   --tracking-marca: -.02em;
   --z-menu: 10;
+  --cab-pad-y-movil: 12px;
+  --pad-boton-compacto: 14px;
 
   /* Pie */
   --pie-iso-caja: 52px;
