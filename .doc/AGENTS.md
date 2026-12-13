@@ -45,6 +45,10 @@ Leer .doc/BRAND_OLA.md (CLI-B y CLI-D obligatorio)
 | CLI-C | `/instinct-status` `/code-review` `/security-review` `/web-quality-audit` `/core-web-vitals` `/accessibility` → agentes `typescript-reviewer`, `security-reviewer` |
 | CLI-D | `/instinct-status` `/e2e-testing` `/impeccable craft` `/frontend-design` → agente `e2e-runner` |
 
+## Ramas: nombres
+
+Nombres de rama en ASCII, sin tildes ni ñ (`diseno/v3`, `chore/maquinaria`). La rama `diseño/hallmark` (local y remota) viola esta regla; **su limpieza queda pendiente de Carlos**. Ningún agente la borra.
+
 ## Regla del Policía — certificación por fase
 
 Ninguna fase arranca sin que la anterior esté certificada. Criterio de certificación:

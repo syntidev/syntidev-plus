@@ -1,21 +1,30 @@
 # SYSTEM_MAP.md — syntidev-plus
 # Árbitro único del estado real. Se actualiza al cerrar cada fase.
-# Última actualización: 2026-11-19 (tarde) · Fase actual: F1 en producción
+# Última actualización: 2026-12-13 · Fase actual: F1 en producción (v2); v3 en rama
 
 ---
 
 ## Estado
 
-- Repo: `github.com/syntidev/syntidev-plus` · rama `main` · commit inicial 7104015 (solo README)
-- Local: `C:\laragon\www\syntidev-plus` — creada, git inicializado
-- **synti.dev EN PRODUCCIÓN desde el VPS (2026-11-19):** PM2 `syntidev` en 127.0.0.1:3005, Nginx vhost `synti.dev` + `www`, Let's Encrypt (vence 2027-02-17, renovación automática). Cloudflare en DNS only.
-- Staging: `nuevo.synti.dev` (mismo proceso, Nginx con X-Robots-Tag noindex).
-- Sitio viejo: sigue en Hostinger (82.198.236.90) como respaldo. Rollback = devolver el A de synti.dev en Cloudflare a esa IP. Borrar solo tras unos días estable.
-- Deploy: `/var/www/syntidev/deploy.sh` (pendiente de su primera ejecución real).
-- Puerto VPS: **3005** (libre, verificado 2026-11-19), solo 127.0.0.1
-- Staging: `nuevo.synti.dev` → VPS
-- DB: MySQL 8.0 del VPS (no MariaDB) · base `syntidev` · usuario `syntidev_app`
-- F0 local: certificada y aprobada ("LISTO F0") · pendiente: deploy esqueleto en staging
+> Borrador CLI-A (M0, 2026-12-13) para que Carlos lo apruebe. Cada línea dice cómo se comprobó.
+
+**Git** (`git log`, `git branch -a`)
+- Repo: `github.com/syntidev/syntidev-plus`. El último cambio de código del sitio en `origin/main` es `e044c8a` (2026-11-24).
+- `diseno/v3` = `d70c9dc`, sin merge. Hechos V3-0 a V3-3.
+- `chore/maquinaria` (M0): fusionada en `main`, sin deploy.
+
+**Producción** (`curl`, 2026-12-13)
+- https://synti.dev responde 200 y sirve la **v2**: su `index.html` es idéntico byte a byte al compilado de `origin/main` (archivo del 2026-11-24). v3 **no** está publicada.
+- https://nuevo.synti.dev responde 200 con `X-Robots-Tag: noindex, nofollow`.
+
+**Deploy**
+- `scripts/deploy.sh` (en el repo desde M0) **nunca se ha ejecutado en el VPS**. Probado solo en simulación local.
+- [POR CONFIRMAR CARLOS] Si el `/var/www/syntidev/deploy.sh` antiguo del VPS llegó a ejecutarse, y con qué comandos se publicó la v2.
+- [POR CONFIRMAR CARLOS] PM2 `syntidev` en `127.0.0.1:3005`, vhost de Nginx, certificado Let's Encrypt (vence 2027-02-17) y Cloudflare en DNS only: anotado el 2026-11-19, sin reverificar (no hubo acceso al VPS).
+- [POR CONFIRMAR CARLOS] Sitio viejo en Hostinger (82.198.236.90) como respaldo: rollback devolviendo el registro A de synti.dev a esa IP.
+
+**Base de datos**
+- Aún no hay esquema Prisma en el repo (`prisma/` solo tiene `.gitkeep`). Prevista: MySQL 8.0 del VPS, base `syntidev`, usuario `syntidev_app`.
 
 ## Regla del Policía
 
@@ -51,7 +60,7 @@ Auditoría CLI-C, Playwright completo, Lighthouse, SEO (sitemap, OG, schema Orga
 ## Pendientes operativos
 
 - Reactivar proxy de Cloudflare con SSL Full (strict)
-- Primera ejecución real de deploy.sh
+- Primera ejecución real de `scripts/deploy.sh` en el VPS (tras el merge de `chore/maquinaria`)
 - finca.synti.dev (HTML estático) sigue en Hostinger vía comodín: migrar al VPS antes de dar de baja Hostinger
 - Certificados vencidos ajenos en el VPS (lleva.app-0001, ordena.menu, socialia, syntiweb.com-0001)
 - F2: la esponja debe leer la IP real desde CF-Connecting-IP cuando el proxy esté activo

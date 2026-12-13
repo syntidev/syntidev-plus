@@ -29,5 +29,21 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+# datos reales de clientes y capturas sueltas: nunca al repo
+*confidencial*
+.doc/screencapture-*
+.doc/Captura de pantalla*
+*.zip
+
+# deploy (estado local del VPS)
+.deploy*
+dist-build/
+dist-prev/
+
+# pruebas
+test-results/
+playwright-report/
+tests/capturas/
+
 # grafo de graphify (se regenera con: graphify update .)
 graphify-out/
