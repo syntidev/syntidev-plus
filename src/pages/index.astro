@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Header from '../components/sections/Header.astro';
+import Footer from '../components/sections/Footer.astro';
+/* v3: las secciones vuelven una por fase (orden de .doc/DESIGN_V3.md §1)
 import Trazo from '../components/ui/Trazo.astro';
 import Transformacion from '../components/ui/Transformacion.astro';
-import Header from '../components/sections/Header.astro';
 import Hero from '../components/sections/Hero.astro';
 import Quien from '../components/sections/Quien.astro';
 import Como from '../components/sections/Como.astro';
@@ -11,20 +13,26 @@ import Escalera from '../components/sections/Escalera.astro';
 import Casos from '../components/sections/Casos.astro';
 import Principio from '../components/sections/Principio.astro';
 import Contacto from '../components/sections/Contacto.astro';
+*/
 ---
 
 <Base>
-  <Trazo />
   <Header />
   <main>
-    <Hero />
-    <Transformacion />
-    <Quien />
-    <Como />
-    <Cuaderno />
-    <Escalera />
-    <Casos />
-    <Principio />
-    <Contacto />
+    {/*
+      Orden nuevo (DESIGN_V3 §1):
+       1. <Hero />            reescribir
+       2. <Escuchamos />      nuevo
+       3. <Transformacion />  nuevo en sections/ (reemplaza ui/Transformacion)
+       4. <Escalera />        reescribir
+       5. <Piezas />          reescribir + components/emu/
+       6. <Como />            reescribir
+       7. <Casos />           reescribir
+       8. <Cuaderno />        reescribir
+       9. <Quien />           reescribir
+      10. <Principio />       reescribir
+      11. <Contacto />        reescribir (quitar su pie interno: ahora es <Footer />)
+    */}
   </main>
+  <Footer />
 </Base>

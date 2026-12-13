@@ -1,0 +1,69 @@
+---
+import site from '../../content/site.json';
+import Isotipo from '../ui/Isotipo.astro';
+
+const { footer } = site;
+---
+
+<footer class="pie">
+  <div class="pie__iso"><Isotipo /></div>
+  <p class="pie__hecho">{footer.hecho}</p>
+  <div class="pie__legal">
+    <span>{footer.izquierda}</span>
+    <nav aria-label="Legal">
+      {footer.legal.map((e, i) => (
+        <>
+          {i > 0 && <span>{footer.union}</span>}
+          <a href={e.href}>{e.texto}</a>
+        </>
+      ))}
+    </nav>
+  </div>
+  <p class="pie__palabra" aria-hidden="true">{footer.palabra}</p>
+</footer>
+
+<style>
+  .pie { padding: var(--s-5) var(--s-5) 0; text-align: center; }
+  .pie__iso {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pie-iso-caja);
+    height: var(--pie-iso-caja);
+    border-radius: var(--pie-iso-radio);
+    background: var(--superficie);
+    box-shadow: var(--e-tarjeta);
+  }
+  .pie__hecho { margin-top: var(--s-3); font-size: var(--fs-meta); color: var(--texto-suave); }
+  .pie__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--s-5);
+    max-width: var(--pie-ancho-legal);
+    margin: var(--pie-sep) auto 0;
+    padding-top: var(--pie-pad-legal);
+    border-top: var(--linea-puntos);
+    font-size: var(--fs-meta-chica);
+    color: var(--texto-tenue);
+  }
+  .pie__legal nav { display: flex; align-items: center; gap: var(--s-1); }
+  .pie__legal a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); color: inherit; text-decoration: none; }
+  .pie__legal a ~ a { text-transform: lowercase; }
+  .pie__legal a:hover { color: var(--caribe); }
+  @media (max-width: 759px) {
+    .pie__legal { justify-content: center; }
+  }
+  .pie__palabra {
+    margin-top: var(--s-3);
+    font-size: var(--fs-palabra);
+    font-weight: var(--peso-fuerte);
+    letter-spacing: var(--tracking-palabra);
+    line-height: .8;
+    white-space: nowrap;
+    color: var(--marca-agua);
+    -webkit-mask-image: linear-gradient(#000 40%, transparent 95%);
+            mask-image: linear-gradient(#000 40%, transparent 95%);
+  }
+</style>

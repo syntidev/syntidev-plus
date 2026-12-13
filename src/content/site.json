@@ -9,29 +9,18 @@
     "fundador": "Carlos Bolívar"
   },
   "nav": {
+    "marca": "SYNTI",
+    "marcaSufijo": "dev",
+    "menu": "Menú",
     "enlaces": [
-      {
-        "texto": "Quién está detrás",
-        "href": "#quien"
-      },
-      {
-        "texto": "Cómo trabajamos",
-        "href": "#como"
-      },
-      {
-        "texto": "Cuaderno de campo",
-        "href": "#cuaderno"
-      },
-      {
-        "texto": "Por dónde empezar",
-        "href": "#escalera"
-      },
-      {
-        "texto": "Casos",
-        "href": "#casos"
-      }
+      { "texto": "El problema", "href": "#problema" },
+      { "texto": "Soluciones", "href": "#soluciones" },
+      { "texto": "Casos", "href": "#casos" },
+      { "texto": "Cuaderno", "href": "#cuaderno" },
+      { "texto": "Quién está detrás", "href": "#quien" }
     ],
-    "cta": "Conversemos"
+    "secundario": "Escríbenos",
+    "cta": "Cuéntanos tu caso"
   },
   "hero": {
     "lineas": [
@@ -317,7 +306,10 @@
     "whatsappMensaje": "Hola, vengo de synti.dev y quiero contarles mi caso."
   },
   "footer": {
-    "izquierda": "© 2026 SYNTIdev · Fundado por Carlos Bolívar",
+    "hecho": "Hecho en Margarita por SYNTIdev",
+    "palabra": "SYNTIdev",
+    "union": "y",
+    "izquierda": "© 2026 SYNTIdev. Fundado por Carlos Bolívar.",
     "legal": [
       { "texto": "Privacidad", "href": "/privacidad" },
       { "texto": "Términos", "href": "/terminos" }

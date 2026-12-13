@@ -1,18 +1,42 @@
-/* Tokens de BRAND_OLA.md §3 (color), §4 (tipografía) y §5 (movimiento). Valores exactos. */
+/* Tokens v3 «Estudio» — .doc/DESIGN_V3.md §2 y .doc/diseno-v3/D2-referencia.html */
 :root {
-  /* Color — "Caribe al mediodía" */
-  --arena:        #F6F1E7;  /* fondo principal */
-  --arena-2:      #ECE4D4;  /* superficies secundarias */
-  --espuma:       #FBF8F2;  /* superficies elevadas, tarjetas */
-  --tinta:        #14212B;  /* texto principal */
-  --grafito:      #55606A;  /* texto secundario */
-  --linea:        #DCD3C1;  /* trazos de 1px */
-  --caribe:       #0B5D7A;  /* color de marca */
-  --caribe-claro: #2E8BA8;  /* hovers, estados */
-  --mar-noche:    #0E2F3D;  /* bandas oscuras (caso, contacto, pie) */
-  --coral:        #C9442A;  /* SOLO acciones principales */
-  --coral-hondo:  #A93720;  /* hover del coral */
-  --sol:          #E9B44C;  /* destello mínimo: 1 detalle por pantalla como máximo */
+  /* Color */
+  --fondo:        #F5F6F6;  /* fondo general */
+  --bandeja:      #ECEFF0;  /* bandejas que agrupan tarjetas */
+  --hundido:      #F4F6F7;  /* paneles internos */
+  --superficie:   #FFFFFF;  /* hojas y tarjetas */
+  --tinta:        #1C262C;  /* texto principal */
+  --texto-suave:  #6A757B;  /* texto secundario */
+  --texto-tenue:  #9AA5AA;  /* pie legal (referencia) */
+  --marca-agua:   #E7EBEC;  /* palabra gigante del pie */
+  --caribe:       #0B5D7A;  /* estructura, enlaces, acción secundaria */
+  --caribe-claro: #2E8BA8;  /* degradados, pulsos, flechas */
+  --sol:          #E9B44C;  /* la pieza */
+  --noche:        #0E2A3A;  /* botón principal, hojas oscuras */
+  --linea:        #C8D2D6;  /* punteados y separadores */
+  --ok:           #2E9E6A;
+  --demo:         #2E8BA8;
+  --privado:      #7A858A;
+  --desarrollo:   #E9B44C;
+
+  /* Elevación: una sola luz; borde de 1px incluido en la sombra */
+  --e-tarjeta: 0 0 0 1px rgba(14,42,58,.10), 0 1px 2px rgba(14,42,58,.06), 0 3px 6px -2px rgba(14,42,58,.06), 0 12px 24px -12px rgba(14,42,58,.14), 0 1px 0 rgba(255,255,255,.9) inset;
+  --e-hover:   0 0 0 1px rgba(11,93,122,.28), 0 2px 4px rgba(14,42,58,.06), 0 22px 40px -16px rgba(14,42,58,.26), 0 1px 0 rgba(255,255,255,.9) inset;
+  --e-objeto:  0 0 0 1px rgba(14,42,58,.05), 0 2px 4px rgba(14,42,58,.05), 0 24px 48px -20px rgba(14,42,58,.18);
+  --e-accion:  0 0 0 1.5px var(--caribe-claro), 0 6px 16px -6px rgba(11,93,122,.6);
+
+  /* Radios por jerarquía */
+  --r-pieza: 14px;  --r-tarjeta: 20px;  --r-panel: 26px;  --r-hoja: 40px;  --r-pill: 999px;
+
+  /* Tipografía: Geist, única familia del sitio */
+  --fuente: 'Geist', system-ui, sans-serif;
+  --fs-h1: 68px;  --fs-h2: 50px;  --fs-h3: clamp(19px, 1.8vw, 24px);
+  --fs-texto: 16px;  --fs-meta: 14px;  --fs-meta-chica: 13px;
+  --peso-titulo: 500;  --peso-medio: 500;  --peso-fuerte: 600;
+  --tracking-h1: -.035em;  --tracking-titulo: -.03em;
+  --texto-base: var(--fs-texto);
+  --texto-interlinea: 1.55;
+  --interlinea-titulo: 1.06;
 
   /* Movimiento — "la ola" */
   --ola-suave:   cubic-bezier(.22, .61, .36, 1);  /* entradas */
@@ -22,60 +46,79 @@
   --t-lento:     900ms;  /* revelados grandes */
   --t-marea:     24s;    /* ciclos ambientales (olas del hero) */
 
-  /* Tipografía — BRAND_OLA §4 */
-  --fuente-titulo: 'Source Serif 4', Georgia, serif;
-  --fuente-texto:  'IBM Plex Sans', system-ui, sans-serif;
-  --fuente-mono:   'IBM Plex Mono', ui-monospace, monospace;
-  --texto-base:    17px;
-  --texto-interlinea: 1.6;
 }
 
-/* ── Ampliación F1 (estructura) ───────────────────────────── */
-:root {
-  /* Color derivado para superficies oscuras */
-  --sobre-oscuro:       #F6F1E7;  /* = arena, texto sobre mar-noche */
-  --sobre-oscuro-suave: #9FC3D1;  /* texto secundario sobre mar-noche */
-  --linea-oscura:       #244A5A;  /* trazos sobre mar-noche */
-  --blanco:             #FFFFFF;  /* texto sobre coral */
+@media (max-width: 1099px) { :root { --fs-h1: 56px; --fs-h2: 40px; } }
+@media (max-width: 759px)  { :root { --fs-h1: 44px; --fs-h2: 34px; } }
 
+/* ── Estructura y piezas compartidas ──────────────────────── */
+:root {
   /* Espaciado */
   --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
 
-  /* Escala tipográfica */
-  --fs-eti:  12px;
-  --fs-peq:  15px;
-  --fs-cita: clamp(20px, 2.2vw, 24px);
-  --fs-h3:   clamp(19px, 1.8vw, 22px);
-  --fs-h2:   clamp(30px, 4.2vw, 46px);
-  --fs-h1:   clamp(42px, 6.4vw, 78px);
-  --fs-num:  clamp(28px, 3vw, 36px);
+  /* Botones en pastilla */
+  --toque: 48px;
+  --toque-compacto: 44px;
+  --pad-boton: 18px;
+  --hueco-botones: 8px;
+
+  /* Encabezado */
+  --ancho-cabecera: 1440px;
+  --cab-pad-y: 18px;
+  --cab-pad-x: 40px;
+  --hueco-marca: 10px;
+  --hueco-nav: 26px;
+  --iso: 30px;
+  --fs-marca: 20px;
+  --tracking-marca: -.02em;
+  --z-menu: 10;
+
+  /* Pie */
+  --pie-iso-caja: 52px;
+  --pie-iso-radio: 16px;
+  --pie-ancho-legal: 880px;
+  --pie-sep: 40px;
+  --pie-pad-legal: 16px;  /* 28px de la referencia menos el aire del área táctil */
+  --fs-palabra: min(250px, 21vw);
+  --tracking-palabra: -.05em;
+  --linea-puntos: 1px dashed var(--linea);
+}
+
+/* ── Legado v2: nombres viejos apuntando a valores v3 ───────
+   Los usan las secciones aún no reemplazadas y las páginas legales.
+   Se retiran al certificar v3. */
+:root {
+  --arena: var(--fondo);  --arena-2: var(--bandeja);  --espuma: var(--superficie);
+  --grafito: var(--texto-suave);
+  --mar-noche: var(--noche);  --coral: var(--noche);  --coral-hondo: var(--caribe);
+  --sobre-oscuro: #F5F6F6;  --sobre-oscuro-suave: #9FC3D1;  --linea-oscura: #244A5A;
+  --blanco: var(--superficie);
+
+  --fondo-alterno: var(--superficie);
+  --banda: var(--noche);  --banda-superficie: var(--caribe);
+  --texto: var(--tinta);  --marca: var(--caribe);  --accion: var(--noche);  --senal: var(--sol);
+  --semaforo-ok: var(--ok);  --semaforo-riesgo: #E0664A;
+
+  --fuente-titulo: var(--fuente);  --fuente-texto: var(--fuente);  --fuente-mono: var(--fuente);
+  --fs-eti: 12px;  --fs-peq: 15px;  --fs-cita: clamp(20px, 2.2vw, 24px);  --fs-num: clamp(28px, 3vw, 36px);
   --tracking-eti: .08em;
-  --interlinea-titulo: 1.08;
 
-  /* Layout */
-  --ancho:     1160px;
-  --margen:    clamp(20px, 4vw, 40px);
-  --nav-alto:  64px;
-  --toque:     48px;    /* alto mínimo de botones (touch) */
-  --ola-alto:  5px;     /* subrayado ondulado */
-  --ola-paso:  20px;
-  --punta:      7px;
-  --toque-compacto: 40px;
-  --iso:        36px;   /* isotipo en el encabezado */
-  --fs-marca:   24px;
-  --col-pieza:  220px;
-  --col-estado: 150px;
-  --linea-gruesa: 2px;
-  --linea-acento: 3px;
-  --ancho-cita: 820px;
+  --ancho: 1160px;  --margen: clamp(20px, 4vw, 40px);  --nav-alto: 64px;
+  --ola-alto: 5px;  --ola-paso: 20px;  --punta: 7px;
+  --col-pieza: 220px;  --col-estado: 150px;  --linea-gruesa: 2px;  --linea-acento: 3px;  --ancho-cita: 820px;
 
-  /* Forma */
-  --radio:       2px;
-  --radio-pill:  999px;
-  --borde:       1px solid var(--linea);
-  --borde-tinta: 1px solid var(--tinta);
-  --sombra-elevada: 0 1px 0 var(--linea), 0 12px 32px -16px rgba(14, 47, 61, .18);
+  --radio: var(--r-pieza);  --r-nota: 4px;  --r-ventana: var(--r-panel);
+  --borde: 1px solid var(--linea);  --borde-tinta: 1px solid var(--tinta);
+  --sombra-elevada: var(--e-tarjeta);
+  --e1: var(--e-tarjeta);  --e2: var(--e-hover);  --e3: var(--e-objeto);
+  --e2-banda: 0 2px 4px rgba(0, 0, 0, .16), 0 22px 40px -18px rgba(0, 0, 0, .45);
+  --luz-borde: inset 0 1px 0 rgba(255, 255, 255, .55);
+  --luz-borde-banda: inset 0 1px 0 rgba(255, 255, 255, .14);
+  --brillo-accion: var(--e-accion);
+  --superficie-luz: linear-gradient(var(--superficie), var(--superficie));
+  --banda-superficie-luz: linear-gradient(var(--caribe), var(--caribe));
+  --puntos: rgba(11, 93, 122, .14);  --puntos-banda: rgba(46, 139, 168, .22);  --puntos-paso: 24px;
 
   /* Movimiento adicional */
   /* Transformación: escena de tarjetas guiada por scroll (problema → solución) */
@@ -85,40 +128,4 @@
   --tf-carta-movil:  clamp(104px, 14vh, 124px);
   --tf-desorden:     1;      /* intensidad del desorden inicial (0 = ordenado) */
   --tf-elevacion:    60px;   /* cuánto se levanta la tarjeta al voltear */
-}
-
-/* ── Sistema visual v2: roles, elevación y luz (ver .doc/SISTEMA_VISUAL.md) ── */
-:root {
-  /* Roles semánticos: los componentes nuevos usan estos, no los primitivos */
-  --fondo:             var(--arena);
-  --fondo-alterno:     var(--espuma);
-  --superficie:        var(--blanco);
-  --banda:             var(--mar-noche);
-  --banda-superficie:  var(--caribe);
-  --texto:             var(--tinta);
-  --texto-suave:       var(--grafito);
-  --marca:             var(--caribe);
-  --accion:            var(--coral);
-  --senal:             var(--sol);
-  --semaforo-ok:       #3FB37F;
-  --semaforo-riesgo:   #E0664A;
-
-  /* Elevación: una sola luz cenital; sombra de contacto + ambiente, teñida de mar-noche */
-  --e1: 0 1px 2px rgba(14, 47, 61, .08), 0 6px 14px -8px rgba(14, 47, 61, .14);
-  --e2: 0 2px 4px rgba(14, 47, 61, .10), 0 18px 36px -16px rgba(14, 47, 61, .24);
-  --e3: 0 4px 8px rgba(14, 47, 61, .12), 0 36px 72px -28px rgba(14, 47, 61, .34);
-  --e2-banda: 0 2px 4px rgba(0, 0, 0, .16), 0 22px 40px -18px rgba(0, 0, 0, .45);
-  --luz-borde:       inset 0 1px 0 rgba(255, 255, 255, .55);
-  --luz-borde-banda: inset 0 1px 0 rgba(255, 255, 255, .14);
-  --brillo-accion:   0 10px 26px -8px rgba(201, 68, 42, .55);
-  --superficie-luz:  linear-gradient(180deg, #FFFFFF, #FBF9F4);
-  --banda-superficie-luz: linear-gradient(170deg, #11698A, var(--caribe) 42%, #0A4E67);
-
-  /* Radios por jerarquía */
-  --r-nota: 4px;  --r-tarjeta: 10px;  --r-ventana: 16px;  --r-pill: 999px;
-
-  /* Textura de tecnología: cuadrícula de puntos */
-  --puntos:        rgba(11, 93, 122, .14);
-  --puntos-banda:  rgba(46, 139, 168, .22);
-  --puntos-paso:   24px;
 }

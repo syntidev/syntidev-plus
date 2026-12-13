@@ -1,10 +1,14 @@
-@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/source-serif-4-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/source-serif-4-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/source-serif-4-latin-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+/* Geist: fuente del sitio */
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/geist-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/geist-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/geist-latin-600-normal.woff2') format('woff2'); }
+/* Solo para src/components/emu/ (se descargan únicamente si se usan) */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/fraunces-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/space-grotesk-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/space-grotesk-latin-600-normal.woff2') format('woff2'); }
 
 /* View Transitions nativas (fundido cruzado entre páginas, 0 JS) */
 @view-transition { navigation: auto; }
@@ -12,13 +16,13 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--nav-alto); }
+html { scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
 
 body {
-  background: var(--arena);
+  background: var(--fondo);
   color: var(--tinta);
-  font-family: var(--fuente-texto);
+  font-family: var(--fuente);
   font-size: var(--texto-base);
   line-height: var(--texto-interlinea);
   -webkit-font-smoothing: antialiased;
@@ -28,10 +32,10 @@ body {
 /* (v2) El grano de papel se retiró: la textura ahora es la cuadrícula de puntos de .puntos */
 
 h1, h2, h3 {
-  font-family: var(--fuente-titulo);
-  font-weight: 600;
+  font-family: var(--fuente);
+  font-weight: var(--peso-titulo);
   line-height: var(--interlinea-titulo);
-  letter-spacing: -.012em;
+  letter-spacing: var(--tracking-titulo);
   text-wrap: balance;
 }
 
@@ -77,7 +81,7 @@ img, svg { display: block; max-width: 100%; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); background: var(--arena-2); }
 
-.btn--accion { background: linear-gradient(180deg, #D14E33, var(--coral)); border-color: var(--coral); color: var(--blanco); border-radius: 6px; box-shadow: var(--luz-borde), 0 1px 2px rgba(121, 32, 15, .3); transition: transform var(--t-rapido) var(--ola-suave), box-shadow var(--t-rapido) var(--ola-suave), background var(--t-rapido); }
+.btn--accion { background: var(--coral); border-color: var(--coral); color: var(--blanco); border-radius: 6px; box-shadow: var(--luz-borde), 0 1px 2px rgba(121, 32, 15, .3); transition: transform var(--t-rapido) var(--ola-suave), box-shadow var(--t-rapido) var(--ola-suave), background var(--t-rapido); }
 .btn--accion:hover, .btn--accion:focus-visible { box-shadow: var(--luz-borde), var(--brillo-accion); }
 .btn--accion:hover { background: var(--coral-hondo); border-color: var(--coral-hondo); }
 .btn--accion:active { background: var(--coral-hondo); border-color: var(--coral-hondo); }
@@ -95,6 +99,24 @@ img, svg { display: block; max-width: 100%; }
 }
 .btn--accion:hover::after { opacity: 1; animation: oleaje 1.2s linear infinite; }
 @keyframes oleaje { to { -webkit-mask-position: var(--ola-paso) 0; mask-position: var(--ola-paso) 0; } }
+
+/* Botones en pastilla (v3) */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque-compacto);
+  padding-inline: var(--pad-boton);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-meta);
+  font-weight: var(--peso-medio);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--t-rapido) var(--ola-suave);
+}
+.boton:active { transform: scale(.97); }
+.boton--claro { background: var(--superficie); color: var(--tinta); box-shadow: var(--e-tarjeta); }
+.boton--noche { background: var(--noche); color: var(--superficie); box-shadow: var(--e-accion); }
+.boton--noche:active { color: var(--superficie); }
 
 /* Encabezado de sección estilo cuaderno: número a la izquierda, título a la derecha */
 .sec { padding-block: var(--s-9); border-top: var(--borde); }
