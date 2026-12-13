@@ -103,6 +103,7 @@
   },
   "como": {
     "titulo": "Primero entendemos. Después construimos.",
+    "kicker": "Cómo trabajamos",
     "pasos": [
       {
         "titulo": "Vamos a tu negocio",
@@ -142,6 +143,7 @@
   },
   "cuaderno": {
     "titulo": "Vamos a donde está el problema. Esto es lo que encontramos.",
+    "kicker": "Cuaderno de campo",
     "bajada": "Carnicería, helados, bicicletas, hamburguesas, flotas, fincas. Ninguno se parece al otro, y ese es el punto.",
     "entradas": [
       {
@@ -682,6 +684,8 @@
   },
   "casos": {
     "titulo": "Casos: cómo se conectan los sistemas",
+    "kicker": "Casos",
+    "diagramaEtiqueta": "Circuito de {nombre}: {nodos}, conectados a {centro}.",
     "selectorEtiqueta": "Elige un caso",
     "cta": "Cuéntanos tu caso",
     "lista": [

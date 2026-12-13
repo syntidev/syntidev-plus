@@ -7,12 +7,12 @@ import Escuchamos from '../components/sections/Escuchamos.astro';
 import Transformacion from '../components/sections/Transformacion.astro';
 import Escalera from '../components/sections/Escalera.astro';
 import Piezas from '../components/sections/Piezas.astro';
+import Como from '../components/sections/Como.astro';
+import Casos from '../components/sections/Casos.astro';
+import Cuaderno from '../components/sections/Cuaderno.astro';
 /* v3: las secciones vuelven una por fase (orden de .doc/DESIGN_V3.md §1)
 import Trazo from '../components/ui/Trazo.astro';
 import Quien from '../components/sections/Quien.astro';
-import Como from '../components/sections/Como.astro';
-import Cuaderno from '../components/sections/Cuaderno.astro';
-import Casos from '../components/sections/Casos.astro';
 import Principio from '../components/sections/Principio.astro';
 import Contacto from '../components/sections/Contacto.astro';
 */
@@ -26,11 +26,11 @@ import Contacto from '../components/sections/Contacto.astro';
     <Transformacion />
     <Escalera />
     <Piezas />
+    <Como />
+    <Casos />
+    <Cuaderno />
     {/*
       Faltan (DESIGN_V3 §1):
-       6. <Como />            reescribir
-       7. <Casos />           reescribir
-       8. <Cuaderno />        reescribir
        9. <Quien />           reescribir
       10. <Principio />       reescribir
       11. <Contacto />        reescribir (quitar su pie interno: ahora es <Footer />)

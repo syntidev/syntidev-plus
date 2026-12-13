@@ -1,91 +1,78 @@
 ---
+// Cuaderno de campo: seis entradas reales por sector y región amplia (sin nombres de clientes).
 import site from '../../content/site.json';
-const { cuaderno } = site;
+const { cuaderno: cd } = site;
+
+const claseEstado = (estado: string): string =>
+  ({ 'En producción': 'ok', 'En uso': 'ok', Entregado: 'ok', Prototipo: 'desarrollo' } as Record<string, string>)[estado] ?? 'ok';
 ---
 
-<section class="sec cuaderno" id="cuaderno">
-  <div class="wrap">
-    <div class="sec__cab revela">
-      <div>
-        <h2>{cuaderno.titulo}</h2>
-        <p>{cuaderno.bajada}</p>
-      </div>
-    </div>
+<section class="cuaderno" id="cuaderno" aria-labelledby="cuaderno-t">
+  <div class="cab">
+    <p class="kicker">{cd.kicker}</p>
+    <h2 class="sec-titulo" id="cuaderno-t">{cd.titulo}</h2>
+    <p class="sec-bajada">{cd.bajada}</p>
+  </div>
 
-    <div class="entradas">
-      {
-        cuaderno.entradas.map((e) => (
-          <article class="entrada revela">
-            <header class="entrada__cab">
-              <p class="eti entrada__meta">{e.meta.map((m) => <span>{m}</span>)}</p>
-              <span class={`estado ${e.estado === 'Prototipo' ? 'estado--lab' : ''}`}>{e.estado}</span>
-            </header>
-            <h3 class="entrada__rubro">{e.rubro}</h3>
-            <p class="entrada__problema">{e.problema}</p>
-            <dl class="entrada__notas">
-              <div>
-                <dt class="eti">{cuaderno.etiquetaEncontramos}</dt>
-                <dd>{e.encontramos}</dd>
-              </div>
-              <div>
-                <dt class="eti">{cuaderno.etiquetaConstruimos}</dt>
-                <dd>{e.construimos}</dd>
-              </div>
-            </dl>
-          </article>
-        ))
-      }
-    </div>
+  <div class="entradas">
+    {cd.entradas.map((e) => (
+      <article class="entrada aqui sube">
+        <div class="arriba">
+          <p class="meta">{e.meta[0]}</p>
+          <p class:list={['estado', claseEstado(e.estado)]}>{e.estado}</p>
+        </div>
+        <div>
+          <h3>{e.rubro}</h3>
+          <p class="lugar">{e.meta.slice(1).join(', ')}</p>
+        </div>
+        <p class="problema">{e.problema}</p>
+        <div class="recuadro">
+          <p class="rotulo-caja">{cd.etiquetaEncontramos}</p>
+          <p>{e.encontramos}</p>
+        </div>
+        <div class="recuadro recuadro--hecho">
+          <p class="rotulo-caja">{cd.etiquetaConstruimos}</p>
+          <p>{e.construimos}</p>
+        </div>
+      </article>
+    ))}
   </div>
 </section>
 
 <style>
-  .cuaderno { background: var(--arena-2); }
-  .entradas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  .cuaderno { max-width: var(--sec-ancho-ancho); margin-inline: auto; padding: var(--sec-pad-top) var(--s-5) var(--sec-pad-bottom); }
+  .cab { text-align: center; }
 
-  /* Cada entrada es una hoja del cuaderno: papel claro, renglón fino, margen rojo tenue */
-  .entrada {
-    position: relative;
-    background: var(--espuma);
-    border: var(--borde);
-    border-radius: var(--radio);
-    padding: var(--s-6) var(--s-6) var(--s-6) calc(var(--s-6) + var(--s-3));
-    box-shadow: var(--sombra-elevada);
-    transition: transform var(--t-medio) var(--ola-marea), box-shadow var(--t-medio) var(--ola-marea);
-  }
-  .entrada::before {
-    content: '';
-    position: absolute;
-    top: 0; bottom: 0;
-    left: var(--s-5);
-    width: 1px;
-    background: var(--coral);
-    opacity: .35;
-  }
-  @media (hover: hover) {
-    .entrada:nth-child(odd):hover { transform: translateY(-3px) rotate(-.4deg); }
-    .entrada:nth-child(even):hover { transform: translateY(-3px) rotate(.4deg); }
-  }
+  .entradas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cuaderno-hueco); margin-top: var(--cuaderno-sep); }
+  .entrada { display: flex; flex-direction: column; gap: var(--s-3); padding: var(--entrada-pad); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--e-tarjeta); }
 
-  .entrada__cab { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); }
-  .entrada__meta { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+  .arriba { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
+  .meta, .lugar { font-size: var(--fs-estado); color: var(--texto-suave); }
+  .lugar { margin-top: 2px; }
   .estado {
-    font: 500 var(--fs-eti) var(--fuente-mono);
-    letter-spacing: var(--tracking-eti);
-    text-transform: uppercase;
-    color: var(--caribe);
-    border: 1px solid currentColor;
-    border-radius: var(--radio-pill);
-    padding: var(--s-1) var(--s-3);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: var(--estado-alto);
+    padding-inline: 10px;
+    border-radius: var(--r-pill);
+    background: var(--superficie);
+    box-shadow: var(--e-tarjeta);
+    font-size: var(--fs-estado);
     white-space: nowrap;
   }
-  .estado--lab { color: var(--grafito); }
+  .estado::before { content: ''; width: var(--estado-punto); height: var(--estado-punto); border-radius: 50%; background: var(--ok); }
+  .estado.desarrollo::before { background: var(--desarrollo); }
 
-  .entrada__rubro { font-size: var(--fs-h3); margin: var(--s-4) 0 var(--s-2); color: var(--caribe); }
-  .entrada__problema { font: italic 400 var(--fs-cita) / 1.4 var(--fuente-titulo); margin-bottom: var(--s-5); }
+  h3 { font-size: var(--fs-entrada); font-weight: var(--peso-medio); letter-spacing: -.015em; }
+  .problema { font-size: var(--fs-peq); line-height: 1.5; }
+  .recuadro { padding: var(--recuadro-pad); border-radius: var(--r-recuadro); background: var(--hundido); font-size: var(--fs-meta); line-height: 1.5; }
+  .recuadro .rotulo-caja { font-size: var(--fs-estado); color: var(--texto-suave); }
+  .recuadro .rotulo-caja + p { margin-top: 3px; }
+  .recuadro--hecho { background: var(--construimos-fondo); }
+  .recuadro--hecho .rotulo-caja { color: var(--caribe); }
 
-  .entrada__notas { display: grid; gap: var(--s-4); border-top: var(--borde); padding-top: var(--s-4); }
-  .entrada__notas dd { font-size: var(--fs-peq); color: var(--grafito); margin-top: var(--s-1); }
-
-  @media (max-width: 860px) { .entradas { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1099px) { .entradas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 759px) { .entradas { grid-template-columns: minmax(0, 1fr); } }
 </style>

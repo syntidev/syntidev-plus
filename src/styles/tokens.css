@@ -184,6 +184,23 @@
   --mfl-foto-1: #DCE3E8;  --mfl-foto-2: #E6ECEF;  --mfl-foto-3: #D5DDE3;  --mfl-foto-4: #E1E7EB;  --mfl-foto-trazo: #6F8190;  --mfl-oscuro: #14212B;
 }
 
+/* ── Cómo trabajamos, Casos y Cuaderno (V3-4, referencia D2) ── */
+:root {
+  --sec-ancho: 1148px;  --sec-ancho-ancho: 1208px;  --sec-pad-top: 120px;  --sec-pad-bottom: 110px;
+  /* Cómo */
+  --como-hueco: 56px;  --formas-sep: 96px;  --formas-hueco: 22px;  --pasos-sep: 32px;
+  --paso-col: 44px;  --paso-num: 36px;  --r-paso-num: 12px;  --paso-pad: 18px;  --fs-paso: 18px;  --fs-forma: 21px;
+  /* Casos */
+  --casos-sep: 48px;  --casos-hueco: 40px;  --selector-fondo: #F1F4F5;  --selector-pad: 5px;  --selector-opcion-pad: 16px;
+  --fs-caso-titulo: 32px;  --r-nota: 14px;  --nota-pad: 14px 16px;  --diagrama-pad: 18px;
+  --nodo-panel: #9CC7D6;  --circ-fs-nombre: 15px;  --circ-fs-sub: 12px;  --circ-fs-centro: 17px;
+  --nodo-lista-punto: 10px;
+  /* Cuaderno */
+  --cuaderno-sep: 48px;  --cuaderno-hueco: 14px;  --entrada-pad: 22px;  --fs-entrada: 22px;
+  --recuadro-pad: 12px 14px;  --r-recuadro: 12px;  --construimos-fondo: #EEF5F8;  /* caribe sobre este fondo: 6,9:1 */
+}
+@media (max-width: 759px) { :root { --sec-pad-top: 64px;  --sec-pad-bottom: 64px;  --fs-caso-titulo: 26px; } }
+
 /* ── Legado v2: nombres viejos apuntando a valores v3 ───────
    Los usan las secciones aún no reemplazadas y las páginas legales.
    Se retiran al certificar v3. */
