@@ -3,10 +3,24 @@
     "titulo": "SYNTIdev | Vamos a donde está el problema",
     "descripcion": "Soluciones de sistemas para negocios: entendemos cómo trabajas y construimos sobre piezas que ya funcionan en otros negocios. Más de 25 años entre sistemas que no pueden detenerse y grupos empresariales.",
     "url": "https://synti.dev/",
-    "imagen": "/img/og-syntidev.png",
-    "imagenAlt": "SYNTI.dev. Vamos a donde está el problema. Y lo resolvemos con sistemas.",
+    "imagen": "/img/og-syntidev-v3.png",
+    "imagenAlt": "SYNTIdev. Vamos a donde está el problema. Y lo resolvemos con sistemas. Piezas: página web, pedidos por WhatsApp, caja, inventario, cobranza y la pieza que te falta.",
     "marca": "SYNTIdev",
     "fundador": "Carlos Bolívar"
+  },
+  "accesibilidad": {
+    "saltar": "Saltar al contenido"
+  },
+  "flotante": {
+    "texto": "WhatsApp",
+    "etiqueta": "Escríbenos por WhatsApp"
+  },
+  "error404": {
+    "titulo": "Esta página no existe.",
+    "texto": "Puede que el enlace esté roto o que la hayamos movido. Lo que buscas seguramente está en el inicio.",
+    "inicio": "Volver al inicio",
+    "whatsapp": "Escríbenos por WhatsApp",
+    "metaTitulo": "Página no encontrada | SYNTIdev"
   },
   "legal": {
     "actualizado": "Última actualización:"

@@ -1,0 +1,40 @@
+---
+// Botón flotante de WhatsApp, solo en móvil: el canal que el cliente busca con el pulgar.
+import site from '../../content/site.json';
+const { contacto, flotante } = site;
+const href = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`;
+---
+
+<a class="flotante" href={href} target="_blank" rel="noopener" aria-label={flotante.etiqueta}>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" />
+    <circle cx="9" cy="9.5" r="1" /><circle cx="12" cy="9.5" r="1" /><circle cx="15" cy="9.5" r="1" />
+  </svg>
+  <span>{flotante.texto}</span>
+</a>
+
+<style>
+  .flotante {
+    position: fixed;
+    right: max(var(--s-4), env(safe-area-inset-right));
+    bottom: max(var(--s-4), env(safe-area-inset-bottom));
+    z-index: var(--z-menu);
+    display: none;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: var(--toque);
+    padding-inline: var(--s-4) var(--s-5);
+    border-radius: var(--r-pill);
+    background: var(--noche);
+    color: var(--superficie);
+    box-shadow: var(--e-accion), var(--e-objeto);
+    font-size: var(--fs-meta);
+    font-weight: var(--peso-medio);
+    text-decoration: none;
+  }
+  .flotante svg { width: var(--s-5); height: var(--s-5); }
+  .flotante path { fill: none; stroke: var(--sol); stroke-width: var(--trazo-vivo); stroke-linejoin: round; }
+  .flotante circle { fill: var(--sol); }
+  .flotante:focus-visible { outline-color: var(--sol); }
+  @media (max-width: 759px) { .flotante { display: inline-flex; } }
+</style>

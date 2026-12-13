@@ -50,6 +50,23 @@ img, svg { display: block; max-width: 100%; }
 
 /* ── Piezas compartidas (v3) ──────────────────────────── */
 
+/* Enlace «Saltar al contenido»: invisible hasta recibir el foco del teclado */
+.saltar {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--s-2);
+  z-index: calc(var(--z-menu) + 1);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--noche);
+  color: var(--superficie);
+  font-size: var(--fs-meta);
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--s-4)));
+}
+.saltar:focus-visible { transform: none; outline-color: var(--sol); }
+
+
 /* Botones en pastilla (v3) */
 .boton {
   display: inline-flex;

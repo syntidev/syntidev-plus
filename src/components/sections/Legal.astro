@@ -14,7 +14,7 @@ const fecha = new Date(`${actualizado}T12:00:00`).toLocaleDateString('es-VE', { 
 
 <Header />
 
-<main class="legal">
+<main class="legal" id="contenido">
   <h1>{titulo}</h1>
   <p class="legal__fecha">{site.legal.actualizado} <time datetime={actualizado}>{fecha}</time></p>
   <article class="legal__doc">
