@@ -1,6 +1,6 @@
 # SYSTEM_MAP.md — syntidev-plus
 # Árbitro único del estado real. Se actualiza al cerrar cada fase.
-# Última actualización: 2026-12-13 · Fase actual: F1 en producción (v2); v3 en rama
+# Última actualización: 2026-12-13 · Fase actual: F1 en producción con la v3
 
 ---
 
@@ -18,12 +18,12 @@
   - RIF en pie y legales: V-12361774-2 (persona natural). Razón social de la empresa: [POR CONFIRMAR CARLOS].
 - `chore/maquinaria` (M0): fusionada en `main`, sin deploy.
 
-**Producción** (`curl`, 2026-12-13)
-- https://synti.dev responde 200 y sirve la **v2**: su `index.html` es idéntico byte a byte al compilado de `origin/main` (archivo del 2026-11-24). v3 **no** está publicada.
+**Producción** (`curl` y lectura externa, 2026-12-13 15:51)
+- https://synti.dev sirve la **v3** (merge `21f37d0` en `main`; en el VPS, merge local `01a5dd7`). HTTP/2 200, `content-encoding: gzip`, `/cookies` 200, sin `[PENDIENTE]` en la home.
 - https://nuevo.synti.dev responde 200 con `X-Robots-Tag: noindex, nofollow`.
 
 **Deploy**
-- `scripts/deploy.sh` (en el repo desde M0) **nunca se ha ejecutado en el VPS**. Probado solo en simulación local.
+- `scripts/deploy.sh`: primera ejecución real el 2026-12-13 (`FORCE=1`), publicó sin errores. La vuelta atrás (`--rollback`) aún no se ha ejecutado en el VPS.
 - [POR CONFIRMAR CARLOS] Si el `/var/www/syntidev/deploy.sh` antiguo del VPS llegó a ejecutarse, y con qué comandos se publicó la v2.
 - [POR CONFIRMAR CARLOS] PM2 `syntidev` en `127.0.0.1:3005`, vhost de Nginx, certificado Let's Encrypt (vence 2027-02-17) y Cloudflare en DNS only: anotado el 2026-11-19, sin reverificar (no hubo acceso al VPS).
 - [POR CONFIRMAR CARLOS] Sitio viejo en Hostinger (82.198.236.90) como respaldo: rollback devolviendo el registro A de synti.dev a esa IP.
