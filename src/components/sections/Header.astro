@@ -11,14 +11,14 @@ const whatsapp = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(c
     <Isotipo />
     <span class="marca__txt">{nav.marca}<span class="marca__sufijo">{nav.marcaSufijo}</span></span>
   </a>
-  <nav class="cab__nav" aria-label="Principal">
+  <nav class="cab__nav" aria-label={nav.ariaPrincipal}>
     {nav.enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
   </nav>
   <details class="menu">
     <summary aria-label={nav.menu}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
     </summary>
-    <nav class="menu__panel" aria-label="Principal">
+    <nav class="menu__panel" aria-label={nav.ariaPrincipal}>
       {nav.enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
       <a href={whatsapp}>{nav.secundario}</a>
     </nav>

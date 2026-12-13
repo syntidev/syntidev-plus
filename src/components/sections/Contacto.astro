@@ -26,8 +26,8 @@ const waMensaje = `${wa}?text=${encodeURIComponent(c.whatsappMensaje)}`;
     <form class="formulario" action={wa} method="get" target="_blank" data-wa-form
       data-saludo={f.plantilla.saludo} data-nombre={f.plantilla.nombre} data-negocio={f.plantilla.negocio} data-problema={f.plantilla.problema}>
       <h3 class="visual-oculto">{f.titulo}</h3>
-      <label>{f.nombre}<input type="text" data-campo="nombre" autocomplete="name" placeholder={f.nombre} /></label>
-      <label>{f.negocio}<input type="text" data-campo="negocio" autocomplete="organization" placeholder={f.negocioAyuda} /></label>
+      <label data-solo-js hidden>{f.nombre}<input type="text" data-campo="nombre" autocomplete="name" placeholder={f.nombre} /></label>
+      <label data-solo-js hidden>{f.negocio}<input type="text" data-campo="negocio" autocomplete="organization" placeholder={f.negocioAyuda} /></label>
       <label>{f.problema}<textarea name="text" data-campo="problema" rows="3" required placeholder={f.problemaAyuda}></textarea></label>
       <button class="boton boton--noche" type="submit">{f.enviar}</button>
       <p class="nota">{f.nota} <a href="/privacidad">{f.notaEnlace}</a></p>
@@ -39,6 +39,8 @@ const waMensaje = `${wa}?text=${encodeURIComponent(c.whatsappMensaje)}`;
   // Junta nombre, negocio y problema en un solo mensaje y abre WhatsApp (wa.me solo lee ?text=).
   // Sin JS, el formulario envía solo el problema por GET.
   const form = document.querySelector<HTMLFormElement>('[data-wa-form]');
+  // Nombre y negocio solo se muestran con JS: sin él no viajarían y se perderían.
+  form?.querySelectorAll<HTMLElement>('[data-solo-js]').forEach((el) => { el.hidden = false; });
   form?.addEventListener('submit', (evento) => {
     const d = form.dataset;
     const partes: string[] = d.saludo ? [d.saludo] : [];
@@ -72,6 +74,7 @@ const waMensaje = `${wa}?text=${encodeURIComponent(c.whatsappMensaje)}`;
 
   .formulario { display: grid; gap: var(--s-3); font-size: var(--fs-meta); }
   label { display: grid; gap: var(--fino-6); }
+  label[hidden] { display: none; }
   input, textarea {
     width: 100%;
     min-height: var(--toque-compacto);

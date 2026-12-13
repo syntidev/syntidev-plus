@@ -8,15 +8,15 @@ import EmuOrdena from '../emu/EmuOrdena.astro';
 import EmuKredix from '../emu/EmuKredix.astro';
 import EmuMecaFlow from '../emu/EmuMecaFlow.astro';
 
-const { piezas: pz, contacto } = site;
+const { piezas: pz, contacto, estados } = site;
 const demo = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(pz.demoMensaje)}`;
 
 interface Enlace { texto: string; href: string }
 interface Pieza { nombre: string; texto: string; adaptado: string; estado: string; enlaces: Enlace[] }
 const porNombre = new Map<string, Pieza>(pz.lista.map((p) => [p.nombre, p]));
 
-const claseEstado = (estado: string): string =>
-  ({ 'En producción': 'ok', 'Demo disponible': 'demo', Privado: 'privado', 'En desarrollo': 'desarrollo' } as Record<string, string>)[estado] ?? 'ok';
+// El color del estado sale de site.json (estados); un estado sin clave queda neutro, no verde.
+const claseEstado = (estado: string): string => (estados as Record<string, string>)[estado] ?? 'privado';
 
 const vitrina = pz.vitrina.map((v) => {
   const base = porNombre.get(v.pieza);
@@ -26,7 +26,7 @@ const vitrina = pz.vitrina.map((v) => {
     ancho: v.ancho,
     texto: v.texto ?? base?.texto ?? '',
     adaptado: v.adaptado ?? base?.adaptado ?? '',
-    estado: v.estado ?? base?.estado ?? 'En producción',
+    estado: v.estado ?? base?.estado ?? '',
     enlaces: v.enlaces ?? base?.enlaces ?? [],
     sinEnlace: v.sinEnlace as keyof typeof pz.sinEnlace | undefined,
   };

@@ -1,10 +1,10 @@
 ---
 // Cuaderno de campo: seis entradas reales por sector y región amplia (sin nombres de clientes).
 import site from '../../content/site.json';
-const { cuaderno: cd } = site;
+const { cuaderno: cd, estados } = site;
 
-const claseEstado = (estado: string): string =>
-  ({ 'En producción': 'ok', 'En uso': 'ok', Entregado: 'ok', Prototipo: 'desarrollo' } as Record<string, string>)[estado] ?? 'ok';
+// El color del estado sale de site.json (estados); un estado sin clave queda neutro, no verde.
+const claseEstado = (estado: string): string => (estados as Record<string, string>)[estado] ?? 'privado';
 ---
 
 <section class="cuaderno" id="cuaderno" aria-labelledby="cuaderno-t">
@@ -64,6 +64,8 @@ const claseEstado = (estado: string): string =>
   }
   .estado::before { content: ''; width: var(--estado-punto); height: var(--estado-punto); border-radius: 50%; background: var(--ok); }
   .estado.desarrollo::before { background: var(--desarrollo); }
+  .estado.demo::before { background: var(--demo); }
+  .estado.privado::before { background: var(--privado); }
 
   h3 { font-size: var(--fs-entrada); font-weight: var(--peso-medio); letter-spacing: -.015em; }
   .problema { font-size: var(--fs-peq); line-height: 1.5; }

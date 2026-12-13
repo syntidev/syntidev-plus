@@ -92,16 +92,16 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
       radial-gradient(closest-side at 40% 50%, var(--glow-caribe), transparent),
       radial-gradient(closest-side at 66% 58%, var(--glow-sol), transparent);
     filter: blur(var(--glow-blur));
-    animation: deriva 14s ease-in-out infinite alternate;
+    animation: deriva var(--hero-t-deriva) ease-in-out infinite alternate;
   }
-  @keyframes deriva { to { translate: var(--fino-40) var(--fino-10); scale: 1.08; } }
+  @keyframes deriva { to { translate: var(--fino-40) var(--fino-10); scale: var(--hero-deriva-escala); } }
   .circuito { top: 0; left: 50%; translate: -50% 0; width: var(--circuito-ancho); max-width: none; height: var(--circuito-alto); }
   .circuito path {
     fill: none;
     stroke: var(--trazo);
-    stroke-width: 1.2;
+    stroke-width: var(--trazo-fino);
     stroke-dasharray: 1;
-    animation: trazar 1.8s var(--ola-marea) both;
+    animation: trazar var(--hero-t-trazo) var(--ola-marea) both;
   }
   .pulso { fill: var(--caribe-claro); }
   .pulso--sol { fill: var(--sol); }
@@ -124,10 +124,11 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
   .remate { margin-top: var(--bandeja-pad); font-size: var(--fs-remate); letter-spacing: var(--tracking-marca); color: var(--caribe); }
   .bajada { max-width: var(--hero-ancho-texto); margin: var(--fino-18) auto 0; font-size: var(--fs-bajada); color: var(--texto-suave); }
   .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fino-10); margin-top: var(--fino-28); }
-  .entra { animation: entra .9s var(--ola-suave) both; }
-  .entra--2 { animation-delay: .15s; }
-  .entra--3 { animation-delay: .3s; }
-  @keyframes entra { from { opacity: 0; filter: blur(var(--fino-8)); transform: translateY(var(--fino-10)); } to { opacity: 1; filter: none; transform: none; } }
+  .entra { animation: entra var(--hero-t-entra) var(--ola-suave) both; }
+  .entra--2 { animation-delay: var(--hero-retraso-2); }
+  .entra--3 { animation-delay: var(--hero-retraso-3); }
+  /* Sin filter: CLAUDE.md regla 4 solo permite transform, opacity y stroke-dashoffset (precede a DESIGN_V3 §4.1) */
+  @keyframes entra { from { opacity: 0; transform: translateY(var(--fino-10)); } to { opacity: 1; transform: none; } }
 
   /* Tablero y marco del logo */
   .tablero { position: relative; width: max-content; margin: var(--tablero-sep) auto 0; }
@@ -141,17 +142,17 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
   .marco path {
     fill: none;
     stroke: var(--caribe);
-    stroke-width: 8;
+    stroke-width: var(--trazo-marco);
     stroke-linecap: round;
-    stroke-dasharray: 200;
-    animation: marco 1s 1.5s var(--ola-suave) both;
+    stroke-dasharray: var(--trazo-marco-largo);
+    animation: marco var(--hero-t-marco) var(--hero-retraso-marco) var(--ola-suave) both;
   }
   @keyframes marco { from { stroke-dashoffset: 200; } to { stroke-dashoffset: 0; } }
   .marco circle {
     fill: var(--sol);
     transform-box: fill-box;
     transform-origin: center;
-    animation: punto .5s 2.2s cubic-bezier(.34, 1.56, .64, 1) both;
+    animation: punto var(--hero-t-punto) var(--hero-retraso-punto) var(--ola-rebote) both;
   }
   @keyframes punto { from { transform: scale(0); } }
 
@@ -167,7 +168,7 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
     box-shadow: var(--e-tarjeta);
     font-size: var(--fs-pieza);
     font-weight: var(--peso-medio);
-    animation: encaja 1.1s calc(.35s + var(--i) * 70ms) var(--ola-suave) both;
+    animation: encaja var(--hero-t-encaja) calc(var(--hero-retraso-piezas) + var(--i) * var(--hero-paso-piezas)) var(--ola-suave) both;
   }
   @keyframes encaja {
     from { transform: translate(calc(var(--dx) * var(--u-desorden)), calc(var(--dy) * var(--u-desorden))) rotate(var(--r)); opacity: 0; }

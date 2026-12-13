@@ -8,10 +8,23 @@
     "marca": "SYNTIdev",
     "fundador": "Carlos Bolívar"
   },
+  "legal": {
+    "actualizado": "Última actualización:"
+  },
+  "estados": {
+    "En producción": "ok",
+    "En uso": "ok",
+    "Entregado": "ok",
+    "Demo disponible": "demo",
+    "Privado": "privado",
+    "En desarrollo": "desarrollo",
+    "Prototipo": "desarrollo"
+  },
   "nav": {
     "marca": "SYNTI",
     "marcaSufijo": "dev",
     "menu": "Menú",
+    "ariaPrincipal": "Principal",
     "enlaces": [
       { "texto": "El problema", "href": "/#problema" },
       { "texto": "Soluciones", "href": "/#soluciones" },
@@ -47,12 +60,6 @@
     "nota": "Cada negocio arma su sistema pieza por pieza. Empieza por la que más le duele y suma las demás cuando las necesite.",
     "ctaPrincipal": "Cuéntanos tu caso",
     "ctaSecundario": "Ver el cuaderno de campo",
-    "escena": {
-      "barra": "activopos.com/catalogo",
-      "ventanaAlt": "Catálogo en línea de ActivoPOS con sus categorías de productos",
-      "telefonoAlt": "Tienda en línea hecha con lleva.app vista en un teléfono",
-      "leyenda": "Pantallas reales: catálogo ActivoPOS y tienda lleva.app (demos públicas)."
-    },
     "escuchamos": {
       "titulo": "Lo que escuchamos en los negocios",
       "frases": [
@@ -417,7 +424,7 @@
         "cobrar": "Cobrar"
       },
       "syntiweb": {
-        "url": "panaderialaesquina.com",
+        "url": "panaderialaesquina.ejemplo",
         "negocio": "La Esquina",
         "menu": [
           "Menú",
@@ -617,6 +624,8 @@
       { "texto": "Cookies", "href": "/cookies" }
     ],
     "separador": ",",
+    "ariaLegal": "Legal",
+    "whatsapp": "WhatsApp",
     "compromisos": [
       "Sin cookies de seguimiento ni píxeles de terceros",
       "Tus datos son tuyos: si te vas, te los llevas",

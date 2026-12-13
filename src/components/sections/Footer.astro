@@ -26,8 +26,8 @@ const ultimo = footer.legal.length - 1;
       <a class="pie__social" href={social.enlace} target="_blank" rel="noopener">
         <span class="pie__sello"><SelloColitas /></span>{social.pie}
       </a>
-      <a href={`https://wa.me/${contacto.whatsapp}`} target="_blank" rel="noopener">WhatsApp {contacto.telefono}</a>
-      <nav aria-label="Legal">
+      <a href={`https://wa.me/${contacto.whatsapp}`} target="_blank" rel="noopener">{footer.whatsapp} {contacto.telefono}</a>
+      <nav aria-label={footer.ariaLegal}>
         {footer.legal.map((e, i) => (
           <>
             <a href={e.href}>{e.texto}</a>
