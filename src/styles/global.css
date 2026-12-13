@@ -120,6 +120,57 @@ img, svg { display: block; max-width: 100%; }
 .boton--noche { background: var(--noche); color: var(--superficie); box-shadow: var(--e-accion); }
 .boton--noche:active { color: var(--superficie); }
 
+.boton--grande { min-height: var(--toque-grande); padding-inline: var(--pad-boton-grande); font-size: var(--fs-peq); }
+
+/* Hover «aquí estás» (DESIGN_V3 §4.5): la tarjeta sube y aparecen los corchetes del logo */
+.aqui { position: relative; transition: translate .4s var(--ola-suave), box-shadow .4s var(--ola-suave); }
+.aqui::before, .aqui::after {
+  content: '';
+  position: absolute;
+  width: var(--esquina);
+  height: var(--esquina);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s, translate .4s var(--ola-suave);
+}
+.aqui::before {
+  top: calc(-1 * var(--esquina-salida));
+  left: calc(-1 * var(--esquina-salida));
+  border-top: var(--esquina-trazo) solid var(--caribe);
+  border-left: var(--esquina-trazo) solid var(--caribe);
+  border-radius: var(--esquina-radio) 0 0 0;
+  translate: var(--esquina-viaje) var(--esquina-viaje);
+}
+.aqui::after {
+  bottom: calc(-1 * var(--esquina-salida));
+  right: calc(-1 * var(--esquina-salida));
+  border-bottom: var(--esquina-trazo) solid var(--caribe);
+  border-right: var(--esquina-trazo) solid var(--caribe);
+  border-radius: 0 0 var(--esquina-radio) 0;
+  translate: calc(-1 * var(--esquina-viaje)) calc(-1 * var(--esquina-viaje));
+}
+@media (hover: hover) {
+  html .aqui:hover { translate: 0 -4px; box-shadow: var(--e-hover); }
+  .aqui:hover::before, .aqui:hover::after { opacity: 1; translate: 0 0; }
+}
+html .aqui:focus-within { translate: 0 -4px; box-shadow: var(--e-hover); }
+.aqui:focus-within::before, .aqui:focus-within::after { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  html .aqui:hover, html .aqui:focus-within { translate: none; }
+}
+
+/* Las tarjetas suben al entrar (§4.3): solo transform, sin soporte todo queda visible */
+@supports (animation-timeline: view()) {
+  .sube {
+    animation-name: sube;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 26%;
+  }
+  @keyframes sube { from { transform: translateY(44px) scale(.97); } to { transform: none; } }
+}
+
 /* Encabezado de sección estilo cuaderno: número a la izquierda, título a la derecha */
 .sec { padding-block: var(--s-9); border-top: var(--borde); }
 .sec__cab { margin-bottom: var(--s-7); }

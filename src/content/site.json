@@ -28,7 +28,23 @@
       "está el problema."
     ],
     "remate": "Y lo resolvemos con sistemas.",
-    "bajada": "Entendemos cómo trabaja tu negocio y lo resolvemos sobre piezas que ya funcionan en otros: más rápido, más barato y con menos riesgo.",
+    "bajada": "Entendemos cómo trabaja tu negocio y armamos la solución con piezas que ya funcionan en otros. Lo que falta, lo construimos.",
+    "chip": "Solucionamos sistemas para negocios de Margarita y de toda Venezuela",
+    "piezas": [
+      "Página web",
+      "Pedidos por WhatsApp",
+      "Catálogo en línea",
+      "Caja cuadrada",
+      "Inventario",
+      "Cartera y cobranza",
+      "Conciliación de pagos",
+      "Taller",
+      "Flota",
+      "Indicadores",
+      "Sucursales",
+      "La pieza que te falta"
+    ],
+    "nota": "Cada negocio arma su sistema pieza por pieza. Empieza por la que más le duele y suma las demás cuando las necesite.",
     "ctaPrincipal": "Cuéntanos tu caso",
     "ctaSecundario": "Ver el cuaderno de campo",
     "escena": {

@@ -86,6 +86,41 @@
   --linea-puntos: 1px dashed var(--linea);
 }
 
+/* ── Hero y «Lo que escuchamos» (medidas de la referencia D2) ── */
+:root {
+  --trazo: #DCE2E4;  --malla: #CBD5D9;  --sol-fondo: #FFFBF2;
+  --glow-caribe: rgba(46,139,168,.20);  --glow-sol: rgba(233,180,76,.16);
+  --e-brillo: 0 1px 0 rgba(255,255,255,.35) inset;
+  --borde-sol: 0 0 0 1.5px var(--sol) inset;
+
+  --hero-pad-top: 56px;  --hero-pad-bottom: 40px;
+  --hero-ancho-titulo: 900px;  --hero-ancho-texto: 520px;
+  --fs-remate: 26px;  --fs-bajada: 17px;  --fs-pieza: 15px;
+  --iso-chip: 16px;
+  --toque-grande: 48px;  --pad-boton-grande: 22px;
+
+  --malla-paso: 22px;  --circuito-ancho: 1440px;  --circuito-alto: 760px;
+  --glow-ancho: 1000px;  --glow-alto: 520px;  --glow-top: 60px;  --glow-blur: 36px;
+
+  --tablero-sep: 88px;  --pieza-ancho: 212px;  --pieza-alto: 58px;  --pieza-hueco: 16px;
+  --pieza-marca: 26px;  --pieza-marca-radio: 8px;  --pieza-pad: 14px;  --pieza-gap: 12px;
+  --marco-salida: 40px;  --marco-esquina: 74px;
+  --u-desorden: 1px;  /* escala del desorden inicial de las piezas */
+
+  --ancho-escucha: 1100px;  --r-bandeja: 28px;  --bandeja-pad: 14px;  --fs-cita-escucha: 17px;
+
+  --esquina: 16px;  --esquina-trazo: 3px;  --esquina-radio: 5px;  --esquina-salida: 7px;  --esquina-viaje: 5px;
+}
+@media (max-width: 1099px) { :root { --marco-salida: 32px; } }
+@media (max-width: 374px) { :root { --pieza-pad-estrecho: 8px; --pieza-gap-estrecho: 6px; } }
+@media (max-width: 759px) {
+  :root {
+    --fs-remate: 22px;  --tablero-sep: 56px;  --marco-salida: 16px;  --marco-esquina: 40px;
+    --pieza-hueco: 10px;  --pieza-marca: 20px;  --pieza-pad: 10px;  --pieza-gap: 8px;
+    --u-desorden: .35px;
+  }
+}
+
 /* ── Legado v2: nombres viejos apuntando a valores v3 ───────
    Los usan las secciones aún no reemplazadas y las páginas legales.
    Se retiran al certificar v3. */
