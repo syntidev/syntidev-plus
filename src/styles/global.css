@@ -39,6 +39,8 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
+h1 { letter-spacing: var(--tracking-h1); }
+
 a { color: inherit; }
 a:not(.btn):active { color: var(--caribe); }
 ul, ol { list-style: none; }
