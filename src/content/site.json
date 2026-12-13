@@ -1,7 +1,7 @@
 {
   "meta": {
     "titulo": "SYNTIdev | Vamos a donde está el problema",
-    "descripcion": "Soluciones de sistemas para negocios: entendemos cómo trabajas y construimos sobre piezas que ya funcionan en otros negocios. Oficio en sistemas que no pueden detenerse y mirada de grupo empresarial.",
+    "descripcion": "Soluciones de sistemas para negocios: entendemos cómo trabajas y construimos sobre piezas que ya funcionan en otros negocios. Más de 25 años entre sistemas que no pueden detenerse y grupos empresariales.",
     "url": "https://synti.dev/",
     "imagen": "/img/og-syntidev.png",
     "imagenAlt": "SYNTI.dev. Vamos a donde está el problema. Y lo resolvemos con sistemas.",
@@ -104,6 +104,7 @@
     "invisibleTitulo": "Lo que no se ve",
     "confianza": {
       "titulo": "Por qué puedes confiar",
+      "resumen": "Más de 25 años entre sistemas que no pueden detenerse y grupos empresariales.",
       "items": [
         {
           "titulo": "Estándar de sistemas nacionales",
