@@ -1,7 +1,7 @@
 {
   "meta": {
     "titulo": "SYNTIdev | Vamos a donde está el problema",
-    "descripcion": "Soluciones de sistemas para negocios: entendemos cómo trabajas y construimos sobre piezas que ya funcionan en otros negocios. Más de 25 años de oficio en operación crítica.",
+    "descripcion": "Soluciones de sistemas para negocios: entendemos cómo trabajas y construimos sobre piezas que ya funcionan en otros negocios. Oficio en sistemas que no pueden detenerse y mirada de grupo empresarial.",
     "url": "https://synti.dev/",
     "imagen": "/img/og-syntidev.png",
     "imagenAlt": "SYNTI.dev. Vamos a donde está el problema. Y lo resolvemos con sistemas.",
@@ -102,6 +102,29 @@
       }
     ],
     "invisibleTitulo": "Lo que no se ve",
+    "confianza": {
+      "titulo": "Por qué puedes confiar",
+      "items": [
+        {
+          "titulo": "Estándar de sistemas nacionales",
+          "texto": "Aprendí en bancos y telefónicas que operan en todo el país, donde un sistema caído no es opción. Ese mismo cuidado llega a tu negocio."
+        },
+        {
+          "titulo": "Mirada de grupo empresarial",
+          "texto": "Experiencia internacional en corporaciones que dirigen a otras empresas: cómo se organiza la operación, cómo se vende, cómo se mueve la mercancía y cuándo reponer. Eso se nota en cómo pensamos tu sistema."
+        },
+        {
+          "titulo": "La seguridad primero",
+          "texto": "Conexión cifrada, tus datos no se venden y el soporte entra solo con tu permiso."
+        },
+        {
+          "titulo": "Tecnología actual",
+          "texto": "Las mismas herramientas que usan las plataformas grandes, sin que tengas que entenderlas."
+        }
+      ],
+      "stackTitulo": "Con qué construimos",
+      "stack": ["Astro", "Laravel", "Vue", "MySQL", "Cloudflare", "Pruebas automáticas"]
+    },
     "invisible": [
       "Qué tan pesada es tu página con los datos móviles de aquí.",
       "Dónde vive tu base de datos y cómo se respalda.",
