@@ -1,7 +1,7 @@
 ---
 titulo: "Política de privacidad"
 descripcion: "Qué datos trata synti.dev, para qué y cuáles son tus derechos."
-actualizado: "2026-11-20"
+actualizado: "2026-12-13"
 ---
 
 En SYNTIdev tratamos los datos de las personas que visitan **synti.dev** con el mismo criterio con el que construimos sistemas: lo mínimo necesario, guardado con cuidado y sin sorpresas. Esta política explica qué datos tratamos hoy, para qué y qué puedes hacer con ellos.
@@ -10,17 +10,18 @@ En SYNTIdev tratamos los datos de las personas que visitan **synti.dev** con el 
 
 El responsable del sitio es SYNTIdev, fundado por Carlos Bolívar.
 
-- Razón social y registro fiscal: [PENDIENTE: razón social y RIF]
-- Contacto para temas de privacidad: [PENDIENTE: correo de privacidad]
-- WhatsApp: +58 424-324-4788
+- Titular y registro fiscal: Carlos Bolívar, RIF V-12361774-2
+- Contacto, también para temas de privacidad: WhatsApp +58 424-3244788
 
 ## Qué datos tratamos hoy
 
 **Lo que nos escribes tú.** Cuando nos contactas por WhatsApp, recibimos los datos que tú decides compartir en esa conversación: tu nombre, tu número y lo que nos cuentes de tu negocio. Esa conversación ocurre en WhatsApp y se rige también por las condiciones de ese servicio.
 
+**El formulario de contacto.** Lo que escribes en el formulario de la página no se envía a nuestro servidor ni se guarda en este sitio: al enviarlo, tu navegador abre WhatsApp con el mensaje armado para que tú decidas mandarlo.
+
 **Registros técnicos del servidor.** Como cualquier sitio web, el servidor que entrega estas páginas registra datos técnicos de cada visita: dirección IP, fecha y hora, página solicitada, navegador y sistema operativo. Los usamos solo para mantener el sitio funcionando, diagnosticar errores y protegerlo de abusos.
 
-**Lo que no hacemos.** Este sitio no usa cookies de seguimiento ni publicidad, no tiene píxeles de redes sociales ni herramientas de analítica de terceros, y no compra ni vende datos. Las fuentes tipográficas se sirven desde nuestro propio servidor, así que tu visita no se informa a terceros por ese medio.
+**Lo que no hacemos.** Este sitio no usa cookies (lo explicamos en la [Política de cookies](/cookies)), no tiene píxeles de redes sociales ni herramientas de analítica de terceros, y no compra ni vende datos. Las fuentes tipográficas se sirven desde nuestro propio servidor, así que tu visita no se informa a terceros por ese medio.
 
 ## Para qué los usamos
 
@@ -52,4 +53,4 @@ El sitio se sirve siempre por conexión cifrada (HTTPS). Los accesos al servidor
 
 ## Cambios en esta política
 
-Si cambia la forma en que tratamos datos (por ejemplo, si agregamos un formulario de contacto o medición de visitas propia), actualizaremos esta página antes de que el cambio entre en funcionamiento y cambiaremos la fecha de actualización.
+Si cambia la forma en que tratamos datos (por ejemplo, si el formulario de contacto empieza a guardar datos o si agregamos medición de visitas propia), actualizaremos esta página antes de que el cambio entre en funcionamiento y cambiaremos la fecha de actualización.

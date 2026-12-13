@@ -1,0 +1,37 @@
+---
+// Lo que escuchamos en los negocios: cuatro frases en una bandeja.
+import site from '../../content/site.json';
+const { escuchamos } = site.hero;
+---
+
+<section class="escucha">
+  <h2>{escuchamos.titulo}</h2>
+  <div class="bandeja sube">
+    {escuchamos.frases.map((f) => (
+      <figure class="frase aqui"><blockquote>“{f}”</blockquote></figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .escucha { max-width: var(--ancho-escucha); margin-inline: auto; padding: var(--s-7) var(--s-5) var(--s-9); text-align: center; }
+  h2 { margin-bottom: var(--s-5); font-size: var(--fs-meta); font-weight: 400; letter-spacing: normal; line-height: var(--texto-interlinea); color: var(--texto-suave); }
+  .bandeja {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-3);
+    padding: var(--bandeja-pad);
+    border-radius: var(--r-bandeja);
+    background: var(--bandeja);
+    text-align: left;
+  }
+  .frase {
+    padding: var(--fino-22) var(--fino-22) var(--fino-18);
+    border-radius: var(--r-tarjeta);
+    background: var(--superficie);
+    box-shadow: var(--e-tarjeta);
+  }
+  blockquote { font-size: var(--fs-cita-escucha); line-height: 1.45; }
+  @media (max-width: 1099px) { .bandeja { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 759px)  { .bandeja { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,37 +1,39 @@
 {
   "meta": {
     "titulo": "SYNTIdev | Vamos a donde está el problema",
-    "descripcion": "Soluciones de sistemas para negocios: entendemos cómo trabajas y construimos sobre piezas que ya funcionan en otros negocios. Más de 25 años de oficio en operación crítica.",
+    "descripcion": "Soluciones de sistemas para negocios: entendemos cómo trabajas y construimos sobre piezas que ya funcionan en otros negocios. Más de 25 años entre sistemas que no pueden detenerse y grupos empresariales.",
     "url": "https://synti.dev/",
     "imagen": "/img/og-syntidev.png",
     "imagenAlt": "SYNTI.dev. Vamos a donde está el problema. Y lo resolvemos con sistemas.",
-    "marca": "SYNTI.dev",
+    "marca": "SYNTIdev",
     "fundador": "Carlos Bolívar"
   },
+  "legal": {
+    "actualizado": "Última actualización:"
+  },
+  "estados": {
+    "En producción": "ok",
+    "En uso": "ok",
+    "Entregado": "ok",
+    "Demo disponible": "demo",
+    "Privado": "privado",
+    "En desarrollo": "desarrollo",
+    "Prototipo": "desarrollo"
+  },
   "nav": {
+    "marca": "SYNTI",
+    "marcaSufijo": "dev",
+    "menu": "Menú",
+    "ariaPrincipal": "Principal",
     "enlaces": [
-      {
-        "texto": "Quién está detrás",
-        "href": "#quien"
-      },
-      {
-        "texto": "Cómo trabajamos",
-        "href": "#como"
-      },
-      {
-        "texto": "Cuaderno de campo",
-        "href": "#cuaderno"
-      },
-      {
-        "texto": "Por dónde empezar",
-        "href": "#escalera"
-      },
-      {
-        "texto": "Casos",
-        "href": "#casos"
-      }
+      { "texto": "El problema", "href": "/#problema" },
+      { "texto": "Soluciones", "href": "/#soluciones" },
+      { "texto": "Casos", "href": "/#casos" },
+      { "texto": "Cuaderno", "href": "/#cuaderno" },
+      { "texto": "Quién está detrás", "href": "/#quien" }
     ],
-    "cta": "Conversemos"
+    "secundario": "Escríbenos",
+    "cta": "Cuéntanos tu caso"
   },
   "hero": {
     "lineas": [
@@ -39,15 +41,25 @@
       "está el problema."
     ],
     "remate": "Y lo resolvemos con sistemas.",
-    "bajada": "Entendemos cómo trabaja tu negocio y lo resolvemos sobre piezas que ya funcionan en otros: más rápido, más barato y con menos riesgo.",
+    "bajada": "Entendemos cómo trabaja tu negocio y armamos la solución con piezas que ya funcionan en otros. Lo que falta, lo construimos.",
+    "chip": "Soluciones por piezas para tu negocio",
+    "piezas": [
+      "Página web",
+      "Pedidos por WhatsApp",
+      "Catálogo en línea",
+      "Caja cuadrada",
+      "Inventario",
+      "Cartera y cobranza",
+      "Conciliación de pagos",
+      "Taller",
+      "Flota",
+      "Indicadores",
+      "Sucursales",
+      "La pieza que te falta"
+    ],
+    "nota": "Cada negocio arma su sistema pieza por pieza. Empieza por la que más le duele y suma las demás cuando las necesite.",
     "ctaPrincipal": "Cuéntanos tu caso",
     "ctaSecundario": "Ver el cuaderno de campo",
-    "escena": {
-      "barra": "activopos.com/catalogo",
-      "ventanaAlt": "Catálogo en línea de ActivoPOS con sus categorías de productos",
-      "telefonoAlt": "Tienda en línea hecha con lleva.app vista en un teléfono",
-      "leyenda": "Pantallas reales: catálogo ActivoPOS y tienda lleva.app (demos públicas)."
-    },
     "escuchamos": {
       "titulo": "Lo que escuchamos en los negocios",
       "frases": [
@@ -59,6 +71,9 @@
     }
   },
   "quien": {
+    "kicker": "Quién está detrás",
+    "foto": "",
+    "fotoAlt": "Carlos Bolívar en un negocio",
     "titulo": "Tres oficios antes de escribir una línea de código.",
     "cita": "Hoy cualquiera puede generar un sistema. Que no se caiga, que cargue con la señal que tenemos y que el dueño entienda sus números, eso sigue siendo oficio. Es lo que pongo en cada proyecto de SYNTIdev.",
     "firma": "Carlos Bolívar",
@@ -87,6 +102,30 @@
       }
     ],
     "invisibleTitulo": "Lo que no se ve",
+    "confianza": {
+      "titulo": "Por qué puedes confiar",
+      "resumen": "Más de 25 años entre sistemas que no pueden detenerse y grupos empresariales.",
+      "items": [
+        {
+          "titulo": "Estándar de sistemas nacionales",
+          "texto": "Aprendí en bancos y telefónicas que operan en todo el país, donde un sistema caído no es opción. Ese mismo cuidado llega a tu negocio."
+        },
+        {
+          "titulo": "Mirada de grupo empresarial",
+          "texto": "Experiencia internacional en corporaciones que dirigen a otras empresas: cómo se organiza la operación, cómo se vende, cómo se mueve la mercancía y cuándo reponer. Eso se nota en cómo pensamos tu sistema."
+        },
+        {
+          "titulo": "La seguridad primero",
+          "texto": "Conexión cifrada, tus datos no se venden y el soporte entra solo con tu permiso."
+        },
+        {
+          "titulo": "Tecnología actual",
+          "texto": "Las mismas herramientas que usan las plataformas grandes, sin que tengas que entenderlas."
+        }
+      ],
+      "stackTitulo": "Cómo lo cuidamos",
+      "stack": ["Servidor dedicado", "Conexión cifrada", "Código propio, sin plantillas", "Pruebas antes de publicar", "Vuelta atrás si algo falla"]
+    },
     "invisible": [
       "Qué tan pesada es tu página con los datos móviles de aquí.",
       "Dónde vive tu base de datos y cómo se respalda.",
@@ -98,6 +137,7 @@
   },
   "como": {
     "titulo": "Primero entendemos. Después construimos.",
+    "kicker": "Cómo trabajamos",
     "pasos": [
       {
         "titulo": "Vamos a tu negocio",
@@ -137,6 +177,7 @@
   },
   "cuaderno": {
     "titulo": "Vamos a donde está el problema. Esto es lo que encontramos.",
+    "kicker": "Cuaderno de campo",
     "bajada": "Carnicería, helados, bicicletas, hamburguesas, flotas, fincas. Ninguno se parece al otro, y ese es el punto.",
     "entradas": [
       {
@@ -296,7 +337,261 @@
     ],
     "consejo": "A veces la mejor solución no es más software, sino cambiar un paso de la operación. Si es así, también te lo decimos.",
     "demo": "Agendar una demo",
-    "demoMensaje": "Hola, vengo de synti.dev y quiero agendar una demo."
+    "demoMensaje": "Hola, vengo de synti.dev y quiero agendar una demo.",
+    "kicker": "Piezas en vitrina",
+    "notaEjemplo": "Datos de ejemplo",
+    "abrir": "Abrir",
+    "sinEnlace": {
+      "privado": "Sistema privado: datos ficticios",
+      "demo": "Demo disponible a pedido"
+    },
+    "marcasTitulo": "Productos y piezas que ya están en marcha",
+    "marcas": [
+      "ActivoPOS",
+      "SYNTIweb",
+      "lleva.app",
+      "ordena.menu",
+      "MecaFlow",
+      "Kredix",
+      "Protege Colitas"
+    ],
+    "vitrina": [
+      {
+        "pieza": "ActivoPOS",
+        "emu": "activopos",
+        "ancho": 2
+      },
+      {
+        "pieza": "SYNTIweb",
+        "emu": "syntiweb",
+        "ancho": 2,
+        "texto": "Tu página propia, rápida y en tu dominio. La hacemos y la publicamos por ti.",
+        "adaptado": "",
+        "enlaces": [
+          {
+            "texto": "syntiweb.com",
+            "href": "https://syntiweb.com"
+          }
+        ]
+      },
+      {
+        "pieza": "lleva.app",
+        "emu": "lleva",
+        "ancho": 1,
+        "texto": "Catálogo en línea para tiendas, con pedidos ordenados por WhatsApp.",
+        "estado": "En producción",
+        "enlaces": [
+          {
+            "texto": "lleva.app",
+            "href": "https://lleva.app"
+          }
+        ]
+      },
+      {
+        "pieza": "ordena.menu",
+        "emu": "ordena",
+        "ancho": 1,
+        "texto": "Carta digital para restaurantes, con pedidos desde el teléfono.",
+        "estado": "En producción",
+        "enlaces": [
+          {
+            "texto": "ordena.menu",
+            "href": "https://ordena.menu"
+          }
+        ]
+      },
+      {
+        "pieza": "Kredix",
+        "emu": "kredix",
+        "ancho": 2,
+        "sinEnlace": "privado"
+      },
+      {
+        "pieza": "MecaFlow",
+        "emu": "mecaflow",
+        "ancho": 2,
+        "sinEnlace": "demo"
+      }
+    ],
+    "textoSolo": [
+      "Desarrollos a medida",
+      "Sport Bar",
+      "Gestión de fincas"
+    ],
+    "emulaciones": {
+      "activopos": {
+        "dia": "Tu día, hoy",
+        "vendido": "$284,50",
+        "vendidoTexto": "Vendido hasta ahora",
+        "cuadre": "Caja cuadrada al cierre",
+        "tasa": "Precios en dólares y bolívares a la tasa del día",
+        "venta": "Venta en curso",
+        "items": [
+          {
+            "nombre": "Harina de maíz 1 kg",
+            "cantidad": "3",
+            "precio": "$1,35"
+          },
+          {
+            "nombre": "Aceite 1 L",
+            "cantidad": "1",
+            "precio": "$4,20"
+          },
+          {
+            "nombre": "Café 250 g",
+            "cantidad": "2",
+            "precio": "$3,10"
+          }
+        ],
+        "totalTexto": "Total",
+        "total": "$14,45",
+        "cobrar": "Cobrar"
+      },
+      "syntiweb": {
+        "url": "panaderialaesquina.ejemplo",
+        "negocio": "La Esquina",
+        "menu": [
+          "Menú",
+          "Horario",
+          "Ubicación"
+        ],
+        "titulo": "Pan recién hecho,",
+        "tituloAcento": "todos los días.",
+        "texto": "Encarga por WhatsApp y retira sin hacer cola.",
+        "boton": "Pedir por WhatsApp",
+        "productos": [
+          "Canilla",
+          "Golfeado",
+          "Cachito",
+          "Torta"
+        ]
+      },
+      "lleva": {
+        "tienda": "Moda Isla",
+        "buscar": "Buscar productos",
+        "categorias": [
+          "Todo",
+          "Ropa",
+          "Accesorios"
+        ],
+        "productos": [
+          {
+            "nombre": "Franela",
+            "precio": "$12",
+            "icono": "franela"
+          },
+          {
+            "nombre": "Gorra",
+            "precio": "$9",
+            "icono": "gorra"
+          },
+          {
+            "nombre": "Bolso",
+            "precio": "$22",
+            "icono": "bolso"
+          },
+          {
+            "nombre": "Reloj",
+            "precio": "$35",
+            "icono": "reloj"
+          }
+        ],
+        "pedir": "Pedir por WhatsApp",
+        "total": "$43"
+      },
+      "ordena": {
+        "local": "Brasa 44",
+        "estado": "Abierto, pedidos por WhatsApp",
+        "seccion": "Destacados",
+        "platos": [
+          {
+            "nombre": "Hamburguesa clásica",
+            "detalle": "Carne, queso, vegetales",
+            "precio": "$6,50"
+          },
+          {
+            "nombre": "Papas rústicas",
+            "detalle": "Con salsa de la casa",
+            "precio": "$3,00"
+          },
+          {
+            "nombre": "Malteada",
+            "detalle": "Vainilla o chocolate",
+            "precio": "$4,00"
+          }
+        ],
+        "verPedido": "Ver pedido (2)",
+        "total": "$9,50"
+      },
+      "kredix": {
+        "titulo": "Cartera por antigüedad",
+        "hoy": "Hoy",
+        "filas": [
+          {
+            "iniciales": "MG",
+            "nombre": "María G.",
+            "saldo": "$120",
+            "dias": 12,
+            "diasTexto": "12 días"
+          },
+          {
+            "iniciales": "JR",
+            "nombre": "José R.",
+            "saldo": "$340",
+            "dias": 38,
+            "diasTexto": "38 días"
+          },
+          {
+            "iniciales": "LP",
+            "nombre": "Luisa P.",
+            "saldo": "$85",
+            "dias": 3,
+            "diasTexto": "3 días"
+          },
+          {
+            "iniciales": "CA",
+            "nombre": "Carlos A.",
+            "saldo": "$510",
+            "dias": 74,
+            "diasTexto": "74 días"
+          }
+        ],
+        "calleTitulo": "Dinero en la calle",
+        "calle": "$1.055",
+        "calleTexto": "Otorgado contra cobrado",
+        "conciliado": "Pago conciliado",
+        "conciliadoTexto": "Zelle de José R. con referencia y comprobante. Ya bajó su saldo."
+      },
+      "mecaflow": {
+        "orden": "Orden 1043",
+        "estado": "En taller",
+        "unidad": "Camioneta de reparto, sucursal centro",
+        "pasos": [
+          {
+            "titulo": "Recepción",
+            "detalle": "Fotos de entrada",
+            "estado": "hecho"
+          },
+          {
+            "titulo": "Diagnóstico",
+            "detalle": "Pastillas y discos",
+            "estado": "hecho"
+          },
+          {
+            "titulo": "Reparación",
+            "detalle": "En curso, técnico Luis",
+            "estado": "actual"
+          },
+          {
+            "titulo": "Entrega",
+            "detalle": "Pendiente",
+            "estado": "pendiente"
+          }
+        ],
+        "fotos": "Fotos de entrada adjuntas a la orden",
+        "historial": "Historial de la unidad: 6 servicios, último hace 45 días"
+      }
+    }
   },
   "principio": {
     "titulo": "Si no es funcional, no es SYNTI.",
@@ -307,21 +602,60 @@
     "titulo": "Protege Colitas",
     "texto": "Después de los terremotos de junio de 2026, SYNTIdev levantó como servicio social una plataforma para reunir mascotas perdidas con sus familias, con veterinarios voluntarios y centros de acopio en varios estados.",
     "enlaceTexto": "protegecolitas.org",
-    "enlace": "https://protegecolitas.org"
+    "enlace": "https://protegecolitas.org",
+    "etiqueta": "Acción social",
+    "fecha": "Junio de 2026",
+    "selloEtiqueta": "Sello de acción social de SYNTIdev: Protege Colitas",
+    "pie": "Acción social: Protege Colitas, 2026"
   },
   "contacto": {
     "titulo": "Cuéntanos tu problema, no tu presupuesto.",
     "texto": "La primera conversación es para entender. Si lo que necesitas ya existe y no nos necesitas, te lo decimos. Y hablas directamente con quien diseña tu solución.",
     "whatsappTexto": "Escribir por WhatsApp",
     "whatsapp": "584243244788",
-    "whatsappMensaje": "Hola, vengo de synti.dev y quiero contarles mi caso."
+    "whatsappMensaje": "Hola, vengo de synti.dev y quiero contarles mi caso.",
+    "telefono": "+58 424-3244788",
+    "telefonoTel": "+584243244788",
+    "telefonoTexto": "O llama al",
+    "tarjetaTitulo": "La primera conversación es para entender",
+    "puntos": ["Cómo trabaja tu negocio hoy", "Dónde se pierde dinero y tiempo", "Qué pieza resuelve primero"],
+    "formulario": {
+      "titulo": "Cuéntanos tu caso",
+      "nombre": "Tu nombre",
+      "negocio": "Tu negocio",
+      "negocioAyuda": "Qué vendes y dónde",
+      "problema": "¿Qué problema tiene tu negocio?",
+      "problemaAyuda": "Cuéntanoslo con tus palabras",
+      "enviar": "Enviar mi caso por WhatsApp",
+      "nota": "Al enviar se abre WhatsApp con tu mensaje listo para mandar. Este sitio no guarda lo que escribes.",
+      "notaEnlace": "Privacidad",
+      "plantilla": {
+        "saludo": "Hola, vengo de synti.dev.",
+        "nombre": "Soy {v}.",
+        "negocio": "Mi negocio: {v}.",
+        "problema": "{v}"
+      }
+    }
   },
   "footer": {
-    "izquierda": "© 2026 SYNTIdev · Fundado por Carlos Bolívar",
+    "hecho": "Desde Margarita, para toda Venezuela: sistemas para el país que estamos levantando.",
+    "palabra": "SYNTIdev",
+    "union": "y",
+    "izquierda": "© 2026 SYNTIdev. Fundado por Carlos Bolívar.",
     "legal": [
       { "texto": "Privacidad", "href": "/privacidad" },
-      { "texto": "Términos", "href": "/terminos" }
+      { "texto": "Términos", "href": "/terminos" },
+      { "texto": "Cookies", "href": "/cookies" }
     ],
+    "separador": ",",
+    "ariaLegal": "Legal",
+    "whatsapp": "WhatsApp",
+    "compromisos": [
+      "Sin cookies de seguimiento ni píxeles de terceros",
+      "Tus datos son tuyos: si te vas, te los llevas",
+      "Hablas directo con quien construye"
+    ],
+    "empresa": "RIF V-12361774-2",
     "derecha": "Venezuela, México y atención remota"
   },
   "transformacion": {
@@ -329,6 +663,8 @@
     "titulo": "Así lo dejamos funcionando.",
     "tituloEspejo": "¿Así quieres volver a trabajar?",
     "invita": "Cuéntanos tu caso",
+    "kicker": "El problema y la solución",
+    "bajada": "Ocho problemas que vemos una y otra vez, y en qué se convierten cuando el negocio corre sobre un sistema.",
     "pares": [
       { "problema": "Ventas sin control", "solucion": "Caja cuadrada", "beneficio": "Cada venta queda registrada." },
       { "problema": "¿Quién me debe?", "solucion": "Cartera al día", "beneficio": "Sabes quién debe y desde cuándo." },
@@ -348,56 +684,25 @@
         "titulo": "Aparece",
         "texto": "Tu página web, propia y rápida. Que te encuentren antes que a la competencia.",
         "marca": "SYNTIweb",
-        "href": "https://syntiweb.com",
-        "pantallas": [
-          {
-            "src": "/img/pantallas/syntiweb.webp",
-            "w": 1200,
-            "h": 750,
-            "alt": "Página de SYNTIweb"
-          }
-        ]
+        "href": "https://syntiweb.com"
       },
       {
         "titulo": "Vende",
         "texto": "Catálogo o menú en línea que recibe pedidos por WhatsApp, ordenados.",
         "marca": "lleva.app · ordena.menu",
-        "href": "https://lleva.app",
-        "pantallas": [
-          {
-            "src": "/img/pantallas/ordena-menu.webp",
-            "w": 780,
-            "h": 1588,
-            "alt": "Menú digital de Ordena"
-          },
-          {
-            "src": "/img/pantallas/lleva-tienda.webp",
-            "w": 780,
-            "h": 1588,
-            "alt": "Tienda de lleva.app"
-          }
-        ]
+        "href": "https://lleva.app"
       },
       {
         "titulo": "Controla",
         "texto": "Caja, inventario y finanzas del día. Sabes cuánto vendiste sin cuadrar cuadernos.",
         "marca": "ActivoPOS",
-        "href": "https://activopos.com",
-        "pantallas": [
-          {
-            "src": "/img/pantallas/activopos-catalogo.webp",
-            "w": 2049,
-            "h": 960,
-            "alt": "Catálogo de ActivoPOS"
-          }
-        ]
+        "href": "https://activopos.com"
       },
       {
         "titulo": "Crece",
         "texto": "Crédito y cobranza, talleres y flotas. Sistemas que ordenan lo que más dinero mueve.",
         "marca": "Kredix · MecaFlow",
-        "href": "#casos",
-        "pantallas": []
+        "href": "#casos"
       }
     ],
     "semaforo": [
@@ -405,10 +710,21 @@
       "Atrasado",
       "En riesgo"
     ],
+    "kicker": "Crecimiento por piezas",
+    "etiquetaPieza": "Pieza",
+    "quinta": {
+      "etiqueta": "Pieza 5, sin límite",
+      "titulo": "La que tu negocio necesite",
+      "texto": "Desarrollos a medida para empresas que operan puertas adentro, y otras soluciones que hoy no están en vitrina.",
+      "cta": "Cuéntanos qué falta"
+    },
+    "cierre": "Cada pieza encaja en la anterior: los mismos clientes, los mismos datos, el mismo panel. No acumulas programas sueltos.",
     "ademas": "Además: desarrollos a medida para empresas que operan puertas adentro, y otras soluciones que hoy no están en vitrina."
   },
   "casos": {
     "titulo": "Casos: cómo se conectan los sistemas",
+    "kicker": "Casos",
+    "diagramaEtiqueta": "Circuito de {nombre}: {nodos}, conectados a {centro}.",
     "selectorEtiqueta": "Elige un caso",
     "cta": "Cuéntanos tu caso",
     "lista": [

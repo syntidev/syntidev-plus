@@ -1,54 +1,94 @@
 ---
 import site from '../../content/site.json';
-const { nav } = site;
+import Isotipo from '../ui/Isotipo.astro';
+
+const { nav, contacto } = site;
+const whatsapp = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`;
 ---
 
-<header class="nav">
-  <div class="wrap nav__in">
-    <a class="marca" href="#inicio" aria-label="SYNTI.dev, inicio">
-      <svg class="marca__iso" viewBox="0 0 100 100" aria-hidden="true">
-        <path class="iso-br" d="M 18,18 L 48,18 Q 54,18 54,24 L 54,30 L 30,30 L 30,54 L 24,54 Q 18,54 18,48 Z" />
-        <path class="iso-br" d="M 82,82 L 52,82 Q 46,82 46,76 L 46,70 L 70,70 L 70,46 L 76,46 Q 82,46 82,52 Z" />
-        <circle class="iso-a" cx="71" cy="29" r="13" />
-        <circle class="iso-b" cx="29" cy="71" r="13" />
-      </svg>
-      <span class="marca__txt">SYNTI<span class="marca__punto">.</span><span class="marca__dev">dev</span></span>
-    </a>
-    <nav aria-label="Principal">
-      <ul class="nav__links">
-        {nav.enlaces.map((e) => <li><a href={e.href}>{e.texto}</a></li>)}
-      </ul>
+<header class="cab">
+  <a class="marca" href="/">
+    <Isotipo />
+    <span class="marca__txt">{nav.marca}<span class="marca__sufijo">{nav.marcaSufijo}</span></span>
+  </a>
+  <nav class="cab__nav" aria-label={nav.ariaPrincipal}>
+    {nav.enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
+  </nav>
+  <details class="menu">
+    <summary aria-label={nav.menu}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </summary>
+    <nav class="menu__panel" aria-label={nav.ariaPrincipal}>
+      {nav.enlaces.map((e) => <a href={e.href}>{e.texto}</a>)}
+      <a href={whatsapp}>{nav.secundario}</a>
     </nav>
-    <a class="btn btn--accion nav__cta" href="#contacto">{nav.cta}</a>
+  </details>
+  <div class="cab__botones">
+    <a class="boton boton--claro cab__secundario" href={whatsapp}>{nav.secundario}</a>
+    <a class="boton boton--noche" href="/#contacto">{nav.cta}</a>
   </div>
 </header>
 
 <style>
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: color-mix(in srgb, var(--arena) 90%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: var(--borde);
+  .cab {
+    position: relative;
+    z-index: var(--z-menu);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    max-width: var(--ancho-cabecera);
+    margin-inline: auto;
+    padding: var(--cab-pad-y) var(--cab-pad-x);
   }
-  .nav__in { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); height: var(--nav-alto); }
-  .marca { display: inline-flex; align-items: center; gap: var(--s-3); min-height: var(--toque); text-decoration: none; }
-  .marca__iso { width: var(--iso); height: var(--iso); transition: transform var(--t-medio) var(--ola-suave); }
-  .marca:hover .marca__iso { transform: rotate(90deg); }
-  .iso-br { fill: var(--caribe); }
-  .iso-a { fill: var(--sol); }
-  .iso-b { fill: var(--sol); }
-  .marca__txt { font: 600 var(--fs-marca) var(--fuente-titulo); letter-spacing: -.01em; }
-  .marca__punto { font: 500 var(--fs-peq) var(--fuente-mono); color: var(--sol); }
-  .marca__dev { font: 500 var(--fs-peq) var(--fuente-mono); color: var(--caribe); }
-  .nav__links { display: flex; gap: var(--s-6); font-size: var(--fs-peq); }
-  .nav__links a { text-decoration: none; color: var(--grafito); white-space: nowrap; transition: color var(--t-rapido) var(--ola-suave); }
-  .nav__links a:hover { color: var(--tinta); }
-  .nav__cta { min-height: var(--toque-compacto); padding-block: var(--s-2); }
-  /* con 5 enlaces el menu necesita ~1100px sin partir lineas */
-  @media (max-width: 1100px) {
-    .nav__links { display: none; }
-    .nav__cta { min-height: var(--toque); }
+  .marca { display: flex; align-items: center; gap: var(--hueco-marca); min-height: var(--toque-compacto); text-decoration: none; }
+  .marca__txt { font-size: var(--fs-marca); font-weight: var(--peso-fuerte); letter-spacing: var(--tracking-marca); }
+  .marca__sufijo { font-weight: 400; color: var(--texto-suave); }
+  .cab__nav { display: flex; gap: var(--hueco-nav); font-size: var(--fs-meta); }
+  .cab__nav a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); color: var(--texto-suave); text-decoration: none; }
+  .cab__nav a:hover { color: var(--caribe); }
+  .cab__botones { display: flex; flex-wrap: wrap; gap: var(--hueco-botones); }
+
+  .menu { display: none; }
+  .menu summary {
+    display: grid;
+    place-items: center;
+    width: var(--toque-compacto);
+    height: var(--toque-compacto);
+    border-radius: var(--r-pill);
+    background: var(--superficie);
+    box-shadow: var(--e-tarjeta);
+    cursor: pointer;
+    list-style: none;
+  }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu svg { width: var(--s-5); fill: none; stroke: var(--tinta); stroke-width: 1.8; stroke-linecap: round; }
+  .menu__panel {
+    position: absolute;
+    top: 100%;
+    left: var(--cab-pad-x);
+    right: var(--cab-pad-x);
+    display: grid;
+    padding: var(--s-2);
+    border-radius: var(--r-tarjeta);
+    background: var(--superficie);
+    box-shadow: var(--e-objeto);
+  }
+  .menu__panel a { display: flex; align-items: center; min-height: var(--toque); padding-inline: var(--s-3); text-decoration: none; }
+
+  @media (max-width: 1099px) {
+    .cab__nav, .cab__secundario { display: none; }
+    .menu { display: block; order: 1; }
+    .marca { margin-right: auto; }
+  }
+  /* una sola fila: logo, CTA compacto, menú */
+  @media (max-width: 759px) {
+    .cab { --cab-pad-x: var(--s-5); --cab-pad-y: var(--cab-pad-y-movil); --pad-boton: var(--pad-boton-compacto); flex-wrap: nowrap; gap: var(--s-2); }
+  }
+  /* en 320px no cabe la palabra: queda el isotipo, con el nombre para lectores de pantalla */
+  @media (max-width: 374px) {
+    .cab { --cab-pad-x: var(--s-4); }
+    .marca__txt { position: absolute; clip-path: inset(50%); white-space: nowrap; }
   }
 </style>

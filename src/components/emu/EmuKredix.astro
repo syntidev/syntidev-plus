@@ -1,0 +1,57 @@
+---
+// Kredix recreado en código (sistema privado): cartera por antigüedad. Datos ficticios.
+import type { EmuKredix } from '../../types/emu';
+interface Props { d: EmuKredix }
+const { d } = Astro.props;
+const nivel = (dias: number): string => (dias >= 60 ? 'vencido' : dias >= 30 ? 'riesgo' : 'ok');
+---
+
+<div class="emu" aria-hidden="true">
+  <div class="cartera">
+    <div class="cab"><b>{d.titulo}</b><span>{d.hoy}</span></div>
+    {d.filas.map((f) => (
+      <div class="fila">
+        <span class="ini">{f.iniciales}</span>
+        <span class="nom">{f.nombre}</span>
+        <b>{f.saldo}</b>
+        <span class="dias">
+          <span>{f.diasTexto}</span>
+          <meter class={nivel(f.dias)} min="0" max="90" value={Math.min(f.dias, 90)}></meter>
+        </span>
+      </div>
+    ))}
+  </div>
+  <div class="lado">
+    <div class="calle"><span>{d.calleTitulo}</span><b>{d.calle}</b><span>{d.calleTexto}</span></div>
+    <div class="pago"><span class="sello">{d.conciliado}</span><p>{d.conciliadoTexto}</p></div>
+  </div>
+</div>
+
+<style>
+  .emu { height: var(--pantalla-alto); display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--fino-14); padding: var(--fino-16) var(--fino-18); background: var(--kdx-fondo); font-family: var(--fuente); color: var(--tinta); }
+  .cartera { padding: var(--fino-12) var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--kdx-linea); }
+  .cab { display: flex; justify-content: space-between; font-size: var(--emu-fs-4); }
+  .cab b { font-weight: 600; }
+  .cab span { color: var(--kdx-texto-suave); }
+  .fila { display: grid; grid-template-columns: var(--fino-26) minmax(0, 1fr) var(--fino-44) var(--medida-74); gap: var(--fino-8); align-items: center; padding: var(--fino-8) 0; border-bottom: var(--fino-1) solid var(--kdx-linea); font-size: var(--emu-fs-4); }
+  .ini { display: grid; place-items: center; width: var(--fino-26); height: var(--fino-26); border-radius: var(--emu-r-2); background: var(--kdx-avatar); font-size: var(--emu-fs-2); color: var(--kdx-texto-suave); }
+  .nom { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .fila b { font-weight: 600; }
+  .dias { display: flex; flex-direction: column; gap: var(--fino-3); font-size: var(--emu-fs-2); color: var(--kdx-texto-suave); }
+  meter { width: 100%; height: var(--fino-4); border: 0; border-radius: var(--fino-2); background: var(--kdx-linea); appearance: none; }
+  meter::-webkit-meter-bar { height: var(--fino-4); border: 0; border-radius: var(--fino-2); background: var(--kdx-linea); }
+  meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value { border-radius: var(--fino-2); background: var(--kdx-ok); }
+  meter::-moz-meter-bar { border-radius: var(--fino-2); background: var(--kdx-ok); }
+  meter.riesgo::-webkit-meter-optimum-value, meter.riesgo::-webkit-meter-suboptimum-value, meter.riesgo::-webkit-meter-even-less-good-value { background: var(--kdx-riesgo); }
+  meter.riesgo::-moz-meter-bar { background: var(--kdx-riesgo); }
+  meter.vencido::-webkit-meter-optimum-value, meter.vencido::-webkit-meter-suboptimum-value, meter.vencido::-webkit-meter-even-less-good-value { background: var(--kdx-vencido); }
+  meter.vencido::-moz-meter-bar { background: var(--kdx-vencido); }
+  .lado { display: flex; flex-direction: column; gap: var(--fino-10); }
+  .calle { display: flex; flex-direction: column; padding: var(--fino-12) var(--fino-14); border-radius: var(--emu-r-5); background: var(--noche); color: var(--superficie); font-size: var(--emu-fs-2); }
+  .calle span { color: var(--kdx-sobre-noche); }
+  .calle b { font-size: var(--emu-fs-8); font-weight: 600; line-height: 1.2; }
+  .pago { padding: var(--fino-12) var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--kdx-linea); font-size: var(--emu-fs-3); }
+  .sello { display: inline-block; padding: var(--fino-2) var(--fino-8); border-radius: var(--r-pill); background: var(--kdx-conciliado); color: var(--kdx-conciliado-texto); font-size: var(--emu-fs-2); }
+  .pago p { margin-top: var(--fino-6); color: var(--kdx-texto-suave); }
+  @media (max-width: 759px) { .emu { grid-template-columns: minmax(0, 1fr); } .lado { display: none; } }
+</style>

@@ -1,7 +1,7 @@
 ---
 titulo: "Términos de uso"
 descripcion: "Las condiciones para usar el sitio synti.dev."
-actualizado: "2026-11-20"
+actualizado: "2026-12-13"
 ---
 
 Estos términos regulan el uso del sitio **synti.dev**. Al navegarlo, aceptas estas condiciones. Si no estás de acuerdo con ellas, te pedimos no usar el sitio.
@@ -10,8 +10,8 @@ Estos términos regulan el uso del sitio **synti.dev**. Al navegarlo, aceptas es
 
 synti.dev es el sitio de SYNTIdev, fundado por Carlos Bolívar, que diseña y construye soluciones de sistemas para negocios.
 
-- Razón social y registro fiscal: [PENDIENTE: razón social y RIF]
-- Contacto: [PENDIENTE: correo de contacto] · WhatsApp +58 424-324-4788
+- Titular y registro fiscal: Carlos Bolívar, RIF V-12361774-2
+- Contacto: WhatsApp +58 424-3244788
 
 ## Para qué sirve este sitio
 
@@ -42,7 +42,7 @@ Trabajamos para que el sitio esté disponible y su información sea correcta, pe
 
 ## Privacidad
 
-El tratamiento de datos se explica en nuestra [Política de privacidad](/privacidad).
+El tratamiento de datos se explica en nuestra [Política de privacidad](/privacidad) y el uso de cookies, en la [Política de cookies](/cookies).
 
 ## Ley aplicable
 

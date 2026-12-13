@@ -1,0 +1,115 @@
+---
+// El problema y la solución: primera hoja blanca, con reglas en los márgenes y ocho pares.
+import site from '../../content/site.json';
+const { transformacion: t } = site;
+const marcas = Array.from({ length: 34 }, (_, i) => i * 50);
+---
+
+<section class="hoja" id="problema" aria-labelledby="problema-t">
+  <div class="regla regla--izq" aria-hidden="true">{marcas.map((n) => <span data-n={n}></span>)}</div>
+  <div class="regla regla--der" aria-hidden="true">{marcas.map((n) => <span data-n={n}></span>)}</div>
+
+  <div class="hoja__in">
+    <p class="kicker">{t.kicker}</p>
+    <h2 class="sec-titulo" id="problema-t">{t.tituloAntes} {t.titulo}</h2>
+    <p class="sec-bajada">{t.bajada}</p>
+
+    <ul class="bandeja sube">
+      {t.pares.map((p) => (
+        <li class="par aqui">
+          <span class="problema"><span class="tachado">{p.problema}</span></span>
+          <svg class="flecha" viewBox="0 0 40 12" aria-hidden="true"><path d="M2,6 H34 M28,1 L35,6 L28,11" /></svg>
+          <span>
+            <b>{p.solucion}</b>
+            <span class="beneficio">{p.beneficio}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+
+    <p class="espejo">{t.tituloEspejo}</p>
+  </div>
+</section>
+
+<style>
+  .hoja {
+    position: relative;
+    margin-inline: var(--hoja-margen);
+    border-radius: var(--r-hoja);
+    background: var(--superficie);
+    box-shadow: var(--e-tarjeta);
+    text-align: center;
+  }
+  .hoja__in { max-width: var(--hoja-ancho); margin-inline: auto; padding: var(--hoja-pad) var(--s-5); }
+
+  .regla {
+    display: none;
+    position: absolute;
+    top: var(--regla-top);
+    bottom: 0;
+    width: var(--regla-ancho);
+    padding-top: var(--s-2);
+    overflow: hidden;
+    font-size: var(--fs-regla);
+    color: var(--regla-num);
+    -webkit-mask-image: var(--mascara-baja);
+            mask-image: var(--mascara-baja);
+  }
+  .regla span { display: block; height: var(--regla-paso); }
+  .regla span::before { content: attr(data-n); }  /* decorativo: fuera del texto del documento */
+  .regla--izq { left: calc(50% - var(--regla-izq)); border-right: var(--fino-1) solid var(--regla-linea); }
+  .regla--der { left: calc(50% + var(--regla-der)); border-left: var(--fino-1) solid var(--regla-linea); }
+  @media (min-width: 1280px) { .regla { display: block; } }
+
+  .bandeja {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-2) var(--s-4);
+    margin-top: var(--s-7);
+    padding: var(--s-3);
+    border-radius: var(--r-panel);
+    background: var(--hundido);
+    text-align: left;
+  }
+  .par {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--par-flecha) minmax(0, 1.25fr);
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--par-pad);
+    border-radius: var(--r-par);
+    background: var(--superficie);
+    box-shadow: var(--e-tarjeta);
+    view-timeline-name: --par;
+  }
+  .problema { font-size: var(--fs-texto); color: var(--texto-suave); }
+  /* en línea, para que una frase de dos renglones quede tachada en los dos */
+  .tachado {
+    background: linear-gradient(var(--trazo-tachado), var(--trazo-tachado)) no-repeat 0 55% / 100% var(--fino-1_5);
+    -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+  }
+  @supports (animation-timeline: view()) {
+    .tachado {
+      /* Longhands: el minificador fusiona animation-timeline y Chrome lo descarta */
+      animation-name: tachar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --par;
+      animation-range: entry 20% cover 45%;
+    }
+    @keyframes tachar { from { background-size: 0 var(--fino-1_5); } to { background-size: 100% var(--fino-1_5); } }
+  }
+  .flecha { width: var(--par-flecha); fill: none; stroke: var(--caribe-claro); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  b { display: block; font-size: var(--fs-par); font-weight: var(--peso-medio); color: var(--caribe); }
+  .beneficio { font-size: var(--fs-meta); color: var(--texto-suave); }
+  .espejo { margin-top: var(--fino-28); font-size: var(--fs-peq); color: var(--texto-suave); }
+
+  @media (max-width: 1099px) { .bandeja { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 759px) {
+    .hoja__in { padding: var(--s-8) var(--s-4); }
+    .par { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    /* problema arriba, flecha girada hacia abajo, solución */
+    .flecha { rotate: 90deg; margin-block: var(--s-4); margin-left: calc(var(--par-flecha) / -4); }
+  }
+</style>

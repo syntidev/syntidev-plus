@@ -1,10 +1,14 @@
-@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/source-serif-4-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/source-serif-4-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Source Serif 4'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/source-serif-4-latin-400-italic.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/ibm-plex-sans-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/ibm-plex-sans-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); }
+/* Geist: fuente del sitio */
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/geist-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/geist-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/geist-latin-600-normal.woff2') format('woff2'); }
+/* Solo para src/components/emu/ (se descargan únicamente si se usan) */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/fraunces-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/plus-jakarta-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/space-grotesk-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/space-grotesk-latin-600-normal.woff2') format('woff2'); }
 
 /* View Transitions nativas (fundido cruzado entre páginas, 0 JS) */
 @view-transition { navigation: auto; }
@@ -12,111 +16,134 @@
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--nav-alto); }
+html { scroll-behavior: smooth; }
 html, body { overflow-x: clip; }
 
 body {
-  background: var(--arena);
+  background: var(--fondo);
   color: var(--tinta);
-  font-family: var(--fuente-texto);
+  font-family: var(--fuente);
   font-size: var(--texto-base);
   line-height: var(--texto-interlinea);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-/* (v2) El grano de papel se retiró: la textura ahora es la cuadrícula de puntos de .puntos */
-
 h1, h2, h3 {
-  font-family: var(--fuente-titulo);
-  font-weight: 600;
+  font-family: var(--fuente);
+  font-weight: var(--peso-titulo);
   line-height: var(--interlinea-titulo);
-  letter-spacing: -.012em;
+  letter-spacing: var(--tracking-titulo);
   text-wrap: balance;
 }
 
+h1 { letter-spacing: var(--tracking-h1); }
+
 a { color: inherit; }
-a:not(.btn):active { color: var(--caribe); }
+a:active { color: var(--caribe); }
 ul, ol { list-style: none; }
 img, svg { display: block; max-width: 100%; }
 
-:focus-visible { outline: 2px solid var(--caribe); outline-offset: 3px; }
+:focus-visible { outline: var(--fino-2) solid var(--caribe); outline-offset: var(--fino-3); }
 
-/* ── Piezas compartidas ─────────────────────────────────── */
-.wrap { width: min(var(--ancho), 100% - 2 * var(--margen)); margin-inline: auto; }
+/* ── Piezas compartidas (v3) ──────────────────────────── */
 
-.eti {
-  font-family: var(--fuente-mono);
-  font-size: var(--fs-eti);
-  font-weight: 500;
-  letter-spacing: var(--tracking-eti);
-  text-transform: uppercase;
-  color: var(--grafito);
-}
-
-/* Rótulo: texto de apoyo en minúsculas y sin tracking (lo que no es dato) */
-.rotulo { font: 400 var(--fs-peq) / 1.4 var(--fuente-texto); color: var(--grafito); }
-
-.pendiente { outline: 1px dashed var(--coral); outline-offset: 2px; }
-
-.btn {
-  position: relative;
+/* Botones en pastilla (v3) */
+.boton {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
-  min-height: var(--toque);
-  padding: var(--s-3) var(--s-5);
-  border: var(--borde-tinta);
-  border-radius: var(--radio);
-  font: 600 var(--fs-peq) var(--fuente-texto);
+  min-height: var(--toque-compacto);
+  padding-inline: var(--pad-boton);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-meta);
+  font-weight: var(--peso-medio);
   text-decoration: none;
-  color: var(--tinta);
-  background: transparent;
-  transition: transform var(--t-rapido) var(--ola-suave), background var(--t-rapido) var(--ola-suave);
+  white-space: nowrap;
+  transition: transform var(--t-rapido) var(--ola-suave);
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0); background: var(--arena-2); }
+.boton:active { transform: scale(.97); }
+.boton--claro { background: var(--superficie); color: var(--tinta); box-shadow: var(--e-tarjeta); }
+.boton--noche { background: var(--noche); color: var(--superficie); box-shadow: var(--e-accion); }
+.boton--noche:active { color: var(--superficie); }
 
-.btn--accion { background: linear-gradient(180deg, #D14E33, var(--coral)); border-color: var(--coral); color: var(--blanco); border-radius: 6px; box-shadow: var(--luz-borde), 0 1px 2px rgba(121, 32, 15, .3); transition: transform var(--t-rapido) var(--ola-suave), box-shadow var(--t-rapido) var(--ola-suave), background var(--t-rapido); }
-.btn--accion:hover, .btn--accion:focus-visible { box-shadow: var(--luz-borde), var(--brillo-accion); }
-.btn--accion:hover { background: var(--coral-hondo); border-color: var(--coral-hondo); }
-.btn--accion:active { background: var(--coral-hondo); border-color: var(--coral-hondo); }
-/* Subrayado ondulado en "sol" que se desliza al pasar el cursor */
-.btn--accion::after {
+.boton--grande { min-height: var(--toque-grande); padding-inline: var(--pad-boton-grande); font-size: var(--fs-peq); }
+
+/* Hover «aquí estás» (DESIGN_V3 §4.5): la tarjeta sube y aparecen los corchetes del logo */
+.aqui { position: relative; transition: translate .4s var(--ola-suave), box-shadow .4s var(--ola-suave); }
+.aqui::before, .aqui::after {
   content: '';
   position: absolute;
-  left: var(--s-5); right: var(--s-5); bottom: var(--s-2);
-  height: var(--ola-alto);
-  background: var(--sol);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='5'%3E%3Cpath d='M0 2.5 Q5 0 10 2.5 T20 2.5' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0 / var(--ola-paso) var(--ola-alto);
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='5'%3E%3Cpath d='M0 2.5 Q5 0 10 2.5 T20 2.5' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x 0 0 / var(--ola-paso) var(--ola-alto);
+  width: var(--esquina);
+  height: var(--esquina);
   opacity: 0;
-  transition: opacity var(--t-rapido) var(--ola-suave);
+  pointer-events: none;
+  transition: opacity .25s, translate .4s var(--ola-suave);
 }
-.btn--accion:hover::after { opacity: 1; animation: oleaje 1.2s linear infinite; }
-@keyframes oleaje { to { -webkit-mask-position: var(--ola-paso) 0; mask-position: var(--ola-paso) 0; } }
-
-/* Encabezado de sección estilo cuaderno: número a la izquierda, título a la derecha */
-.sec { padding-block: var(--s-9); border-top: var(--borde); }
-.sec__cab { margin-bottom: var(--s-7); }
-.sec__cab h2 { font-size: var(--fs-h2); max-width: 20ch; }
-.sec__cab p { color: var(--grafito); max-width: 60ch; margin-top: var(--s-4); }
-@media (max-width: 860px) {
-  .sec { padding-block: var(--s-8); }
+.aqui::before {
+  top: calc(-1 * var(--esquina-salida));
+  left: calc(-1 * var(--esquina-salida));
+  border-top: var(--esquina-trazo) solid var(--caribe);
+  border-left: var(--esquina-trazo) solid var(--caribe);
+  border-radius: var(--esquina-radio) 0 0 0;
+  translate: var(--esquina-viaje) var(--esquina-viaje);
+}
+.aqui::after {
+  bottom: calc(-1 * var(--esquina-salida));
+  right: calc(-1 * var(--esquina-salida));
+  border-bottom: var(--esquina-trazo) solid var(--caribe);
+  border-right: var(--esquina-trazo) solid var(--caribe);
+  border-radius: 0 0 var(--esquina-radio) 0;
+  translate: calc(-1 * var(--esquina-viaje)) calc(-1 * var(--esquina-viaje));
+}
+@media (hover: hover) {
+  html .aqui:hover { translate: 0 calc(var(--fino-4) * -1); box-shadow: var(--e-hover); }
+  .aqui:hover::before, .aqui:hover::after { opacity: 1; translate: 0 0; }
+}
+html .aqui:focus-within { translate: 0 calc(var(--fino-4) * -1); box-shadow: var(--e-hover); }
+.aqui:focus-within::before, .aqui:focus-within::after { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  html .aqui:hover, html .aqui:focus-within { translate: none; }
 }
 
-/* Marea al aparecer (CSS puro, solo donde el navegador lo soporte) */
+/* Las tarjetas suben al entrar (§4.3): solo transform, sin soporte todo queda visible */
 @supports (animation-timeline: view()) {
-  .revela {
-    /* Longhands a propósito: con el shorthand el minificador fusiona animation-timeline y Chrome lo descarta */
-    animation-name: marea;
+  .sube {
+    animation-name: sube;
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-timeline: view();
-    animation-range: entry 0% cover 28%;
+    animation-range: entry 0% cover 26%;
   }
-  @keyframes marea { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes sube { from { transform: translateY(var(--fino-44)) scale(.97); } to { transform: none; } }
 }
+
+/* Cabecera de sección: pastilla, título y bajada */
+.kicker {
+  display: inline-block;
+  padding: var(--kicker-pad);
+  border-radius: var(--r-pill);
+  background: var(--superficie);
+  box-shadow: var(--e-tarjeta);
+  font-size: var(--fs-meta-chica);
+}
+.sec-titulo { max-width: var(--titulo-ancho); margin: var(--bandeja-pad) auto 0; font-size: var(--fs-h2); text-wrap: wrap; }
+.sec-bajada { max-width: var(--texto-sec-ancho); margin: var(--s-4) auto 0; font-size: var(--fs-texto-sec); color: var(--texto-suave); }
+
+/* Malla de puntos con máscara radial */
+.malla {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--malla-punto);
+  background-size: var(--malla-paso) var(--malla-paso);
+  -webkit-mask-image: var(--malla-mascara, var(--mascara-malla));
+          mask-image: var(--malla-mascara, var(--mascara-malla));
+}
+
+/* Bandejas (§4.3): se anima la bandeja completa (.bandeja.sube); las tarjetas de dentro
+   no llevan animación de scroll propia, solo el hover. Si no, se salen de la bandeja al subir. */
+.bandeja .sube { animation-name: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -125,46 +152,3 @@ img, svg { display: block; max-width: 100%; }
     scroll-behavior: auto !important;
   }
 }
-
-/* ── Sistema visual v2 ─────────────────────────────────── */
-/* Fondo de tecnología: cuadrícula de puntos + viñeta de luz cenital */
-.puntos { position: relative; isolation: isolate; overflow: clip; }
-.puntos::before {
-  content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  background-image: radial-gradient(circle, var(--puntos) 1.2px, transparent 1.6px);
-  background-size: var(--puntos-paso) var(--puntos-paso);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
-          mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
-}
-.puntos::after {
-  content: ''; position: absolute; inset: 0; z-index: -3; pointer-events: none;
-  background: radial-gradient(ellipse 70% 60% at 60% 18%, rgba(255, 255, 255, .7), transparent 70%);
-}
-
-/* Banda oscura (el 30%): redefine los colores para que los componentes se adapten solos */
-.banda {
-  --tinta: var(--sobre-oscuro);
-  --grafito: var(--sobre-oscuro-suave);
-  --texto: var(--sobre-oscuro);
-  --texto-suave: var(--sobre-oscuro-suave);
-  --linea: rgba(255, 255, 255, .12);
-  --borde: 1px solid rgba(255, 255, 255, .12);
-  --borde-tinta: 1px solid rgba(255, 255, 255, .2);
-  --espuma: rgba(255, 255, 255, .04);
-  --caribe: #8CC7DA;
-  --marca: #8CC7DA;
-  --puntos: var(--puntos-banda);
-  background: var(--banda);
-  color: var(--sobre-oscuro);
-}
-.banda.puntos::after { background: radial-gradient(ellipse 60% 55% at 30% 0%, rgba(46, 139, 168, .28), transparent 70%); }
-.banda :focus-visible { outline-color: var(--sol); }
-.banda .btn:not(.btn--accion) { border-color: rgba(255, 255, 255, .5); color: var(--sobre-oscuro); }
-
-/* Formas de marca: proporción fija, tamaño por contenedor, detrás del contenido */
-.figuras { container-type: inline-size; }
-.figura { position: absolute; pointer-events: none; z-index: -1; }
-.figura svg { width: 100%; height: auto; }
-.figura .c { fill: none; stroke: var(--marca); stroke-opacity: .2; }
-.figura .L { fill: none; stroke: var(--marca); stroke-opacity: .2; stroke-width: 7; stroke-linecap: round; }
-.figura .s { fill: var(--senal); }

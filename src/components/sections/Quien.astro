@@ -1,63 +1,133 @@
 ---
+// Quién está detrás: cita firmada, tres oficios con su lección y «Lo que no se ve».
+// La foto (4:5) solo aparece cuando quien.foto tiene una ruta real; mientras tanto, sin hueco visible.
 import site from '../../content/site.json';
 const { quien } = site;
+const conFoto = quien.foto !== '';
 ---
 
-<section class="sec banda puntos" id="quien">
-  <div class="wrap">
-    <div class="sec__cab revela">
-      <h2>{quien.titulo}</h2>
+<section class="quien" id="quien" aria-labelledby="quien-t">
+  <div class="quien__in">
+    <div class:list={['cab', { 'cab--foto': conFoto }]}>
+      {conFoto && <img class="foto" src={quien.foto} alt={quien.fotoAlt} width="440" height="550" loading="lazy" decoding="async" />}
+      <div class="titulo">
+        <p class="kicker">{quien.kicker}</p>
+        <h2 id="quien-t">{quien.titulo}</h2>
+      </div>
+      <figure class="cita">
+        <blockquote><p>“{quien.cita}”</p></blockquote>
+        <figcaption><b>{quien.firma}</b>, {quien.cargo}</figcaption>
+      </figure>
     </div>
 
-    <figure class="firma revela">
-      <blockquote>{quien.cita}</blockquote>
-      <figcaption><b>{quien.firma}</b> · {quien.cargo}</figcaption>
-    </figure>
-
-    <div class="oficios">
-      {
-        quien.oficios.map((o) => (
-          <article class="oficio revela">
-            <p class="rotulo">{o.etiqueta}</p>
-            <h3>{o.titulo}</h3>
-            <p class="oficio__texto">{o.texto}</p>
-            {o.origen && <p class="oficio__origen">{o.origen}</p>}
-            <p class="oficio__leccion">{o.leccion}</p>
-          </article>
-        ))
-      }
-    </div>
-
-    <p class="rotulo invisible__tit">{quien.invisibleTitulo}</p>
-    <ul class="invisible">
-      {quien.invisible.map((t) => <li class="revela">{t}</li>)}
+    <ul class="oficios">
+      {quien.oficios.map((o) => (
+        <li class="oficio aqui sube">
+          <p class="etiqueta">{o.etiqueta}</p>
+          <h3>{o.titulo}</h3>
+          <p class="texto">{o.texto}</p>
+          {o.origen && <p class="origen">{o.origen}</p>}
+          <p class="leccion">{o.leccion}</p>
+        </li>
+      ))}
     </ul>
+
+    <div class="invisible">
+      <h3>{quien.invisibleTitulo}</h3>
+      <ul>
+        {quien.invisible.map((item) => (
+          <li>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M2,2 h5 v2 h-3 v3 h-2 z M14,14 h-5 v-2 h3 v-3 h2 z" />
+              <circle cx="12" cy="4" r="2" />
+              <circle cx="4" cy="12" r="2" />
+            </svg>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="confianza aqui sube">
+      <div class="confianza-cab">
+        <h3>{quien.confianza.titulo}</h3>
+        <p class="resumen">{quien.confianza.resumen}</p>
+      </div>
+      <ul class="razones">
+        {quien.confianza.items.map((r) => (
+          <li>
+            <b>{r.titulo}</b>
+            <span>{r.texto}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="stack">
+        <p>{quien.confianza.stackTitulo}</p>
+        <ul>{quien.confianza.stack.map((s) => <li>{s}</li>)}</ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
-  .firma { max-width: var(--ancho-cita); margin-bottom: var(--s-8); }
-  .firma blockquote {
-    font: 400 var(--fs-cita) / 1.45 var(--fuente-titulo);
-    border-left: var(--linea-acento) solid var(--sol);
-    padding-left: var(--s-5);
+  .quien { margin-inline: var(--hoja-margen); border-radius: var(--r-hoja); background: var(--superficie); box-shadow: var(--e-tarjeta); }
+  .quien__in { max-width: var(--quien-ancho); margin-inline: auto; padding: var(--s-9) var(--s-5); }
+
+  .cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--quien-hueco); }
+  .cab--foto { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; }
+  .cab--foto .foto { grid-row: span 2; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-foto); background: var(--foto-fondo); }
+  h2 { margin-top: var(--bandeja-pad); max-width: var(--medida-560); font-size: var(--fs-h2); }
+
+  .cita blockquote { font-size: var(--fs-cita-quien); line-height: 1.45; letter-spacing: -.01em; }
+  .cita figcaption { margin-top: var(--s-4); font-size: var(--fs-peq); color: var(--texto-suave); }
+  .cita b { font-weight: var(--peso-medio); color: var(--tinta); }
+
+  .oficios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cuaderno-hueco); margin-top: var(--oficios-sep); }
+  .oficio { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--entrada-pad); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--e-tarjeta); }
+  .etiqueta { font-size: var(--fs-meta-chica); color: var(--caribe); }
+  .oficio h3 { font-size: var(--fs-oficio); font-weight: var(--peso-medio); }
+  .texto { font-size: var(--fs-peq); line-height: 1.5; color: var(--texto-suave); }
+  .origen { font-size: var(--fs-meta-chica); color: var(--texto-suave); }
+  .leccion { margin-top: auto; padding-top: var(--s-3); border-top: var(--linea-puntos); font-size: var(--fs-peq); font-weight: var(--peso-medio); }
+
+  .invisible { margin-top: var(--cuaderno-hueco); padding: var(--invisible-pad); border-radius: var(--r-invisible); background: var(--hundido); }
+  .invisible h3 { font-size: var(--fs-invisible-t); font-weight: var(--peso-medio); }
+  .invisible ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--invisible-hueco); margin-top: var(--s-4); }
+  .invisible li { display: flex; gap: var(--s-2); font-size: var(--fs-peq); line-height: 1.5; }
+  .invisible svg { flex: none; width: var(--vineta); height: var(--vineta); margin-top: var(--fino-3); }
+  .invisible path { fill: var(--caribe); }
+  .invisible circle { fill: var(--sol); }
+
+  .confianza {
+    display: grid;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 2fr);
+    gap: var(--s-4) var(--quien-hueco);
+    margin-top: var(--cuaderno-hueco);
+    padding: var(--invisible-pad);
+    border-radius: var(--r-invisible);
+    background: var(--superficie);
+    box-shadow: var(--e-tarjeta);
   }
-  .firma figcaption { margin: var(--s-4) 0 0 calc(var(--s-5) + var(--linea-acento)); font-size: var(--fs-peq); color: var(--grafito); }
-  .firma b { color: var(--tinta); }
+  .confianza h3 { font-size: var(--fs-invisible-t); font-weight: var(--peso-medio); }
+  .resumen { margin-top: var(--s-3); font-size: var(--fs-texto-sec); line-height: 1.4; color: var(--caribe); font-weight: var(--peso-medio); }
+  .razones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); }
+  .razones li { display: grid; align-content: start; gap: var(--fino-4); padding-left: var(--s-4); border-left: var(--fino-3) solid var(--sol); }
+  .razones b { font-weight: var(--peso-medio); }
+  .razones span { font-size: var(--fs-peq); line-height: 1.5; color: var(--texto-suave); }
+  .stack { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding-top: var(--s-4); border-top: var(--linea-puntos); }
+  .stack p { font-size: var(--fs-meta-chica); color: var(--texto-suave); }
+  .stack ul { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .stack li { display: inline-flex; align-items: center; height: var(--etiqueta-alto); padding-inline: var(--fino-10); border-radius: var(--r-pill); background: var(--hundido); font-size: var(--fs-meta-chica); }
 
-  .oficios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
-  .oficio { border-radius: var(--r-tarjeta); background: var(--banda-superficie-luz); box-shadow: var(--e2-banda), var(--luz-borde-banda); }
-  .oficio { padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-3); }
-  .oficio h3 { font-size: var(--fs-h3); }
-  .oficio__texto { font-size: var(--fs-peq); color: var(--grafito); flex: 1; }
-  .oficio__origen { font: 400 var(--fs-eti) / 1.6 var(--fuente-mono); color: var(--grafito); letter-spacing: .02em; }
-  .oficio__leccion { font: italic 400 var(--fs-h3) / 1.35 var(--fuente-titulo); color: var(--caribe); border-top: var(--borde); padding-top: var(--s-4); }
-
-  .invisible__tit { margin-top: var(--s-7); }
-  .invisible { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s-3); border-top: var(--borde); }
-  .invisible li { padding: var(--s-4) var(--s-4) var(--s-4) 0; border-bottom: var(--borde); font-size: var(--fs-peq); }
-
-  @media (max-width: 860px) {
-    .oficios, .invisible { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 1099px) {
+    .cab, .cab--foto { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--s-6); }
+    .cab--foto .foto { grid-row: auto; max-width: var(--medida-360); }
+    .oficios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .confianza { grid-template-columns: minmax(0, 1fr); }
+    .stack { grid-column: auto; }
+  }
+  @media (max-width: 759px) {
+    .quien__in { padding: var(--s-8) var(--s-4); }
+    .oficios, .invisible ul, .razones { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

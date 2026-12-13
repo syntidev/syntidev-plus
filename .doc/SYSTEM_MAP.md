@@ -10,7 +10,12 @@
 
 **Git** (`git log`, `git branch -a`)
 - Repo: `github.com/syntidev/syntidev-plus`. El último cambio de código del sitio en `origin/main` es `e044c8a` (2026-11-24).
-- `diseno/v3` = `d70c9dc`, sin merge. Hechos V3-0 a V3-3.
+- `diseno/v3`: V3-0 a V3-6 hechos (home v3 completa), sin merge ni deploy. Incluye `main` con M0 (`3346056`). Pendiente: auditoría final y aprobación de Carlos con capturas.
+  - Home v3: hero, escuchamos, 8 pares, escalera, vitrina con productos recreados en código, cómo trabajamos, casos (circuito sin JS), cuaderno, quién, principio con sello de Protege Colitas, contacto por WhatsApp, pie con compromisos y legales.
+  - Páginas: `/privacidad`, `/terminos`, `/cookies` (nueva: el sitio no usa cookies).
+  - JS público: un script inline < 1 KB (formulario que arma el mensaje de WhatsApp). Sin cookies, sin terceros.
+  - Retirado en V3-6: `ui/Trazo`, `ui/Transformacion`, fuentes IBM Plex y Source Serif, capturas `img/pantallas/`, clases v2 de `global.css` y el bloque de tokens heredado.
+  - RIF en pie y legales: V-12361774-2 (persona natural). Razón social de la empresa: [POR CONFIRMAR CARLOS].
 - `chore/maquinaria` (M0): fusionada en `main`, sin deploy.
 
 **Producción** (`curl`, 2026-12-13)

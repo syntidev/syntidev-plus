@@ -1,29 +1,72 @@
 ---
+// Principio: hoja oscura con el principio y la acción social de Protege Colitas como sello.
 import site from '../../content/site.json';
+import SelloColitas from '../ui/SelloColitas.astro';
 const { principio, social } = site;
 ---
 
-<section class="sec">
-  <div class="wrap dos">
-    <div class="revela">
-      <h2>{principio.titulo}</h2>
-      <p class="dos__texto">{principio.texto}</p>
-      <blockquote>{principio.cita}</blockquote>
+<section class="principio" aria-labelledby="principio-t">
+  <div class="hoja">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="relato">
+      <h2 id="principio-t">{principio.titulo}</h2>
+      <p class="texto">{principio.texto}</p>
+      <p class="cita">“{principio.cita}”</p>
     </div>
-    <div class="social revela">
-      <h3>{social.titulo}</h3>
-      <p class="dos__texto">{social.texto}</p>
-      <a class="btn" href={social.enlace} rel="noopener" target="_blank">{social.enlaceTexto}</a>
-    </div>
+
+    <article class="social aqui">
+      <div class="cabeza">
+        <span class="sello"><SelloColitas tono="oscuro" etiqueta={social.selloEtiqueta} /></span>
+        <div>
+          <p class="etiqueta">{social.etiqueta}, {social.fecha.toLowerCase()}</p>
+          <h3>{social.titulo}</h3>
+        </div>
+      </div>
+      <p class="texto-social">{social.texto}</p>
+      <a href={social.enlace} target="_blank" rel="noopener">{social.enlaceTexto}</a>
+    </article>
   </div>
 </section>
 
 <style>
-  .dos { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
-  .dos h2 { font-size: var(--fs-h2); margin: var(--s-3) 0 var(--s-4); max-width: 16ch; }
-  .dos__texto { color: var(--grafito); margin-bottom: var(--s-5); }
-  blockquote { font: italic 400 var(--fs-cita) / 1.4 var(--fuente-titulo); border-left: var(--linea-acento) solid var(--caribe); padding-left: var(--s-5); }
-  .social { border: var(--borde); background: var(--espuma); padding: var(--s-6); }
-  .social h3 { font-size: var(--fs-h3); margin: var(--s-3) 0 var(--s-2); }
-  @media (max-width: 860px) { .dos { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); } }
+  .principio { max-width: var(--principio-ancho); margin-inline: auto; padding: var(--sec-pad-bottom) var(--s-5) 0; }
+  .hoja {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--quien-hueco);
+    padding: var(--principio-pad);
+    border-radius: var(--r-principio);
+    background: var(--noche);
+    color: var(--superficie);
+  }
+  .glow {
+    position: absolute;
+    z-index: -1;
+    top: var(--principio-glow-salida);
+    right: var(--principio-glow-salida);
+    width: var(--principio-glow-tam);
+    height: var(--principio-glow-tam);
+    border-radius: 50%;
+    background: var(--principio-glow);
+    filter: blur(var(--fino-20));
+  }
+  h2 { font-size: var(--fs-principio); letter-spacing: var(--tracking-h1); line-height: 1.02; }
+  .texto { max-width: var(--medida-520); margin-top: var(--s-5); font-size: var(--fs-texto-sec); color: var(--principio-texto); }
+  .cita { margin-top: var(--s-5); font-size: var(--fs-cita-sol); color: var(--sol); }
+
+  .social { padding: var(--sello-pad); border-radius: var(--r-sello); background: var(--sello-fondo); box-shadow: var(--sello-borde); }
+  .cabeza { display: flex; align-items: center; gap: var(--s-4); }
+  .sello { flex: none; width: var(--sello-tam); height: var(--sello-tam); }
+  .etiqueta { font-size: var(--fs-meta-chica); color: var(--principio-etiqueta); }
+  h3 { margin-top: var(--s-1); font-size: var(--fs-entrada); font-weight: var(--peso-medio); }
+  .texto-social { margin-top: var(--s-4); font-size: var(--fs-peq); line-height: 1.5; color: var(--principio-texto); }
+  a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); margin-top: var(--s-2); font-size: var(--fs-peq); color: var(--sol); text-underline-offset: var(--fino-4); }
+  a:focus-visible { outline: var(--fino-2) solid var(--sol); outline-offset: var(--fino-2); }
+
+  @media (max-width: 1099px) { .hoja { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 759px) { .principio { padding-inline: var(--s-3); } }
 </style>

@@ -1,0 +1,60 @@
+---
+// ActivoPOS recreado en código: «Tu día, hoy» y una venta en curso. Datos de ejemplo.
+import type { EmuActivoPOS } from '../../types/emu';
+interface Props { d: EmuActivoPOS }
+const { d } = Astro.props;
+---
+
+<div class="emu" aria-hidden="true">
+  <div class="dia">
+    <span class="dia__eti"><i></i>{d.dia}</span>
+    <span class="dia__monto">{d.vendido}</span>
+    <span class="dia__texto">{d.vendidoTexto}</span>
+    <span class="dia__cuadre">{d.cuadre}</span>
+    <span class="dia__tasa">{d.tasa}</span>
+  </div>
+  <div class="venta">
+    <span class="venta__eti">{d.venta}</span>
+    {d.items.map((it) => (
+      <span class="item"><span>{it.nombre}</span><span class="item__cant">{it.cantidad} × {it.precio}</span></span>
+    ))}
+    <span class="total"><span class="venta__eti">{d.totalTexto}</span><b>{d.total}</b></span>
+    <span class="cobrar">{d.cobrar}</span>
+  </div>
+</div>
+
+<style>
+  .emu {
+    height: var(--pantalla-alto);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-3);
+    padding: var(--fino-18);
+    background: var(--apos-noche);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .dia {
+    display: flex;
+    flex-direction: column;
+    gap: var(--fino-6);
+    padding: var(--s-4);
+    border-radius: var(--emu-r-5);
+    background: linear-gradient(160deg, var(--apos-azul-claro), var(--apos-azul));
+    color: var(--superficie);
+    box-shadow: var(--apos-sombra);
+  }
+  .dia__eti { display: flex; align-items: center; gap: var(--fino-6); font-size: var(--emu-fs-4); }
+  .dia__eti i { width: var(--fino-7); height: var(--fino-7); border-radius: 50%; background: var(--apos-ok); }
+  .dia__monto { font-family: 'Fraunces', serif; font-size: var(--emu-fs-8); font-weight: 600; line-height: 1; }
+  .dia__texto { font-size: var(--emu-fs-4); }
+  .dia__cuadre { margin-top: auto; padding: var(--s-2) var(--s-3); border-radius: var(--emu-r-3); background: var(--superficie); color: var(--apos-ok-texto); font-size: var(--emu-fs-4); }
+  .dia__tasa { font-size: var(--emu-fs-3); }
+  .venta { display: flex; flex-direction: column; padding: var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); color: var(--apos-noche); }
+  .venta__eti { font-size: var(--emu-fs-4); color: var(--apos-texto-suave); }
+  .item { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--fino-7) 0; border-bottom: var(--fino-1) dashed var(--apos-linea); font-size: var(--emu-fs-4); }
+  .item__cant { white-space: nowrap; color: var(--apos-texto-suave); }
+  .total { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; }
+  .total b { font-family: 'Fraunces', serif; font-size: var(--emu-fs-6); font-weight: 600; }
+  .cobrar { margin-top: var(--s-2); padding: var(--s-2); border-radius: var(--emu-r-3); background: var(--apos-ambar); color: var(--apos-sobre-ambar); font-size: var(--emu-fs-4); font-weight: 600; text-align: center; }
+  @media (max-width: 759px) { .emu { grid-template-columns: minmax(0, 1fr); } .venta { display: none; } }
+</style>

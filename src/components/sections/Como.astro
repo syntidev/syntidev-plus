@@ -1,61 +1,86 @@
 ---
+// Cómo trabajamos: cuatro pasos en orden y tres formas de trabajar (1, 2 y 3 botones de lego).
 import site from '../../content/site.json';
 const { como } = site;
 ---
 
-<section class="sec" id="como">
-  <div class="wrap">
-    <div class="sec__cab revela">
-      <h2>{como.titulo}</h2>
-    </div>
-
+<section class="como" id="como" aria-labelledby="como-t">
+  <div class="metodo">
+    <p class="kicker">{como.kicker}</p>
+    <h2 id="como-t">{como.titulo}</h2>
     <ol class="pasos">
-      {
-        como.pasos.map((p, i) => (
-          <li class="paso revela">
-            <span class="paso__num">{String(i + 1).padStart(2, '0')}</span>
-            <h3>{p.titulo}</h3>
-            <p>{p.texto}</p>
-          </li>
-        ))
-      }
+      {como.pasos.map((p, i) => (
+        <li>
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <span>
+            <b>{p.titulo}</b>
+            <span class="texto">{p.texto}</span>
+          </span>
+        </li>
+      ))}
     </ol>
+  </div>
 
-    <p class="rotulo formas__tit">{como.formasTitulo}</p>
-    <div class="formas">
-      {
-        como.formas.map((f) => (
-          <article class="forma revela">
-            <p class="rotulo">{f.etiqueta}</p>
-            <h3>{f.titulo}</h3>
-            <p>{f.texto}</p>
-          </article>
-        ))
-      }
-    </div>
+  <div class="formas">
+    <h3 class="formas-t">{como.formasTitulo}</h3>
+    <ul>
+      {como.formas.map((f, i) => (
+        <li class="forma aqui sube">
+          <span class="lego" aria-hidden="true">{Array.from({ length: i + 1 }, () => <i></i>)}</span>
+          <p class="etiqueta">{f.etiqueta}</p>
+          <h4>{f.titulo}</h4>
+          <p class="texto">{f.texto}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
-  .pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: var(--linea-gruesa) solid var(--tinta); }
-  .paso { padding: var(--s-5) var(--s-5) 0 0; }
-  .paso__num { font: 500 var(--fs-num) var(--fuente-mono); color: var(--caribe); }
-  .paso h3 { font-size: var(--fs-h3); margin: var(--s-2) 0; }
-  .paso p { font-size: var(--fs-peq); color: var(--grafito); }
-
-  .formas__tit { margin: var(--s-8) 0 var(--s-3); }
-  .formas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: var(--borde-tinta); }
-  .forma { padding: var(--s-5); border-right: var(--borde-tinta); transition: background var(--t-rapido) var(--ola-suave); }
-  .forma:last-child { border-right: 0; }
-  .forma:hover { background: var(--espuma); }
-  .forma h3 { font-size: var(--fs-h3); margin: var(--s-2) 0; }
-  .forma p:last-child { font-size: var(--fs-peq); color: var(--grafito); }
-
-  @media (max-width: 860px) {
-    .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-6); }
-    .formas { grid-template-columns: minmax(0, 1fr); }
-    .forma { border-right: 0; border-bottom: var(--borde-tinta); }
-    .forma:last-child { border-bottom: 0; }
+  .como {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--como-hueco);
+    max-width: var(--sec-ancho);
+    margin-inline: auto;
+    padding: var(--sec-pad-top) var(--s-5) var(--sec-pad-bottom);
   }
-  @media (max-width: 520px) { .pasos { grid-template-columns: minmax(0, 1fr); } }
+  h2 { margin-top: var(--bandeja-pad); max-width: var(--medida-480); font-size: var(--fs-h2); }
+
+  .pasos { margin-top: var(--pasos-sep); }
+  .pasos li {
+    display: grid;
+    grid-template-columns: var(--paso-col) minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-block: var(--paso-pad);
+    border-top: var(--linea-puntos);
+  }
+  .num {
+    display: grid;
+    place-items: center;
+    width: var(--paso-num);
+    height: var(--paso-num);
+    border-radius: var(--r-paso-num);
+    background: var(--superficie);
+    box-shadow: var(--e-tarjeta);
+    font-weight: var(--peso-medio);
+    color: var(--caribe);
+  }
+  b { font-weight: var(--peso-medio); font-size: var(--fs-paso); }
+  .texto { display: block; margin-top: var(--fino-2); font-size: var(--fs-peq); line-height: 1.5; color: var(--texto-suave); }
+
+  .formas { padding-top: var(--formas-sep); }
+  .formas-t { margin-bottom: var(--s-5); font-size: var(--fs-meta); font-weight: 400; color: var(--texto-suave); }
+  .formas ul { display: grid; gap: var(--formas-hueco); }
+  .forma { padding: var(--entrada-pad); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--e-tarjeta); }
+  .lego { display: flex; gap: var(--fino-10); position: absolute; top: var(--lego-top); left: var(--entrada-pad); }
+  .lego i { width: var(--lego-ancho); height: var(--lego-alto); border-radius: var(--lego-radio); background: var(--sol); box-shadow: var(--e-lego); }
+  .etiqueta { margin-top: var(--fino-6); font-size: var(--fs-meta-chica); color: var(--texto-suave); }
+  h4 { margin: var(--fino-4) 0 var(--fino-6); font-size: var(--fs-forma); font-weight: var(--peso-medio); }
+
+  @media (max-width: 1099px) {
+    .como { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+    .formas { padding-top: 0; }
+  }
 </style>
