@@ -123,8 +123,8 @@
           "texto": "Las mismas herramientas que usan las plataformas grandes, sin que tengas que entenderlas."
         }
       ],
-      "stackTitulo": "Con qué construimos",
-      "stack": ["Astro", "Laravel", "Vue", "MySQL", "Cloudflare", "Pruebas automáticas"]
+      "stackTitulo": "Cómo lo cuidamos",
+      "stack": ["Servidor dedicado", "Conexión cifrada", "Código propio, sin plantillas", "Pruebas antes de publicar", "Vuelta atrás si algo falla"]
     },
     "invisible": [
       "Qué tan pesada es tu página con los datos móviles de aquí.",
