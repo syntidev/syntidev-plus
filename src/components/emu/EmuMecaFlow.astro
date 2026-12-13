@@ -31,29 +31,29 @@ const camion = 'M3,20 V8 Q3,5 6,5 H28 V20 Z M28,10 H37 L44,16 V20 H28';
 </div>
 
 <style>
-  .emu { height: var(--pantalla-alto); display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 16px 18px; background: var(--mfl-fondo); font-family: var(--fuente); color: var(--tinta); }
-  .orden { padding: 14px; border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 1px var(--mfl-linea); }
+  .emu { height: var(--pantalla-alto); display: grid; grid-template-columns: 1fr 1fr; gap: var(--fino-14); padding: var(--fino-16) var(--fino-18); background: var(--mfl-fondo); font-family: var(--fuente); color: var(--tinta); }
+  .orden { padding: var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--mfl-linea); }
   .cab { display: flex; justify-content: space-between; align-items: center; font-size: var(--emu-fs-5); }
   .cab b { font-weight: 600; }
-  .estado { padding: 2px 8px; border-radius: var(--r-pill); background: var(--mfl-estado); color: var(--mfl-estado-texto); font-size: var(--emu-fs-2); }
-  .unidad { margin: 4px 0 10px; font-size: var(--emu-fs-3); color: var(--mfl-texto-suave); }
-  ol { display: flex; flex-direction: column; gap: 7px; }
-  li { display: flex; gap: 10px; align-items: center; font-size: var(--emu-fs-3); color: var(--mfl-texto-suave); }
+  .estado { padding: var(--fino-2) var(--fino-8); border-radius: var(--r-pill); background: var(--mfl-estado); color: var(--mfl-estado-texto); font-size: var(--emu-fs-2); }
+  .unidad { margin: var(--fino-4) 0 var(--fino-10); font-size: var(--emu-fs-3); color: var(--mfl-texto-suave); }
+  ol { display: flex; flex-direction: column; gap: var(--fino-7); }
+  li { display: flex; gap: var(--fino-10); align-items: center; font-size: var(--emu-fs-3); color: var(--mfl-texto-suave); }
   li b { font-size: var(--emu-fs-4); font-weight: 600; color: var(--tinta); }
   li.espera b { color: var(--mfl-pendiente); }
-  .punto { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--superficie); box-shadow: 0 0 0 1px var(--mfl-linea) inset; }
+  .punto { width: var(--fino-18); height: var(--fino-18); flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--mfl-linea) inset; }
   .hecho .punto { background: var(--mfl-hecho); box-shadow: none; }
-  .actual .punto { box-shadow: 0 0 0 4px var(--mfl-actual-fondo) inset, 0 0 0 1px var(--mfl-actual); }
-  .punto svg { width: 10px; height: 10px; fill: none; stroke: var(--superficie); stroke-width: 1.6; }
-  .lado { display: flex; flex-direction: column; gap: 10px; }
-  .fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .fotos span { display: grid; place-items: center; height: 58px; border-radius: var(--emu-r-3); background: var(--mfl-foto-1); }
+  .actual .punto { box-shadow: 0 0 0 var(--fino-4) var(--mfl-actual-fondo) inset, 0 0 0 var(--fino-1) var(--mfl-actual); }
+  .punto svg { width: var(--fino-10); height: var(--fino-10); fill: none; stroke: var(--superficie); stroke-width: 1.6; }
+  .lado { display: flex; flex-direction: column; gap: var(--fino-10); }
+  .fotos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fino-6); }
+  .fotos span { display: grid; place-items: center; height: var(--medida-58); border-radius: var(--emu-r-3); background: var(--mfl-foto-1); }
   .fotos span:nth-child(2) { background: var(--mfl-foto-2); }
   .fotos span:nth-child(3) { background: var(--mfl-foto-3); }
   .fotos span:nth-child(4) { background: var(--mfl-foto-4); }
-  .fotos svg { width: 46px; fill: none; stroke: var(--mfl-foto-trazo); stroke-width: 1.5; stroke-linejoin: round; }
+  .fotos svg { width: var(--fino-46); fill: none; stroke: var(--mfl-foto-trazo); stroke-width: 1.5; stroke-linejoin: round; }
   .fotos circle { fill: var(--superficie); }
   .nota { font-size: var(--emu-fs-3); color: var(--mfl-texto-suave); }
   @media (max-width: 759px) { .emu { grid-template-columns: minmax(0, 1fr); } .lado { display: none; } }
-  .historial { margin-top: auto; padding: 10px 12px; border-radius: var(--emu-r-4); background: var(--mfl-oscuro); color: var(--superficie); font-size: var(--emu-fs-3); }
+  .historial { margin-top: auto; padding: var(--fino-10) var(--fino-12); border-radius: var(--emu-r-4); background: var(--mfl-oscuro); color: var(--superficie); font-size: var(--emu-fs-3); }
 </style>

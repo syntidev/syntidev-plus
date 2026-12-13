@@ -30,7 +30,7 @@
   /* Tipografía: Geist, única familia del sitio */
   --fuente: 'Geist', system-ui, sans-serif;
   --fs-h1: 68px;  --fs-h2: 50px;  --fs-h3: clamp(19px, 1.8vw, 24px);
-  --fs-texto: 16px;  --fs-meta: 14px;  --fs-meta-chica: 13px;
+  --fs-texto: 16px;  --fs-peq: 15px;  --fs-meta: 14px;  --fs-meta-chica: 13px;
   --peso-titulo: 500;  --peso-medio: 500;  --peso-fuerte: 600;
   --tracking-h1: -.035em;  --tracking-titulo: -.03em;
   --texto-base: var(--fs-texto);
@@ -226,47 +226,19 @@
 @media (max-width: 1099px) { :root { --fs-principio: 44px;  --fs-contacto: 44px;  --principio-pad: 56px 32px; } }
 @media (max-width: 759px)  { :root { --fs-principio: 34px;  --fs-contacto: 34px;  --principio-pad: 40px 22px;  --fs-cita-quien: 19px;  --invisible-pad: 20px; } }
 
-/* ── Legado v2: nombres viejos apuntando a valores v3 ───────
-   Los usan las secciones aún no reemplazadas y las páginas legales.
-   Se retiran al certificar v3. */
+/* ── Escala fina y medidas (V3-6) ──
+   Ajustes de detalle por debajo de la escala --s-*, medidas de columnas de texto
+   y máscaras. Los componentes no llevan px, hex ni rgba sueltos. */
 :root {
-  --arena: var(--fondo);  --arena-2: var(--bandeja);  --espuma: var(--superficie);
-  --grafito: var(--texto-suave);
-  --mar-noche: var(--noche);  --coral: var(--noche);  --coral-hondo: var(--caribe);
-  --sobre-oscuro: #F5F6F6;  --sobre-oscuro-suave: #9FC3D1;  --linea-oscura: #244A5A;
-  --blanco: var(--superficie);
-
-  --fondo-alterno: var(--superficie);
-  --banda: var(--noche);  --banda-superficie: var(--caribe);
-  --texto: var(--tinta);  --marca: var(--caribe);  --accion: var(--noche);  --senal: var(--sol);
-  --semaforo-ok: var(--ok);  --semaforo-riesgo: #E0664A;
-
-  --fuente-titulo: var(--fuente);  --fuente-texto: var(--fuente);  --fuente-mono: var(--fuente);
-  --fs-eti: 12px;  --fs-peq: 15px;  --fs-cita: clamp(20px, 2.2vw, 24px);  --fs-num: clamp(28px, 3vw, 36px);
-  --tracking-eti: .08em;
-
-  --ancho: 1160px;  --margen: clamp(20px, 4vw, 40px);  --nav-alto: 64px;
-  --ola-alto: 5px;  --ola-paso: 20px;  --punta: 7px;
-  --col-pieza: 220px;  --col-estado: 150px;  --linea-gruesa: 2px;  --linea-acento: 3px;  --ancho-cita: 820px;
-
-  --radio: var(--r-pieza);  --r-nota: 4px;  --r-ventana: var(--r-panel);
-  --borde: 1px solid var(--linea);  --borde-tinta: 1px solid var(--tinta);
-  --sombra-elevada: var(--e-tarjeta);
-  --e1: var(--e-tarjeta);  --e2: var(--e-hover);  --e3: var(--e-objeto);
-  --e2-banda: 0 2px 4px rgba(0, 0, 0, .16), 0 22px 40px -18px rgba(0, 0, 0, .45);
-  --luz-borde: inset 0 1px 0 rgba(255, 255, 255, .55);
-  --luz-borde-banda: inset 0 1px 0 rgba(255, 255, 255, .14);
-  --brillo-accion: var(--e-accion);
-  --superficie-luz: linear-gradient(var(--superficie), var(--superficie));
-  --banda-superficie-luz: linear-gradient(var(--caribe), var(--caribe));
-  --puntos: rgba(11, 93, 122, .14);  --puntos-banda: rgba(46, 139, 168, .22);  --puntos-paso: 24px;
-
-  /* Movimiento adicional */
-  /* Transformación: escena de tarjetas guiada por scroll (problema → solución) */
-  --tf-escena:       320vh;  /* recorrido de scroll de la escena (escritorio) */
-  --tf-escena-movil: 300vh;
-  --tf-carta:        clamp(128px, 17vh, 160px);
-  --tf-carta-movil:  clamp(104px, 14vh, 124px);
-  --tf-desorden:     1;      /* intensidad del desorden inicial (0 = ordenado) */
-  --tf-elevacion:    60px;   /* cuánto se levanta la tarjeta al voltear */
+  --fino-1: 1px;   --fino-1_5: 1.5px;   --fino-2: 2px;   --fino-3: 3px;   --fino-4: 4px;   --fino-6: 6px;   --fino-7: 7px;   --fino-8: 8px;
+  --fino-9: 9px;   --fino-10: 10px;   --fino-12: 12px;   --fino-14: 14px;   --fino-16: 16px;   --fino-18: 18px;   --fino-20: 20px;   --fino-22: 22px;
+  --fino-26: 26px;   --fino-28: 28px;   --fino-34: 34px;   --fino-38: 38px;   --fino-40: 40px;   --fino-44: 44px;   --fino-46: 46px; 
+  --medida-58: 58px;  --medida-62: 62px;  --medida-74: 74px;  --medida-360: 360px;  --medida-380: 380px;  --medida-480: 480px;  --medida-520: 520px;  --medida-560: 560px;  --medida-620: 620px;  --medida-640: 640px;  --medida-980: 980px;
+  --mascara-baja: linear-gradient(#000 70%, transparent);
+  --mascara-cinta: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  --mascara-pie: linear-gradient(#000 40%, transparent 95%);
+  --mascara-escalera: radial-gradient(ellipse 60% 45% at 50% 60%, #000, transparent);
+  --legal-ancho: 1040px;
+  --malla-punto: radial-gradient(var(--malla) 1px, transparent 1.3px);
+  --mascara-malla: radial-gradient(ellipse 55% 50% at 50% 45%, #000, transparent);
 }

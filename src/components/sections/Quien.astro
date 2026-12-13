@@ -57,7 +57,7 @@ const conFoto = quien.foto !== '';
   .cab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--quien-hueco); }
   .cab--foto { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); align-items: center; }
   .cab--foto .foto { grid-row: span 2; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-foto); background: var(--foto-fondo); }
-  h2 { margin-top: var(--bandeja-pad); max-width: 560px; font-size: var(--fs-h2); }
+  h2 { margin-top: var(--bandeja-pad); max-width: var(--medida-560); font-size: var(--fs-h2); }
 
   .cita blockquote { font-size: var(--fs-cita-quien); line-height: 1.45; letter-spacing: -.01em; }
   .cita figcaption { margin-top: var(--s-4); font-size: var(--fs-peq); color: var(--texto-suave); }
@@ -75,13 +75,13 @@ const conFoto = quien.foto !== '';
   .invisible h3 { font-size: var(--fs-invisible-t); font-weight: var(--peso-medio); }
   .invisible ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--invisible-hueco); margin-top: var(--s-4); }
   .invisible li { display: flex; gap: var(--s-2); font-size: var(--fs-peq); line-height: 1.5; }
-  .invisible svg { flex: none; width: var(--vineta); height: var(--vineta); margin-top: 3px; }
+  .invisible svg { flex: none; width: var(--vineta); height: var(--vineta); margin-top: var(--fino-3); }
   .invisible path { fill: var(--caribe); }
   .invisible circle { fill: var(--sol); }
 
   @media (max-width: 1099px) {
     .cab, .cab--foto { grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--s-6); }
-    .cab--foto .foto { grid-row: auto; max-width: 360px; }
+    .cab--foto .foto { grid-row: auto; max-width: var(--medida-360); }
     .oficios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 759px) {

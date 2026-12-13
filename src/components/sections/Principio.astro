@@ -52,10 +52,10 @@ const { principio, social } = site;
     height: var(--principio-glow-tam);
     border-radius: 50%;
     background: var(--principio-glow);
-    filter: blur(20px);
+    filter: blur(var(--fino-20));
   }
   h2 { font-size: var(--fs-principio); letter-spacing: var(--tracking-h1); line-height: 1.02; }
-  .texto { max-width: 520px; margin-top: var(--s-5); font-size: var(--fs-texto-sec); color: var(--principio-texto); }
+  .texto { max-width: var(--medida-520); margin-top: var(--s-5); font-size: var(--fs-texto-sec); color: var(--principio-texto); }
   .cita { margin-top: var(--s-5); font-size: var(--fs-cita-sol); color: var(--sol); }
 
   .social { padding: var(--sello-pad); border-radius: var(--r-sello); background: var(--sello-fondo); box-shadow: var(--sello-borde); }
@@ -64,8 +64,8 @@ const { principio, social } = site;
   .etiqueta { font-size: var(--fs-meta-chica); color: var(--principio-etiqueta); }
   h3 { margin-top: var(--s-1); font-size: var(--fs-entrada); font-weight: var(--peso-medio); }
   .texto-social { margin-top: var(--s-4); font-size: var(--fs-peq); line-height: 1.5; color: var(--principio-texto); }
-  a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); margin-top: var(--s-2); font-size: var(--fs-peq); color: var(--sol); text-underline-offset: 4px; }
-  a:focus-visible { outline: 2px solid var(--sol); outline-offset: 2px; }
+  a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); margin-top: var(--s-2); font-size: var(--fs-peq); color: var(--sol); text-underline-offset: var(--fino-4); }
+  a:focus-visible { outline: var(--fino-2) solid var(--sol); outline-offset: var(--fino-2); }
 
   @media (max-width: 1099px) { .hoja { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 759px) { .principio { padding-inline: var(--s-3); } }

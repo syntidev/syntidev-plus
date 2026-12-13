@@ -53,8 +53,8 @@ const waMensaje = `${wa}?text=${encodeURIComponent(c.whatsappMensaje)}`;
 
 <style>
   .contacto { max-width: var(--sec-ancho-ancho); margin-inline: auto; padding: var(--sec-pad-top) var(--s-5) var(--sec-pad-bottom); text-align: center; }
-  h2 { max-width: 640px; margin-inline: auto; font-size: var(--fs-contacto); letter-spacing: var(--tracking-h1); line-height: 1.04; }
-  .bajada { max-width: 520px; margin: var(--s-4) auto 0; color: var(--texto-suave); }
+  h2 { max-width: var(--medida-640); margin-inline: auto; font-size: var(--fs-contacto); letter-spacing: var(--tracking-h1); line-height: 1.04; }
+  .bajada { max-width: var(--medida-520); margin: var(--s-4) auto 0; color: var(--texto-suave); }
 
   .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--contacto-hueco); max-width: var(--contacto-ancho); margin: var(--contacto-sep) auto 0; text-align: left; }
 
@@ -65,13 +65,13 @@ const waMensaje = `${wa}?text=${encodeURIComponent(c.whatsappMensaje)}`;
   .tarjeta h3 { font-size: var(--fs-h3); font-weight: var(--peso-medio); letter-spacing: -.02em; line-height: 1.15; }
   .tarjeta ul { display: grid; gap: var(--s-2); margin-top: var(--s-4); font-size: var(--fs-peq); }
   .tarjeta li { display: flex; gap: var(--s-2); }
-  .tarjeta li::before { content: ''; flex: none; width: var(--estado-punto); height: var(--estado-punto); margin-top: 8px; border-radius: 50%; background: var(--sol); }
+  .tarjeta li::before { content: ''; flex: none; width: var(--estado-punto); height: var(--estado-punto); margin-top: var(--fino-8); border-radius: 50%; background: var(--sol); }
   .acciones { margin-top: auto; padding-top: var(--s-5); }
   .telefono { margin-top: var(--s-3); font-size: var(--fs-peq); color: var(--texto-suave); }
   .telefono a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); color: var(--caribe); font-weight: var(--peso-medio); white-space: nowrap; }
 
   .formulario { display: grid; gap: var(--s-3); font-size: var(--fs-meta); }
-  label { display: grid; gap: 6px; }
+  label { display: grid; gap: var(--fino-6); }
   input, textarea {
     width: 100%;
     min-height: var(--toque-compacto);
@@ -90,7 +90,7 @@ const waMensaje = `${wa}?text=${encodeURIComponent(c.whatsappMensaje)}`;
   .formulario .boton { width: 100%; }
   .nota { font-size: var(--fs-meta-chica); color: var(--texto-suave); }
   .nota a { color: var(--caribe); }
-  .visual-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .visual-oculto { position: absolute; width: var(--fino-1); height: var(--fino-1); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   @media (max-width: 759px) {
     .contacto { padding-inline: var(--s-4); }

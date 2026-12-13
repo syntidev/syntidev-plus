@@ -10,7 +10,7 @@ Estos términos regulan el uso del sitio **synti.dev**. Al navegarlo, aceptas es
 
 synti.dev es el sitio de SYNTIdev, fundado por Carlos Bolívar, que diseña y construye soluciones de sistemas para negocios.
 
-- Razón social y registro fiscal: [PENDIENTE: razón social y RIF]
+- Titular y registro fiscal: Carlos Bolívar, RIF V-12361774-2
 - Contacto: WhatsApp +58 424-3244788
 
 ## Para qué sirve este sitio

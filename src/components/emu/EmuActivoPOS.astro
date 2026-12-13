@@ -29,29 +29,29 @@ const { d } = Astro.props;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--s-3);
-    padding: 18px;
+    padding: var(--fino-18);
     background: var(--apos-noche);
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
   .dia {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--fino-6);
     padding: var(--s-4);
     border-radius: var(--emu-r-5);
     background: linear-gradient(160deg, var(--apos-azul-claro), var(--apos-azul));
     color: var(--superficie);
     box-shadow: var(--apos-sombra);
   }
-  .dia__eti { display: flex; align-items: center; gap: 6px; font-size: var(--emu-fs-4); }
-  .dia__eti i { width: 7px; height: 7px; border-radius: 50%; background: var(--apos-ok); }
+  .dia__eti { display: flex; align-items: center; gap: var(--fino-6); font-size: var(--emu-fs-4); }
+  .dia__eti i { width: var(--fino-7); height: var(--fino-7); border-radius: 50%; background: var(--apos-ok); }
   .dia__monto { font-family: 'Fraunces', serif; font-size: var(--emu-fs-8); font-weight: 600; line-height: 1; }
   .dia__texto { font-size: var(--emu-fs-4); }
   .dia__cuadre { margin-top: auto; padding: var(--s-2) var(--s-3); border-radius: var(--emu-r-3); background: var(--superficie); color: var(--apos-ok-texto); font-size: var(--emu-fs-4); }
   .dia__tasa { font-size: var(--emu-fs-3); }
-  .venta { display: flex; flex-direction: column; padding: 14px; border-radius: var(--emu-r-5); background: var(--superficie); color: var(--apos-noche); }
+  .venta { display: flex; flex-direction: column; padding: var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); color: var(--apos-noche); }
   .venta__eti { font-size: var(--emu-fs-4); color: var(--apos-texto-suave); }
-  .item { display: flex; justify-content: space-between; gap: var(--s-2); padding: 7px 0; border-bottom: 1px dashed var(--apos-linea); font-size: var(--emu-fs-4); }
+  .item { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--fino-7) 0; border-bottom: var(--fino-1) dashed var(--apos-linea); font-size: var(--emu-fs-4); }
   .item__cant { white-space: nowrap; color: var(--apos-texto-suave); }
   .total { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; }
   .total b { font-family: 'Fraunces', serif; font-size: var(--emu-fs-6); font-weight: 600; }

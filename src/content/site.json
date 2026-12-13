@@ -622,7 +622,7 @@
       "Tus datos son tuyos: si te vas, te los llevas",
       "Hablas directo con quien construye"
     ],
-    "empresa": "[PENDIENTE: razón social y RIF de la empresa]",
+    "empresa": "RIF V-12361774-2",
     "derecha": "Venezuela, México y atención remota"
   },
   "transformacion": {
@@ -651,56 +651,25 @@
         "titulo": "Aparece",
         "texto": "Tu página web, propia y rápida. Que te encuentren antes que a la competencia.",
         "marca": "SYNTIweb",
-        "href": "https://syntiweb.com",
-        "pantallas": [
-          {
-            "src": "/img/pantallas/syntiweb.webp",
-            "w": 1200,
-            "h": 750,
-            "alt": "Página de SYNTIweb"
-          }
-        ]
+        "href": "https://syntiweb.com"
       },
       {
         "titulo": "Vende",
         "texto": "Catálogo o menú en línea que recibe pedidos por WhatsApp, ordenados.",
         "marca": "lleva.app · ordena.menu",
-        "href": "https://lleva.app",
-        "pantallas": [
-          {
-            "src": "/img/pantallas/ordena-menu.webp",
-            "w": 780,
-            "h": 1588,
-            "alt": "Menú digital de Ordena"
-          },
-          {
-            "src": "/img/pantallas/lleva-tienda.webp",
-            "w": 780,
-            "h": 1588,
-            "alt": "Tienda de lleva.app"
-          }
-        ]
+        "href": "https://lleva.app"
       },
       {
         "titulo": "Controla",
         "texto": "Caja, inventario y finanzas del día. Sabes cuánto vendiste sin cuadrar cuadernos.",
         "marca": "ActivoPOS",
-        "href": "https://activopos.com",
-        "pantallas": [
-          {
-            "src": "/img/pantallas/activopos-catalogo.webp",
-            "w": 2049,
-            "h": 960,
-            "alt": "Catálogo de ActivoPOS"
-          }
-        ]
+        "href": "https://activopos.com"
       },
       {
         "titulo": "Crece",
         "texto": "Crédito y cobranza, talleres y flotas. Sistemas que ordenan lo que más dinero mueve.",
         "marca": "Kredix · MecaFlow",
-        "href": "#casos",
-        "pantallas": []
+        "href": "#casos"
       }
     ],
     "semaforo": [

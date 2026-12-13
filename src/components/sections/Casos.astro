@@ -98,9 +98,9 @@ const lista = (casos.lista as Caso[]).map((c) => {
   .cab { text-align: center; }
 
   /* Radios accesibles pero fuera de la vista; las etiquetas hacen de selector */
-  .radio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .radio { position: absolute; width: var(--fino-1); height: var(--fino-1); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .selector { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: var(--s-5); padding: var(--selector-pad); border-radius: var(--r-pill); background: var(--selector-fondo); }
+  .selector { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: var(--fino-6); margin-top: var(--s-5); padding: var(--selector-pad); border-radius: var(--r-pill); background: var(--selector-fondo); }
   .selector label {
     display: inline-flex;
     align-items: center;
@@ -118,7 +118,7 @@ const lista = (casos.lista as Caso[]).map((c) => {
   .radio:nth-of-type(3):checked ~ .cab label:nth-of-type(3) { background: var(--superficie); box-shadow: var(--e-tarjeta); color: var(--tinta); font-weight: var(--peso-medio); }
   .radio:nth-of-type(1):focus-visible ~ .cab label:nth-of-type(1),
   .radio:nth-of-type(2):focus-visible ~ .cab label:nth-of-type(2),
-  .radio:nth-of-type(3):focus-visible ~ .cab label:nth-of-type(3) { outline: 2px solid var(--caribe); outline-offset: 2px; }
+  .radio:nth-of-type(3):focus-visible ~ .cab label:nth-of-type(3) { outline: var(--fino-2) solid var(--caribe); outline-offset: var(--fino-2); }
 
   .caso { display: none; }
   .radio:nth-of-type(1):checked ~ .paneles .caso:nth-of-type(1),
@@ -166,7 +166,7 @@ const lista = (casos.lista as Caso[]).map((c) => {
     svg { display: none; }
     .nodos { display: grid; }
     .nodos li { display: grid; grid-template-columns: var(--nodo-lista-punto) minmax(0, 1fr); column-gap: var(--s-3); padding-block: var(--s-3); border-top: var(--linea-puntos); }
-    .nodos li::before { content: ''; grid-row: span 2; width: var(--nodo-lista-punto); height: var(--nodo-lista-punto); margin-top: 7px; border-radius: 50%; background: var(--linea); }
+    .nodos li::before { content: ''; grid-row: span 2; width: var(--nodo-lista-punto); height: var(--nodo-lista-punto); margin-top: var(--fino-7); border-radius: 50%; background: var(--linea); }
     .nodos li.vivo::before { background: var(--sol); }
     .nodos b { font-weight: var(--peso-medio); }
     .nodos span { grid-column: 2; font-size: var(--fs-peq); color: var(--texto-suave); }

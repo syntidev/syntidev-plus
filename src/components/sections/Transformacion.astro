@@ -52,12 +52,12 @@ const marcas = Array.from({ length: 34 }, (_, i) => i * 50);
     overflow: hidden;
     font-size: var(--fs-regla);
     color: var(--regla-num);
-    -webkit-mask-image: linear-gradient(#000 70%, transparent);
-            mask-image: linear-gradient(#000 70%, transparent);
+    -webkit-mask-image: var(--mascara-baja);
+            mask-image: var(--mascara-baja);
   }
   .regla span { display: block; height: var(--regla-paso); }
-  .regla--izq { left: calc(50% - var(--regla-izq)); border-right: 1px solid var(--regla-linea); }
-  .regla--der { left: calc(50% + var(--regla-der)); border-left: 1px solid var(--regla-linea); }
+  .regla--izq { left: calc(50% - var(--regla-izq)); border-right: var(--fino-1) solid var(--regla-linea); }
+  .regla--der { left: calc(50% + var(--regla-der)); border-left: var(--fino-1) solid var(--regla-linea); }
   @media (min-width: 1280px) { .regla { display: block; } }
 
   .bandeja {
@@ -84,7 +84,7 @@ const marcas = Array.from({ length: 34 }, (_, i) => i * 50);
   .problema { font-size: var(--fs-texto); color: var(--texto-suave); }
   /* en línea, para que una frase de dos renglones quede tachada en los dos */
   .tachado {
-    background: linear-gradient(var(--trazo-tachado), var(--trazo-tachado)) no-repeat 0 55% / 100% 1.5px;
+    background: linear-gradient(var(--trazo-tachado), var(--trazo-tachado)) no-repeat 0 55% / 100% var(--fino-1_5);
     -webkit-box-decoration-break: clone;
             box-decoration-break: clone;
   }
@@ -97,12 +97,12 @@ const marcas = Array.from({ length: 34 }, (_, i) => i * 50);
       animation-timeline: --par;
       animation-range: entry 20% cover 45%;
     }
-    @keyframes tachar { from { background-size: 0 1.5px; } to { background-size: 100% 1.5px; } }
+    @keyframes tachar { from { background-size: 0 var(--fino-1_5); } to { background-size: 100% var(--fino-1_5); } }
   }
   .flecha { width: var(--par-flecha); fill: none; stroke: var(--caribe-claro); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   b { display: block; font-size: var(--fs-par); font-weight: var(--peso-medio); color: var(--caribe); }
   .beneficio { font-size: var(--fs-meta); color: var(--texto-suave); }
-  .espejo { margin-top: 28px; font-size: var(--fs-peq); color: var(--texto-suave); }
+  .espejo { margin-top: var(--fino-28); font-size: var(--fs-peq); color: var(--texto-suave); }
 
   @media (max-width: 1099px) { .bandeja { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 759px) {

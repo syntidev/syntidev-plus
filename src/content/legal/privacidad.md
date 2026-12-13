@@ -10,7 +10,7 @@ En SYNTIdev tratamos los datos de las personas que visitan **synti.dev** con el 
 
 El responsable del sitio es SYNTIdev, fundado por Carlos Bolívar.
 
-- Razón social y registro fiscal: [PENDIENTE: razón social y RIF]
+- Titular y registro fiscal: Carlos Bolívar, RIF V-12361774-2
 - Contacto, también para temas de privacidad: WhatsApp +58 424-3244788
 
 ## Qué datos tratamos hoy

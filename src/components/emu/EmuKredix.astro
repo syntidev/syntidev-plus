@@ -28,30 +28,30 @@ const nivel = (dias: number): string => (dias >= 60 ? 'vencido' : dias >= 30 ? '
 </div>
 
 <style>
-  .emu { height: var(--pantalla-alto); display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; padding: 16px 18px; background: var(--kdx-fondo); font-family: var(--fuente); color: var(--tinta); }
-  .cartera { padding: 12px 14px; border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 1px var(--kdx-linea); }
+  .emu { height: var(--pantalla-alto); display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--fino-14); padding: var(--fino-16) var(--fino-18); background: var(--kdx-fondo); font-family: var(--fuente); color: var(--tinta); }
+  .cartera { padding: var(--fino-12) var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--kdx-linea); }
   .cab { display: flex; justify-content: space-between; font-size: var(--emu-fs-4); }
   .cab b { font-weight: 600; }
   .cab span { color: var(--kdx-texto-suave); }
-  .fila { display: grid; grid-template-columns: 26px minmax(0, 1fr) 44px 74px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--kdx-linea); font-size: var(--emu-fs-4); }
-  .ini { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--emu-r-2); background: var(--kdx-avatar); font-size: var(--emu-fs-2); color: var(--kdx-texto-suave); }
+  .fila { display: grid; grid-template-columns: var(--fino-26) minmax(0, 1fr) var(--fino-44) var(--medida-74); gap: var(--fino-8); align-items: center; padding: var(--fino-8) 0; border-bottom: var(--fino-1) solid var(--kdx-linea); font-size: var(--emu-fs-4); }
+  .ini { display: grid; place-items: center; width: var(--fino-26); height: var(--fino-26); border-radius: var(--emu-r-2); background: var(--kdx-avatar); font-size: var(--emu-fs-2); color: var(--kdx-texto-suave); }
   .nom { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .fila b { font-weight: 600; }
-  .dias { display: flex; flex-direction: column; gap: 3px; font-size: var(--emu-fs-2); color: var(--kdx-texto-suave); }
-  meter { width: 100%; height: 4px; border: 0; border-radius: 2px; background: var(--kdx-linea); appearance: none; }
-  meter::-webkit-meter-bar { height: 4px; border: 0; border-radius: 2px; background: var(--kdx-linea); }
-  meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value { border-radius: 2px; background: var(--kdx-ok); }
-  meter::-moz-meter-bar { border-radius: 2px; background: var(--kdx-ok); }
+  .dias { display: flex; flex-direction: column; gap: var(--fino-3); font-size: var(--emu-fs-2); color: var(--kdx-texto-suave); }
+  meter { width: 100%; height: var(--fino-4); border: 0; border-radius: var(--fino-2); background: var(--kdx-linea); appearance: none; }
+  meter::-webkit-meter-bar { height: var(--fino-4); border: 0; border-radius: var(--fino-2); background: var(--kdx-linea); }
+  meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value { border-radius: var(--fino-2); background: var(--kdx-ok); }
+  meter::-moz-meter-bar { border-radius: var(--fino-2); background: var(--kdx-ok); }
   meter.riesgo::-webkit-meter-optimum-value, meter.riesgo::-webkit-meter-suboptimum-value, meter.riesgo::-webkit-meter-even-less-good-value { background: var(--kdx-riesgo); }
   meter.riesgo::-moz-meter-bar { background: var(--kdx-riesgo); }
   meter.vencido::-webkit-meter-optimum-value, meter.vencido::-webkit-meter-suboptimum-value, meter.vencido::-webkit-meter-even-less-good-value { background: var(--kdx-vencido); }
   meter.vencido::-moz-meter-bar { background: var(--kdx-vencido); }
-  .lado { display: flex; flex-direction: column; gap: 10px; }
-  .calle { display: flex; flex-direction: column; padding: 12px 14px; border-radius: var(--emu-r-5); background: var(--noche); color: var(--superficie); font-size: var(--emu-fs-2); }
+  .lado { display: flex; flex-direction: column; gap: var(--fino-10); }
+  .calle { display: flex; flex-direction: column; padding: var(--fino-12) var(--fino-14); border-radius: var(--emu-r-5); background: var(--noche); color: var(--superficie); font-size: var(--emu-fs-2); }
   .calle span { color: var(--kdx-sobre-noche); }
   .calle b { font-size: var(--emu-fs-8); font-weight: 600; line-height: 1.2; }
-  .pago { padding: 12px 14px; border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 1px var(--kdx-linea); font-size: var(--emu-fs-3); }
-  .sello { display: inline-block; padding: 2px 8px; border-radius: var(--r-pill); background: var(--kdx-conciliado); color: var(--kdx-conciliado-texto); font-size: var(--emu-fs-2); }
-  .pago p { margin-top: 6px; color: var(--kdx-texto-suave); }
+  .pago { padding: var(--fino-12) var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--kdx-linea); font-size: var(--emu-fs-3); }
+  .sello { display: inline-block; padding: var(--fino-2) var(--fino-8); border-radius: var(--r-pill); background: var(--kdx-conciliado); color: var(--kdx-conciliado-texto); font-size: var(--emu-fs-2); }
+  .pago p { margin-top: var(--fino-6); color: var(--kdx-texto-suave); }
   @media (max-width: 759px) { .emu { grid-template-columns: minmax(0, 1fr); } .lado { display: none; } }
 </style>

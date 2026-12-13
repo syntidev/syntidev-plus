@@ -46,7 +46,7 @@ const { como } = site;
     margin-inline: auto;
     padding: var(--sec-pad-top) var(--s-5) var(--sec-pad-bottom);
   }
-  h2 { margin-top: var(--bandeja-pad); max-width: 480px; font-size: var(--fs-h2); }
+  h2 { margin-top: var(--bandeja-pad); max-width: var(--medida-480); font-size: var(--fs-h2); }
 
   .pasos { margin-top: var(--pasos-sep); }
   .pasos li {
@@ -68,16 +68,16 @@ const { como } = site;
     color: var(--caribe);
   }
   b { font-weight: var(--peso-medio); font-size: var(--fs-paso); }
-  .texto { display: block; margin-top: 2px; font-size: var(--fs-peq); line-height: 1.5; color: var(--texto-suave); }
+  .texto { display: block; margin-top: var(--fino-2); font-size: var(--fs-peq); line-height: 1.5; color: var(--texto-suave); }
 
   .formas { padding-top: var(--formas-sep); }
   .formas-t { margin-bottom: var(--s-5); font-size: var(--fs-meta); font-weight: 400; color: var(--texto-suave); }
   .formas ul { display: grid; gap: var(--formas-hueco); }
   .forma { padding: var(--entrada-pad); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--e-tarjeta); }
-  .lego { display: flex; gap: 10px; position: absolute; top: var(--lego-top); left: var(--entrada-pad); }
+  .lego { display: flex; gap: var(--fino-10); position: absolute; top: var(--lego-top); left: var(--entrada-pad); }
   .lego i { width: var(--lego-ancho); height: var(--lego-alto); border-radius: var(--lego-radio); background: var(--sol); box-shadow: var(--e-lego); }
-  .etiqueta { margin-top: 6px; font-size: var(--fs-meta-chica); color: var(--texto-suave); }
-  h4 { margin: 4px 0 6px; font-size: var(--fs-forma); font-weight: var(--peso-medio); }
+  .etiqueta { margin-top: var(--fino-6); font-size: var(--fs-meta-chica); color: var(--texto-suave); }
+  h4 { margin: var(--fino-4) 0 var(--fino-6); font-size: var(--fs-forma); font-weight: var(--peso-medio); }
 
   @media (max-width: 1099px) {
     .como { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }

@@ -94,7 +94,7 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
     filter: blur(var(--glow-blur));
     animation: deriva 14s ease-in-out infinite alternate;
   }
-  @keyframes deriva { to { translate: 40px 10px; scale: 1.08; } }
+  @keyframes deriva { to { translate: var(--fino-40) var(--fino-10); scale: 1.08; } }
   .circuito { top: 0; left: 50%; translate: -50% 0; width: var(--circuito-ancho); max-width: none; height: var(--circuito-alto); }
   .circuito path {
     fill: none;
@@ -113,21 +113,21 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
     display: inline-flex;
     align-items: center;
     gap: var(--s-2);
-    padding: 6px var(--bandeja-pad);
+    padding: var(--fino-6) var(--bandeja-pad);
     border-radius: var(--r-pill);
     background: var(--superficie);
     box-shadow: var(--e-tarjeta);
     font-size: var(--fs-meta-chica);
     color: var(--texto-suave);
   }
-  h1 { max-width: var(--hero-ancho-titulo); margin: 26px auto 0; font-size: var(--fs-h1); line-height: 1.04; }
+  h1 { max-width: var(--hero-ancho-titulo); margin: var(--fino-26) auto 0; font-size: var(--fs-h1); line-height: 1.04; }
   .remate { margin-top: var(--bandeja-pad); font-size: var(--fs-remate); letter-spacing: var(--tracking-marca); color: var(--caribe); }
-  .bajada { max-width: var(--hero-ancho-texto); margin: 18px auto 0; font-size: var(--fs-bajada); color: var(--texto-suave); }
-  .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+  .bajada { max-width: var(--hero-ancho-texto); margin: var(--fino-18) auto 0; font-size: var(--fs-bajada); color: var(--texto-suave); }
+  .acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fino-10); margin-top: var(--fino-28); }
   .entra { animation: entra .9s var(--ola-suave) both; }
   .entra--2 { animation-delay: .15s; }
   .entra--3 { animation-delay: .3s; }
-  @keyframes entra { from { opacity: 0; filter: blur(8px); transform: translateY(10px); } to { opacity: 1; filter: none; transform: none; } }
+  @keyframes entra { from { opacity: 0; filter: blur(var(--fino-8)); transform: translateY(var(--fino-10)); } to { opacity: 1; filter: none; transform: none; } }
 
   /* Tablero y marco del logo */
   .tablero { position: relative; width: max-content; margin: var(--tablero-sep) auto 0; }
@@ -188,7 +188,7 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
   .pieza--falta .pieza__marca {
     background: none;
     box-shadow: none;
-    border: 1.5px dashed var(--sol);
+    border: var(--fino-1_5) dashed var(--sol);
     color: var(--sol);
     font-weight: var(--peso-fuerte);
   }

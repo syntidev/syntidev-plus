@@ -48,14 +48,14 @@ const claseEstado = (estado: string): string =>
 
   .arriba { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
   .meta, .lugar { font-size: var(--fs-estado); color: var(--texto-suave); }
-  .lugar { margin-top: 2px; }
+  .lugar { margin-top: var(--fino-2); }
   .estado {
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 6px;
+    gap: var(--fino-6);
     height: var(--estado-alto);
-    padding-inline: 10px;
+    padding-inline: var(--fino-10);
     border-radius: var(--r-pill);
     background: var(--superficie);
     box-shadow: var(--e-tarjeta);
@@ -69,7 +69,7 @@ const claseEstado = (estado: string): string =>
   .problema { font-size: var(--fs-peq); line-height: 1.5; }
   .recuadro { padding: var(--recuadro-pad); border-radius: var(--r-recuadro); background: var(--hundido); font-size: var(--fs-meta); line-height: 1.5; }
   .recuadro .rotulo-caja { font-size: var(--fs-estado); color: var(--texto-suave); }
-  .recuadro .rotulo-caja + p { margin-top: 3px; }
+  .recuadro .rotulo-caja + p { margin-top: var(--fino-3); }
   .recuadro--hecho { background: var(--construimos-fondo); }
   .recuadro--hecho .rotulo-caja { color: var(--caribe); }
 
