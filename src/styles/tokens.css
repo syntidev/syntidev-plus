@@ -201,6 +201,31 @@
 }
 @media (max-width: 759px) { :root { --sec-pad-top: 64px;  --sec-pad-bottom: 64px;  --fs-caso-titulo: 26px; } }
 
+/* ── Quién, Principio, Contacto y pie (V3-5, referencia D2) ── */
+:root {
+  /* Quién */
+  --quien-ancho: 1148px;  --quien-hueco: 48px;  --oficios-sep: 56px;  --fs-cita-quien: 22px;  --fs-oficio: 20px;
+  --r-foto: 24px;  --foto-fondo: #E6EEF1;  --r-invisible: 24px;  --invisible-pad: 28px;  --fs-invisible-t: 20px;
+  --invisible-hueco: 12px 32px;  --vineta: 16px;
+  /* Principio y sello */
+  --principio-ancho: 1148px;  --principio-pad: 72px 56px;  --r-principio: 36px;  --fs-principio: 54px;
+  --principio-texto: #B7CDD5;  /* 8,9:1 sobre --noche */
+  --principio-etiqueta: #9FC3D1;  /* 7,6:1 sobre --noche */
+  --principio-glow: radial-gradient(closest-side, rgba(46,139,168,.45), transparent);
+  --principio-glow-tam: 420px;  --principio-glow-salida: -120px;
+  --sello-fondo: rgba(255,255,255,.06);  --sello-borde: 0 0 0 1px rgba(255,255,255,.12) inset;
+  --r-sello: 22px;  --sello-pad: 24px;  --sello-tam: 84px;  --fs-cita-sol: 19px;  --sello-pie: 28px;
+  /* Contacto */
+  --contacto-ancho: 760px;  --fs-contacto: 56px;  --contacto-sep: 44px;  --contacto-hueco: 10px;
+  --contacto-degradado: linear-gradient(180deg, rgba(255,255,255,0), rgba(46,139,168,.14) 60%, rgba(233,180,76,.2));
+  --campo-pad: 0 16px;  --campo-pad-area: 12px 16px;  --r-campo: 16px;  --campo-fondo: var(--hundido);
+  --campo-borde: 0 0 0 1px #DCE2E4 inset;  --campo-foco: 0 0 0 2px var(--caribe) inset;
+  /* Pie */
+  --pie-compromisos-sep: 28px;  --pie-compromiso-hueco: 8px 24px;
+}
+@media (max-width: 1099px) { :root { --fs-principio: 44px;  --fs-contacto: 44px;  --principio-pad: 56px 32px; } }
+@media (max-width: 759px)  { :root { --fs-principio: 34px;  --fs-contacto: 34px;  --principio-pad: 40px 22px;  --fs-cita-quien: 19px;  --invisible-pad: 20px; } }
+
 /* ── Legado v2: nombres viejos apuntando a valores v3 ───────
    Los usan las secciones aún no reemplazadas y las páginas legales.
    Se retiran al certificar v3. */

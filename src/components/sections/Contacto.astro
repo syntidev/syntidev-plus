@@ -1,34 +1,99 @@
 ---
+// Contacto por WhatsApp. El formulario no guarda nada: abre WhatsApp con el mensaje armado.
+// Sin JS envía solo el problema (textarea name="text"); con el script de abajo junta nombre, negocio y problema.
 import site from '../../content/site.json';
-const { contacto, footer } = site;
-const enlaceWhatsapp = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`;
+const { contacto: c } = site;
+const f = c.formulario;
+const wa = `https://wa.me/${c.whatsapp}`;
+const waMensaje = `${wa}?text=${encodeURIComponent(c.whatsappMensaje)}`;
 ---
 
-<section class="contacto" id="contacto">
-  <div class="wrap">
-    <h2>{contacto.titulo}</h2>
-    <p class="contacto__texto">{contacto.texto}</p>
-    <a class="btn btn--accion" href={enlaceWhatsapp} rel="noopener" target="_blank">{contacto.whatsappTexto}</a>
-  </div>
-  <footer class="pie">
-    <div class="wrap pie__in">
-      <span>{footer.izquierda}</span>
-      <nav class="pie__legal" aria-label="Legal">
-        {footer.legal.map((e) => <a href={e.href}>{e.texto}</a>)}
-      </nav>
-      <span>{footer.derecha}</span>
+<section class="contacto" id="contacto" aria-labelledby="contacto-t">
+  <h2 id="contacto-t">{c.titulo}</h2>
+  <p class="bajada">{c.texto}</p>
+
+  <div class="rejilla">
+    <div class="tarjeta">
+      <div class="degradado" aria-hidden="true"></div>
+      <h3>{c.tarjetaTitulo}</h3>
+      <ul>{c.puntos.map((p) => <li>{p}</li>)}</ul>
+      <p class="acciones">
+        <a class="boton boton--noche" href={waMensaje} target="_blank" rel="noopener">{c.whatsappTexto}</a>
+      </p>
+      <p class="telefono">{c.telefonoTexto} <a href={`tel:${c.telefonoTel}`}>{c.telefono}</a></p>
     </div>
-  </footer>
+
+    <form class="formulario" action={wa} method="get" target="_blank" data-wa-form
+      data-saludo={f.plantilla.saludo} data-nombre={f.plantilla.nombre} data-negocio={f.plantilla.negocio} data-problema={f.plantilla.problema}>
+      <h3 class="visual-oculto">{f.titulo}</h3>
+      <label>{f.nombre}<input type="text" data-campo="nombre" autocomplete="name" placeholder={f.nombre} /></label>
+      <label>{f.negocio}<input type="text" data-campo="negocio" autocomplete="organization" placeholder={f.negocioAyuda} /></label>
+      <label>{f.problema}<textarea name="text" data-campo="problema" rows="3" required placeholder={f.problemaAyuda}></textarea></label>
+      <button class="boton boton--noche" type="submit">{f.enviar}</button>
+      <p class="nota">{f.nota} <a href="/privacidad">{f.notaEnlace}</a></p>
+    </form>
+  </div>
 </section>
 
+<script>
+  // Junta nombre, negocio y problema en un solo mensaje y abre WhatsApp (wa.me solo lee ?text=).
+  // Sin JS, el formulario envía solo el problema por GET.
+  const form = document.querySelector<HTMLFormElement>('[data-wa-form]');
+  form?.addEventListener('submit', (evento) => {
+    const d = form.dataset;
+    const partes: string[] = d.saludo ? [d.saludo] : [];
+    for (const n of ['nombre', 'negocio', 'problema'] as const) {
+      const v = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(`[data-campo="${n}"]`)?.value.trim();
+      if (v) partes.push((d[n] ?? '{v}').replace('{v}', v));
+    }
+    evento.preventDefault();
+    window.open(`${form.action}?text=${encodeURIComponent(partes.join('\n'))}`, '_blank', 'noopener');
+  });
+</script>
+
 <style>
-  .contacto { position: relative; overflow: hidden; background: var(--mar-noche); color: var(--sobre-oscuro); padding-top: var(--s-10); }
-  .contacto :focus-visible { outline-color: var(--sobre-oscuro); }
-  .contacto h2 { font-size: var(--fs-h1); max-width: 14ch; margin: var(--s-4) 0 var(--s-5); }
-  .contacto__texto { color: var(--sobre-oscuro-suave); max-width: 54ch; margin-bottom: var(--s-6); font-size: var(--fs-cita); line-height: 1.5; }
-  .pie { margin-top: var(--s-10); border-top: 1px solid var(--linea-oscura); padding-block: var(--s-5); font-size: var(--fs-peq); color: var(--sobre-oscuro-suave); }
-  .pie__in { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s-3) var(--s-5); }
-  .pie__legal { display: flex; gap: var(--s-5); }
-  .pie__legal a { display: inline-flex; align-items: center; min-height: var(--toque); color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  .pie__legal a:hover, .pie__legal a:active { color: var(--sobre-oscuro); }
+  .contacto { max-width: var(--sec-ancho-ancho); margin-inline: auto; padding: var(--sec-pad-top) var(--s-5) var(--sec-pad-bottom); text-align: center; }
+  h2 { max-width: 640px; margin-inline: auto; font-size: var(--fs-contacto); letter-spacing: var(--tracking-h1); line-height: 1.04; }
+  .bajada { max-width: 520px; margin: var(--s-4) auto 0; color: var(--texto-suave); }
+
+  .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--contacto-hueco); max-width: var(--contacto-ancho); margin: var(--contacto-sep) auto 0; text-align: left; }
+
+  .tarjeta, .formulario { position: relative; padding: var(--s-5); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--e-tarjeta); }
+  .tarjeta { overflow: hidden; display: flex; flex-direction: column; }
+  .degradado { position: absolute; inset: auto 0 0 0; height: 55%; background: var(--contacto-degradado); pointer-events: none; }
+  .tarjeta > :not(.degradado) { position: relative; }
+  .tarjeta h3 { font-size: var(--fs-h3); font-weight: var(--peso-medio); letter-spacing: -.02em; line-height: 1.15; }
+  .tarjeta ul { display: grid; gap: var(--s-2); margin-top: var(--s-4); font-size: var(--fs-peq); }
+  .tarjeta li { display: flex; gap: var(--s-2); }
+  .tarjeta li::before { content: ''; flex: none; width: var(--estado-punto); height: var(--estado-punto); margin-top: 8px; border-radius: 50%; background: var(--sol); }
+  .acciones { margin-top: auto; padding-top: var(--s-5); }
+  .telefono { margin-top: var(--s-3); font-size: var(--fs-peq); color: var(--texto-suave); }
+  .telefono a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); color: var(--caribe); font-weight: var(--peso-medio); white-space: nowrap; }
+
+  .formulario { display: grid; gap: var(--s-3); font-size: var(--fs-meta); }
+  label { display: grid; gap: 6px; }
+  input, textarea {
+    width: 100%;
+    min-height: var(--toque-compacto);
+    padding: var(--campo-pad);
+    border: 0;
+    border-radius: var(--r-campo);
+    background: var(--campo-fondo);
+    box-shadow: var(--campo-borde);
+    font: inherit;
+    font-size: var(--fs-texto);
+    color: var(--tinta);
+  }
+  textarea { padding: var(--campo-pad-area); resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--texto-suave); }
+  input:focus-visible, textarea:focus-visible { outline: none; box-shadow: var(--campo-foco); }
+  .formulario .boton { width: 100%; }
+  .nota { font-size: var(--fs-meta-chica); color: var(--texto-suave); }
+  .nota a { color: var(--caribe); }
+  .visual-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 759px) {
+    .contacto { padding-inline: var(--s-4); }
+    .rejilla { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

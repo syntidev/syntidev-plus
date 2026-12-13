@@ -10,12 +10,9 @@ import Piezas from '../components/sections/Piezas.astro';
 import Como from '../components/sections/Como.astro';
 import Casos from '../components/sections/Casos.astro';
 import Cuaderno from '../components/sections/Cuaderno.astro';
-/* v3: las secciones vuelven una por fase (orden de .doc/DESIGN_V3.md §1)
-import Trazo from '../components/ui/Trazo.astro';
 import Quien from '../components/sections/Quien.astro';
 import Principio from '../components/sections/Principio.astro';
 import Contacto from '../components/sections/Contacto.astro';
-*/
 ---
 
 <Base>
@@ -29,12 +26,9 @@ import Contacto from '../components/sections/Contacto.astro';
     <Como />
     <Casos />
     <Cuaderno />
-    {/*
-      Faltan (DESIGN_V3 §1):
-       9. <Quien />           reescribir
-      10. <Principio />       reescribir
-      11. <Contacto />        reescribir (quitar su pie interno: ahora es <Footer />)
-    */}
+    <Quien />
+    <Principio />
+    <Contacto />
   </main>
   <Footer />
 </Base>

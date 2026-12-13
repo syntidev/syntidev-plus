@@ -64,6 +64,9 @@
     }
   },
   "quien": {
+    "kicker": "Quién está detrás",
+    "foto": "",
+    "fotoAlt": "Carlos Bolívar en un negocio",
     "titulo": "Tres oficios antes de escribir una línea de código.",
     "cita": "Hoy cualquiera puede generar un sistema. Que no se caiga, que cargue con la señal que tenemos y que el dueño entienda sus números, eso sigue siendo oficio. Es lo que pongo en cada proyecto de SYNTIdev.",
     "firma": "Carlos Bolívar",
@@ -568,24 +571,58 @@
     "titulo": "Protege Colitas",
     "texto": "Después de los terremotos de junio de 2026, SYNTIdev levantó como servicio social una plataforma para reunir mascotas perdidas con sus familias, con veterinarios voluntarios y centros de acopio en varios estados.",
     "enlaceTexto": "protegecolitas.org",
-    "enlace": "https://protegecolitas.org"
+    "enlace": "https://protegecolitas.org",
+    "etiqueta": "Acción social",
+    "fecha": "Junio de 2026",
+    "selloEtiqueta": "Sello de acción social de SYNTIdev: Protege Colitas",
+    "pie": "Acción social: Protege Colitas, 2026"
   },
   "contacto": {
     "titulo": "Cuéntanos tu problema, no tu presupuesto.",
     "texto": "La primera conversación es para entender. Si lo que necesitas ya existe y no nos necesitas, te lo decimos. Y hablas directamente con quien diseña tu solución.",
     "whatsappTexto": "Escribir por WhatsApp",
     "whatsapp": "584243244788",
-    "whatsappMensaje": "Hola, vengo de synti.dev y quiero contarles mi caso."
+    "whatsappMensaje": "Hola, vengo de synti.dev y quiero contarles mi caso.",
+    "telefono": "+58 424-3244788",
+    "telefonoTel": "+584243244788",
+    "telefonoTexto": "O llama al",
+    "tarjetaTitulo": "La primera conversación es para entender",
+    "puntos": ["Cómo trabaja tu negocio hoy", "Dónde se pierde dinero y tiempo", "Qué pieza resuelve primero"],
+    "formulario": {
+      "titulo": "Cuéntanos tu caso",
+      "nombre": "Tu nombre",
+      "negocio": "Tu negocio",
+      "negocioAyuda": "Qué vendes y dónde",
+      "problema": "¿Qué problema tiene tu negocio?",
+      "problemaAyuda": "Cuéntanoslo con tus palabras",
+      "enviar": "Enviar mi caso por WhatsApp",
+      "nota": "Al enviar se abre WhatsApp con tu mensaje listo para mandar. Este sitio no guarda lo que escribes.",
+      "notaEnlace": "Privacidad",
+      "plantilla": {
+        "saludo": "Hola, vengo de synti.dev.",
+        "nombre": "Soy {v}.",
+        "negocio": "Mi negocio: {v}.",
+        "problema": "{v}"
+      }
+    }
   },
   "footer": {
-    "hecho": "Hecho en Margarita por SYNTIdev",
+    "hecho": "Desde Margarita, para toda Venezuela: sistemas para el país que estamos levantando.",
     "palabra": "SYNTIdev",
     "union": "y",
     "izquierda": "© 2026 SYNTIdev. Fundado por Carlos Bolívar.",
     "legal": [
       { "texto": "Privacidad", "href": "/privacidad" },
-      { "texto": "Términos", "href": "/terminos" }
+      { "texto": "Términos", "href": "/terminos" },
+      { "texto": "Cookies", "href": "/cookies" }
     ],
+    "separador": ",",
+    "compromisos": [
+      "Sin cookies de seguimiento ni píxeles de terceros",
+      "Tus datos son tuyos: si te vas, te los llevas",
+      "Hablas directo con quien construye"
+    ],
+    "empresa": "[PENDIENTE: razón social y RIF de la empresa]",
     "derecha": "Venezuela, México y atención remota"
   },
   "transformacion": {
