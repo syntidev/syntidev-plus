@@ -1,0 +1,43 @@
+---
+// ordena.menu recreado en código: carta en el teléfono con pedido. Datos de ejemplo.
+import type { EmuOrdena } from '../../types/emu';
+import Telefono from './Telefono.astro';
+interface Props { d: EmuOrdena }
+const { d } = Astro.props;
+---
+
+<Telefono>
+  <div class="portada"></div>
+  <div class="carta">
+    <div class="local"><i></i><b>{d.local}</b></div>
+    <p class="estado">{d.estado}</p>
+    <p class="seccion">{d.seccion}</p>
+    {d.platos.map((p) => (
+      <div class="plato">
+        <span class="foto"></span>
+        <span class="info"><b>{p.nombre}</b><span>{p.detalle}</span><b class="precio">{p.precio}</b></span>
+        <span class="mas">+</span>
+      </div>
+    ))}
+  </div>
+  <div class="pedido"><span>{d.verPedido}</span><b>{d.total}</b></div>
+</Telefono>
+
+<style>
+  .portada { height: 62px; background: linear-gradient(135deg, var(--ordena-cabecera-1), var(--ordena-cabecera-2)); }
+  .carta { padding: 0 10px; color: var(--tinta); }
+  .local { display: flex; align-items: flex-end; gap: 8px; margin-top: -18px; font-size: var(--emu-fs-4); }
+  .local i { width: 38px; height: 38px; flex: none; border: 3px solid var(--superficie); border-radius: 50%; background: var(--ordena-marca); }
+  .local b { padding-bottom: 2px; }
+  .estado { margin-top: 6px; font-size: var(--emu-fs-1); color: var(--ordena-texto-suave); }
+  .seccion { margin-top: 8px; font-size: var(--emu-fs-2); font-weight: 700; }
+  .plato { display: flex; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--ordena-linea); }
+  .foto { width: 34px; height: 34px; flex: none; border-radius: var(--emu-r-2); background: var(--ordena-plato-1); }
+  .plato:nth-of-type(2) .foto { background: var(--ordena-plato-2); }
+  .plato:nth-of-type(3) .foto { background: var(--ordena-plato-3); }
+  .info { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: var(--emu-fs-1); color: var(--ordena-texto-suave); }
+  .info b { font-size: var(--emu-fs-2); color: var(--tinta); }
+  .info .precio { color: var(--ordena-naranja); }
+  .mas { width: 18px; height: 18px; border-radius: 50%; background: var(--ordena-naranja); color: var(--superficie); font-size: var(--emu-fs-4); line-height: 18px; text-align: center; }
+  .pedido { position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; justify-content: space-between; padding: 8px 10px; border-radius: var(--emu-r-4); background: var(--ordena-naranja); color: var(--superficie); font-size: var(--emu-fs-2); }
+</style>

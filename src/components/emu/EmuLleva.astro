@@ -1,0 +1,48 @@
+---
+// lleva.app recreado en código: tienda en el teléfono con pedido por WhatsApp. Datos de ejemplo.
+import type { EmuLleva } from '../../types/emu';
+import Telefono from './Telefono.astro';
+interface Props { d: EmuLleva }
+const { d } = Astro.props;
+const trazos: Record<string, string> = {
+  franela: 'M8,6 L12,4 L16,6 L20,9 L18,12 L16,11 L16,20 L8,20 L8,11 L6,12 L4,9 Z',
+  gorra: 'M5,15 Q5,7 13,7 Q20,7 20,13 L20,15 Z M3,15 H22',
+  bolso: 'M6,9 H18 L17,20 H7 Z M9,9 Q9,5 12,5 Q15,5 15,9',
+  reloj: 'M17,12 A5,5 0 1 1 7,12 A5,5 0 1 1 17,12 M10,4 H14 M10,20 H14 M12,10 V12 L13.5,13',
+};
+---
+
+<Telefono>
+  <div class="tienda">
+    <div class="cab"><b>{d.tienda}</b><i></i></div>
+    <div class="buscar">{d.buscar}</div>
+    <div class="cats">{d.categorias.map((c, i) => <span class={i === 0 ? 'activa' : ''}>{c}</span>)}</div>
+    <div class="prods">
+      {d.productos.map((p) => (
+        <div class="prod">
+          <span class="img"><svg viewBox="0 0 24 24"><path d={trazos[p.icono] ?? ''} /></svg></span>
+          <span class="nom">{p.nombre}</span>
+          <b>{p.precio}</b>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="pedir"><span>{d.pedir}</span><b>{d.total}</b></div>
+</Telefono>
+
+<style>
+  .tienda { padding: 12px 10px 0; color: var(--lleva-texto); }
+  .cab { display: flex; justify-content: space-between; align-items: center; font-size: var(--emu-fs-4); }
+  .cab i { width: 18px; height: 18px; border-radius: var(--emu-r-1); background: var(--lleva-violeta); }
+  .buscar { margin-top: 8px; height: 20px; padding-left: 8px; border-radius: var(--r-pill); background: var(--lleva-gris); font-size: var(--emu-fs-1); line-height: 20px; color: var(--lleva-texto-suave); }
+  .cats { display: flex; gap: 4px; margin-top: 8px; font-size: var(--emu-fs-1); }
+  .cats span { padding: 3px 7px; border-radius: var(--r-pill); background: var(--lleva-gris); }
+  .cats .activa { background: var(--lleva-violeta); color: var(--superficie); }
+  .prods { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .prod { padding: 6px; border-radius: var(--emu-r-3); background: var(--lleva-suave); }
+  .img { display: grid; place-items: center; height: 44px; border-radius: var(--emu-r-2); background: var(--superficie); }
+  .img svg { width: 34px; height: 34px; fill: none; stroke: var(--lleva-violeta); stroke-width: 1.4; stroke-linejoin: round; }
+  .nom { display: block; margin-top: 4px; font-size: var(--emu-fs-1); }
+  .prod b { font-size: var(--emu-fs-2); color: var(--lleva-violeta); }
+  .pedir { position: absolute; left: 8px; right: 8px; bottom: 10px; display: flex; justify-content: space-between; padding: 8px 10px; border-radius: var(--emu-r-4); background: var(--lleva-violeta); color: var(--superficie); font-size: var(--emu-fs-2); }
+</style>

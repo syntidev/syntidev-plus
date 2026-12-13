@@ -301,7 +301,261 @@
     ],
     "consejo": "A veces la mejor solución no es más software, sino cambiar un paso de la operación. Si es así, también te lo decimos.",
     "demo": "Agendar una demo",
-    "demoMensaje": "Hola, vengo de synti.dev y quiero agendar una demo."
+    "demoMensaje": "Hola, vengo de synti.dev y quiero agendar una demo.",
+    "kicker": "Piezas en vitrina",
+    "notaEjemplo": "Datos de ejemplo",
+    "abrir": "Abrir",
+    "sinEnlace": {
+      "privado": "Sistema privado: datos ficticios",
+      "demo": "Demo disponible a pedido"
+    },
+    "marcasTitulo": "Productos y piezas que ya están en marcha",
+    "marcas": [
+      "ActivoPOS",
+      "SYNTIweb",
+      "lleva.app",
+      "ordena.menu",
+      "MecaFlow",
+      "Kredix",
+      "Protege Colitas"
+    ],
+    "vitrina": [
+      {
+        "pieza": "ActivoPOS",
+        "emu": "activopos",
+        "ancho": 2
+      },
+      {
+        "pieza": "SYNTIweb",
+        "emu": "syntiweb",
+        "ancho": 2,
+        "texto": "Tu página propia, rápida y en tu dominio. La hacemos y la publicamos por ti.",
+        "adaptado": "",
+        "enlaces": [
+          {
+            "texto": "syntiweb.com",
+            "href": "https://syntiweb.com"
+          }
+        ]
+      },
+      {
+        "pieza": "lleva.app",
+        "emu": "lleva",
+        "ancho": 1,
+        "texto": "Catálogo en línea para tiendas, con pedidos ordenados por WhatsApp.",
+        "estado": "En producción",
+        "enlaces": [
+          {
+            "texto": "lleva.app",
+            "href": "https://lleva.app"
+          }
+        ]
+      },
+      {
+        "pieza": "ordena.menu",
+        "emu": "ordena",
+        "ancho": 1,
+        "texto": "Carta digital para restaurantes, con pedidos desde el teléfono.",
+        "estado": "En producción",
+        "enlaces": [
+          {
+            "texto": "ordena.menu",
+            "href": "https://ordena.menu"
+          }
+        ]
+      },
+      {
+        "pieza": "Kredix",
+        "emu": "kredix",
+        "ancho": 2,
+        "sinEnlace": "privado"
+      },
+      {
+        "pieza": "MecaFlow",
+        "emu": "mecaflow",
+        "ancho": 2,
+        "sinEnlace": "demo"
+      }
+    ],
+    "textoSolo": [
+      "Desarrollos a medida",
+      "Sport Bar",
+      "Gestión de fincas"
+    ],
+    "emulaciones": {
+      "activopos": {
+        "dia": "Tu día, hoy",
+        "vendido": "$284,50",
+        "vendidoTexto": "Vendido hasta ahora",
+        "cuadre": "Caja cuadrada al cierre",
+        "tasa": "Precios en dólares y bolívares a la tasa del día",
+        "venta": "Venta en curso",
+        "items": [
+          {
+            "nombre": "Harina de maíz 1 kg",
+            "cantidad": "3",
+            "precio": "$1,35"
+          },
+          {
+            "nombre": "Aceite 1 L",
+            "cantidad": "1",
+            "precio": "$4,20"
+          },
+          {
+            "nombre": "Café 250 g",
+            "cantidad": "2",
+            "precio": "$3,10"
+          }
+        ],
+        "totalTexto": "Total",
+        "total": "$14,45",
+        "cobrar": "Cobrar"
+      },
+      "syntiweb": {
+        "url": "panaderialaesquina.com",
+        "negocio": "La Esquina",
+        "menu": [
+          "Menú",
+          "Horario",
+          "Ubicación"
+        ],
+        "titulo": "Pan recién hecho,",
+        "tituloAcento": "todos los días.",
+        "texto": "Encarga por WhatsApp y retira sin hacer cola.",
+        "boton": "Pedir por WhatsApp",
+        "productos": [
+          "Canilla",
+          "Golfeado",
+          "Cachito",
+          "Torta"
+        ]
+      },
+      "lleva": {
+        "tienda": "Moda Isla",
+        "buscar": "Buscar productos",
+        "categorias": [
+          "Todo",
+          "Ropa",
+          "Accesorios"
+        ],
+        "productos": [
+          {
+            "nombre": "Franela",
+            "precio": "$12",
+            "icono": "franela"
+          },
+          {
+            "nombre": "Gorra",
+            "precio": "$9",
+            "icono": "gorra"
+          },
+          {
+            "nombre": "Bolso",
+            "precio": "$22",
+            "icono": "bolso"
+          },
+          {
+            "nombre": "Reloj",
+            "precio": "$35",
+            "icono": "reloj"
+          }
+        ],
+        "pedir": "Pedir por WhatsApp",
+        "total": "$43"
+      },
+      "ordena": {
+        "local": "Brasa 44",
+        "estado": "Abierto, pedidos por WhatsApp",
+        "seccion": "Destacados",
+        "platos": [
+          {
+            "nombre": "Hamburguesa clásica",
+            "detalle": "Carne, queso, vegetales",
+            "precio": "$6,50"
+          },
+          {
+            "nombre": "Papas rústicas",
+            "detalle": "Con salsa de la casa",
+            "precio": "$3,00"
+          },
+          {
+            "nombre": "Malteada",
+            "detalle": "Vainilla o chocolate",
+            "precio": "$4,00"
+          }
+        ],
+        "verPedido": "Ver pedido (2)",
+        "total": "$9,50"
+      },
+      "kredix": {
+        "titulo": "Cartera por antigüedad",
+        "hoy": "Hoy",
+        "filas": [
+          {
+            "iniciales": "MG",
+            "nombre": "María G.",
+            "saldo": "$120",
+            "dias": 12,
+            "diasTexto": "12 días"
+          },
+          {
+            "iniciales": "JR",
+            "nombre": "José R.",
+            "saldo": "$340",
+            "dias": 38,
+            "diasTexto": "38 días"
+          },
+          {
+            "iniciales": "LP",
+            "nombre": "Luisa P.",
+            "saldo": "$85",
+            "dias": 3,
+            "diasTexto": "3 días"
+          },
+          {
+            "iniciales": "CA",
+            "nombre": "Carlos A.",
+            "saldo": "$510",
+            "dias": 74,
+            "diasTexto": "74 días"
+          }
+        ],
+        "calleTitulo": "Dinero en la calle",
+        "calle": "$1.055",
+        "calleTexto": "Otorgado contra cobrado",
+        "conciliado": "Pago conciliado",
+        "conciliadoTexto": "Zelle de José R. con referencia y comprobante. Ya bajó su saldo."
+      },
+      "mecaflow": {
+        "orden": "Orden 1043",
+        "estado": "En taller",
+        "unidad": "Camioneta de reparto, sucursal centro",
+        "pasos": [
+          {
+            "titulo": "Recepción",
+            "detalle": "Fotos de entrada",
+            "estado": "hecho"
+          },
+          {
+            "titulo": "Diagnóstico",
+            "detalle": "Pastillas y discos",
+            "estado": "hecho"
+          },
+          {
+            "titulo": "Reparación",
+            "detalle": "En curso, técnico Luis",
+            "estado": "actual"
+          },
+          {
+            "titulo": "Entrega",
+            "detalle": "Pendiente",
+            "estado": "pendiente"
+          }
+        ],
+        "fotos": "Fotos de entrada adjuntas a la orden",
+        "historial": "Historial de la unidad: 6 servicios, último hace 45 días"
+      }
+    }
   },
   "principio": {
     "titulo": "Si no es funcional, no es SYNTI.",

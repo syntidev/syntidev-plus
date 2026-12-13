@@ -1,94 +1,158 @@
 ---
+// Piezas en vitrina: productos recreados en código (sin capturas) + piezas de solo texto + consejo.
 import site from '../../content/site.json';
-const { piezas, contacto } = site;
-const demo = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(piezas.demoMensaje)}`;
+import EmuActivoPOS from '../emu/EmuActivoPOS.astro';
+import EmuSyntiweb from '../emu/EmuSyntiweb.astro';
+import EmuLleva from '../emu/EmuLleva.astro';
+import EmuOrdena from '../emu/EmuOrdena.astro';
+import EmuKredix from '../emu/EmuKredix.astro';
+import EmuMecaFlow from '../emu/EmuMecaFlow.astro';
+
+const { piezas: pz, contacto } = site;
+const demo = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(pz.demoMensaje)}`;
+
+interface Enlace { texto: string; href: string }
+interface Pieza { nombre: string; texto: string; adaptado: string; estado: string; enlaces: Enlace[] }
+const porNombre = new Map<string, Pieza>(pz.lista.map((p) => [p.nombre, p]));
+
+const claseEstado = (estado: string): string =>
+  ({ 'En producción': 'ok', 'Demo disponible': 'demo', Privado: 'privado', 'En desarrollo': 'desarrollo' } as Record<string, string>)[estado] ?? 'ok';
+
+const vitrina = pz.vitrina.map((v) => {
+  const base = porNombre.get(v.pieza);
+  return {
+    nombre: v.pieza,
+    emu: v.emu,
+    ancho: v.ancho,
+    texto: v.texto ?? base?.texto ?? '',
+    adaptado: v.adaptado ?? base?.adaptado ?? '',
+    estado: v.estado ?? base?.estado ?? 'En producción',
+    enlaces: v.enlaces ?? base?.enlaces ?? [],
+    sinEnlace: v.sinEnlace as keyof typeof pz.sinEnlace | undefined,
+  };
+});
+const soloTexto = pz.textoSolo.map((n) => porNombre.get(n)).filter((p): p is Pieza => Boolean(p));
+const emu = pz.emulaciones;
 ---
 
-<section class="sec" id="piezas">
-  <div class="wrap">
-    <div class="sec__cab revela">
+<section class="vitrina" id="vitrina" aria-labelledby="vitrina-t">
+  <div class="vitrina__in">
+    <div class="cab">
       <div>
-        <h2>{piezas.titulo}</h2>
-        <p>{piezas.bajada}</p>
+        <p class="kicker">{pz.kicker}</p>
+        <h2 id="vitrina-t">{pz.titulo}</h2>
+      </div>
+      <p class="bajada">{pz.bajada}</p>
+    </div>
+
+    <div class="rejilla">
+      {vitrina.map((t) => (
+        <article class:list={['tarjeta', 'aqui', 'sube', t.ancho === 2 && 'ancha']}>
+          <div class="pantalla">
+            {t.emu === 'activopos' && <EmuActivoPOS d={emu.activopos} />}
+            {t.emu === 'syntiweb' && <EmuSyntiweb d={emu.syntiweb} />}
+            {t.emu === 'lleva' && <EmuLleva d={emu.lleva} />}
+            {t.emu === 'ordena' && <EmuOrdena d={emu.ordena} />}
+            {t.emu === 'kredix' && <EmuKredix d={emu.kredix} />}
+            {t.emu === 'mecaflow' && <EmuMecaFlow d={emu.mecaflow} />}
+          </div>
+          <div class="cuerpo">
+            <div class="titulo"><h3>{t.nombre}</h3><span class:list={['estado', claseEstado(t.estado)]}>{t.estado}</span></div>
+            <p class="texto">{t.texto}</p>
+            {t.adaptado && <p class="adaptado">{t.adaptado}</p>}
+            <div class="pie">
+              {t.enlaces.length > 0
+                ? t.enlaces.map((e) => <a href={e.href} target="_blank" rel="noopener">{pz.abrir} {e.texto}</a>)
+                : <span class="sin-enlace">{t.sinEnlace ? pz.sinEnlace[t.sinEnlace] : ''}</span>}
+              {t.sinEnlace !== 'privado' && <span class="nota">{pz.notaEjemplo}</span>}
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <div class="ancha mosaico">
+        {soloTexto.map((p) => (
+          <article class="tarjeta tarjeta--texto aqui sube">
+            <div class="titulo"><h3>{p.nombre}</h3><span class:list={['estado', claseEstado(p.estado)]}>{p.estado}</span></div>
+            <p class="texto">{p.texto}</p>
+            {p.adaptado && <p class="adaptado">{p.adaptado}</p>}
+          </article>
+        ))}
+        <div class="consejo aqui sube">
+          <p>{pz.consejo}</p>
+          <a class="boton boton--sol" href={demo} target="_blank" rel="noopener">{pz.demo}</a>
+        </div>
       </div>
     </div>
 
-    <ul class="tabla">
-      {
-        piezas.lista.map((p) => (
-          <li class="fila revela">
-            <h3>{p.nombre}</h3>
-            <div class="fila__cuerpo">
-              <p>{p.texto}</p>
-              {p.adaptado && <p class="fila__adaptado">{p.adaptado}</p>}
-              {p.enlaces.length > 0 && (
-                <p class="fila__enlaces">
-                  {p.enlaces.map((e) => (
-                    <a href={e.href} rel="noopener" target="_blank">{e.texto}</a>
-                  ))}
-                </p>
-              )}
-            </div>
-            <span class={`estado estado--${p.tipo}`}>{p.estado}</span>
-          </li>
-        ))
-      }
-    </ul>
-
-    <div class="cierre revela">
-      <p class="cierre__consejo">{piezas.consejo}</p>
-      <a class="btn btn--accion" href={demo} rel="noopener" target="_blank">{piezas.demo}</a>
+    <p class="marcas-t">{pz.marcasTitulo}</p>
+    <div class="cinta" aria-hidden="true">
+      <div class="cinta__pista">
+        {[...pz.marcas, ...pz.marcas].map((m) => <span>{m}</span>)}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .tabla { border-top: var(--borde-tinta); }
-  .fila {
-    display: grid;
-    grid-template-columns: var(--col-pieza) minmax(0, 1fr) var(--col-estado);
-    gap: var(--s-5);
-    align-items: baseline;
-    padding: var(--s-5) 0;
-    border-bottom: var(--borde);
-    transition: background var(--t-medio) var(--ola-suave);
-  }
-  .fila:hover { background: var(--espuma); }
-  .fila h3 { font-size: var(--fs-h3); }
-  .fila__cuerpo { display: grid; gap: var(--s-2); }
-  .fila__cuerpo > p:first-child { color: var(--grafito); font-size: var(--fs-peq); }
-  .fila__adaptado { font: italic 400 var(--fs-peq) var(--fuente-titulo); color: var(--caribe); }
-  .fila__enlaces { display: flex; flex-wrap: wrap; gap: var(--s-4); }
-  .fila__enlaces a {
-    font: 500 var(--fs-eti) var(--fuente-mono);
-    letter-spacing: .04em;
-    color: var(--caribe);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .fila__enlaces a:hover, .fila__enlaces a:active { color: var(--tinta); }
+  .vitrina { margin-inline: var(--hoja-margen); border-radius: var(--r-hoja); background: var(--superficie); box-shadow: var(--e-tarjeta); }
+  .vitrina__in { max-width: var(--vitrina-ancho); margin-inline: auto; padding: var(--hoja-pad) var(--s-5); }
 
-  .estado { font: 500 var(--fs-eti) var(--fuente-mono); letter-spacing: var(--tracking-eti); text-transform: uppercase; text-align: right; }
-  .estado--prod { color: var(--caribe); }
-  .estado--dev { color: var(--grafito); }
+  .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-6); flex-wrap: wrap; }
+  h2 { margin-top: var(--bandeja-pad); max-width: 620px; font-size: var(--fs-h2); }
+  .bajada { max-width: 380px; color: var(--texto-suave); }
 
-  .cierre {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-5);
-    margin-top: var(--s-7);
-    padding: var(--s-6);
-    background: var(--espuma);
-    border: var(--borde);
+  .rejilla { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--vitrina-hueco); margin-top: var(--vitrina-sep); }
+  .ancha { grid-column: span 2; }
+
+  .tarjeta { display: flex; flex-direction: column; padding: var(--tarjeta-pad); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--e-tarjeta); }
+  .pantalla { overflow: hidden; border-radius: var(--r-pantalla); box-shadow: var(--e-pantalla); }
+  .cuerpo { flex: 1; display: flex; flex-direction: column; gap: var(--s-2); padding: var(--tarjeta-texto-pad); }
+  .titulo { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
+  h3 { font-size: var(--fs-tarjeta-titulo); letter-spacing: normal; }
+  .texto { font-size: var(--fs-peq); line-height: 1.5; color: var(--texto-suave); }
+  .adaptado { padding-left: var(--s-3); border-left: 2px solid var(--sol); font-size: var(--fs-meta); line-height: 1.5; }
+  .pie { margin-top: auto; padding-top: 6px; display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+  .pie a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); font-size: var(--fs-meta); font-weight: var(--peso-medio); color: var(--caribe); text-decoration: none; }
+  .pie a:hover { text-decoration: underline; }
+  .sin-enlace { min-height: var(--toque-compacto); display: inline-flex; align-items: center; font-size: var(--fs-meta-chica); color: var(--texto-suave); }
+  .nota { font-size: var(--fs-nota); color: var(--nota); }
+
+  .estado {
+    display: inline-flex; align-items: center; gap: 6px; flex: none;
+    height: var(--estado-alto); padding-inline: 10px;
+    border-radius: var(--r-pill); background: var(--superficie); box-shadow: var(--e-tarjeta);
+    font-size: var(--fs-estado); white-space: nowrap;
   }
-  .cierre__consejo { font: italic 400 var(--fs-cita) / 1.4 var(--fuente-titulo); max-width: 46ch; }
+  .estado::before { content: ''; width: var(--estado-punto); height: var(--estado-punto); border-radius: 50%; background: var(--ok); }
+  .estado.demo::before { background: var(--demo); }
+  .estado.privado::before { background: var(--privado); }
+  .estado.desarrollo::before { background: var(--desarrollo); }
 
-  @media (max-width: 760px) {
-    .fila { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
-    .estado { text-align: left; }
-    /* Área táctil ≥ 44px en móvil */
-    .fila__enlaces a { padding-block: var(--s-4); }
+  /* Piezas de solo texto + consejo: alturas naturales en una cuadrícula de 2×2 (F5) */
+  .mosaico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vitrina-hueco); align-content: start; }
+  .tarjeta--texto { gap: var(--s-3); padding: var(--texto-solo-pad); }
+  .consejo { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--texto-solo-pad); border-radius: var(--r-tarjeta); background: var(--noche); color: var(--superficie); font-size: var(--fs-texto); line-height: 1.45; }
+  .consejo .boton { align-self: flex-start; margin-top: auto; }
+  .boton--sol { background: var(--sol); color: var(--noche); }
+  .consejo :focus-visible { outline-color: var(--sol); }
+
+  .marcas-t { margin-top: var(--marcas-sep); text-align: center; font-size: var(--fs-meta-chica); color: var(--texto-suave); }
+  .cinta {
+    margin: var(--s-4) auto 0; max-width: 980px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  }
+  .cinta__pista { display: flex; gap: var(--cinta-hueco); width: max-content; padding-right: var(--cinta-hueco); animation: cinta var(--cinta-duracion) linear infinite; }
+  .cinta__pista span { font-size: var(--fs-marca-cinta); font-weight: var(--peso-fuerte); letter-spacing: var(--tracking-marca); color: var(--marca-cinta); }
+  @keyframes cinta { to { transform: translateX(-50%); } }
+
+  @media (max-width: 1099px) {
+    .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 759px) {
+    .vitrina__in { padding: var(--s-8) var(--s-4); }
+    .rejilla, .mosaico { grid-template-columns: minmax(0, 1fr); }
+    .ancha { grid-column: auto; }
   }
 </style>

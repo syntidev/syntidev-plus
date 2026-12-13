@@ -1,0 +1,42 @@
+---
+// SYNTIweb recreado en código: la página de un negocio ficticio, como la recibe el cliente.
+import type { EmuSyntiweb } from '../../types/emu';
+interface Props { d: EmuSyntiweb }
+const { d } = Astro.props;
+---
+
+<div class="emu" aria-hidden="true">
+  <div class="barra"><i></i><i></i><i></i><span>{d.url}</span></div>
+  <div class="nav"><b>{d.negocio}</b><span>{d.menu.map((m) => <span>{m}</span>)}</span></div>
+  <div class="portada">
+    <div>
+      <p class="titulo">{d.titulo}<br /><span>{d.tituloAcento}</span></p>
+      <p class="texto">{d.texto}</p>
+      <span class="boton">{d.boton}</span>
+    </div>
+    <div class="panes">
+      {d.productos.map((p) => <span class="pan"><i></i>{p}</span>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .emu { height: var(--pantalla-alto); display: flex; flex-direction: column; background: var(--superficie); font-family: 'Space Grotesk', sans-serif; }
+  .barra { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--sweb-gris); }
+  .barra i { width: 8px; height: 8px; border-radius: 50%; background: var(--sweb-punto); }
+  .barra span { margin-left: 10px; padding: 2px 12px; border-radius: var(--r-pill); background: var(--superficie); font-size: var(--emu-fs-3); color: var(--apos-texto-suave); }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 18px; font-size: var(--emu-fs-4); color: var(--sweb-noche); }
+  .nav > span { display: flex; gap: 14px; color: var(--apos-texto-suave); }
+  .portada { flex: 1; display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; align-items: center; padding: 22px 18px; background: var(--sweb-noche); color: var(--superficie); }
+  .titulo { font-size: var(--emu-fs-7); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
+  .titulo span { color: var(--sweb-acento); }
+  .texto { margin-top: 8px; font-size: var(--emu-fs-3); color: var(--sweb-texto-suave); }
+  .boton { display: inline-block; margin-top: 12px; padding: 7px 12px; border-radius: var(--r-pill); background: var(--sweb-whatsapp); color: var(--sweb-sobre-whatsapp); font-size: var(--emu-fs-3); font-weight: 600; }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pan { padding: 8px; border-radius: var(--emu-r-3); background: var(--sweb-tarjeta); font-size: var(--emu-fs-3); }
+  .pan i { display: block; height: 34px; margin-bottom: 6px; border-radius: 7px; background: var(--sweb-pan-1); }
+  .pan:nth-child(2) i { background: var(--sweb-pan-2); }
+  .pan:nth-child(3) i { background: var(--sweb-pan-3); }
+  .pan:nth-child(4) i { background: var(--sweb-pan-4); }
+  @media (max-width: 759px) { .portada { grid-template-columns: minmax(0, 1fr); } .panes { display: none; } }
+</style>

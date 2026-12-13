@@ -140,6 +140,50 @@
   --etiqueta-alto: 28px;  --fs-peldano: 24px;  --cierre-sep: 40px;
 }
 
+/* ── Vitrina y emulaciones de producto (V3-3, referencia D2) ──
+   Cada producto se recrea en código con los colores de su marca. Estos colores
+   solo se usan dentro de src/components/emu/. */
+:root {
+  --vitrina-ancho: 1148px;  --vitrina-sep: 44px;  --vitrina-hueco: 14px;
+  --tarjeta-pad: 10px;  --tarjeta-texto-pad: 16px 10px 8px;  --texto-solo-pad: 22px;
+  --pantalla-alto: 270px;  --telefono-zona: 270px;  --r-pantalla: 14px;
+  --e-pantalla: 0 0 0 1px rgba(14,42,58,.08);
+  --estado-alto: 26px;  --estado-punto: 7px;  --fs-estado: 12px;
+  --fs-tarjeta-titulo: 19px;  --fs-nota: 12px;  --nota: #69757B;  /* 4,6:1 sobre blanco */
+  --marcas-sep: 56px;  --fs-marca-cinta: 19px;  --marca-cinta: #6A757B;  /* 4,7:1 sobre blanco */
+  --cinta-hueco: 56px;  --cinta-duracion: 42s;
+
+  /* Escala tipográfica interna de las emulaciones (miniaturas) */
+  --emu-fs-1: 9px;  --emu-fs-2: 10px;  --emu-fs-3: 11px;  --emu-fs-4: 12px;  --emu-fs-5: 13px;
+  --emu-fs-6: 22px;  --emu-fs-7: 26px;  --emu-fs-8: 36px;
+  --emu-r-1: 6px;  --emu-r-2: 8px;  --emu-r-3: 10px;  --emu-r-4: 12px;  --emu-r-5: 16px;
+
+  /* ActivoPOS */
+  --apos-noche: #0B1B3A;  --apos-azul: #0038BD;  --apos-azul-claro: #1B3FB8;  --apos-ambar: #EF8E01;  --apos-sobre-ambar: #1F1300;
+  --apos-texto-suave: #4F596C;  --apos-linea: #D8DEEA;  --apos-ok: #4ADE80;  --apos-ok-texto: #14532D;
+  --apos-sombra: 0 18px 30px -16px rgba(0,56,189,.8);
+  /* SYNTIweb */
+  --sweb-noche: #0A1628;  --sweb-acento: #60A5FA;  --sweb-texto-suave: #B8C4D6;  --sweb-gris: #F1F3F6;  --sweb-punto: #D5DAE1;
+  --sweb-whatsapp: #25D366;  --sweb-sobre-whatsapp: #06301A;  --sweb-tarjeta: rgba(255,255,255,.07);
+  --sweb-pan-1: #C9853F;  --sweb-pan-2: #E0A45A;  --sweb-pan-3: #B86F2E;  --sweb-pan-4: #7C4A9E;
+  /* lleva.app */
+  --lleva-violeta: #7C3AED;  --lleva-suave: #F5F3FF;  --lleva-gris: #F1F1F4;  --lleva-texto: #1F1235;  --lleva-texto-suave: #6B6B78;
+  /* ordena.menu */
+  --ordena-marca: #E8541A;  --ordena-naranja: #C4410E;  /* texto y botón: 4,9:1 con blanco; la marca pura (3,6:1) queda para lo decorativo */  --ordena-cabecera-1: #2A1408;  --ordena-cabecera-2: #6B2E10;  --ordena-linea: #F1EDEA;  --ordena-texto-suave: #6F6560;
+  --ordena-plato-1: #B8642A;  --ordena-plato-2: #E2B04A;  --ordena-plato-3: #E9D8C4;
+  /* Teléfono genérico */
+  --telefono-ancho: 150px;  --telefono-alto: 252px;  --telefono-marco: #111111;  --telefono-r: 28px;  --telefono-r-pantalla: 22px;
+  --telefono-fondo: #EEF1F2;  --telefono-sombra: 0 18px 30px -16px rgba(0,0,0,.45);
+  /* Kredix */
+  --kdx-fondo: #F7F8FA;  --kdx-linea: #E6E9EE;  --kdx-avatar: #EEF2F6;  --kdx-texto-suave: #556070;
+  --kdx-ok: #22A06B;  --kdx-riesgo: #E0A030;  --kdx-vencido: #D9483B;  --kdx-sobre-noche: #A9CBD8;
+  --kdx-conciliado: #E7F6EE;  --kdx-conciliado-texto: #166B45;
+  /* MecaFlow */
+  --mfl-fondo: #F4F5F7;  --mfl-linea: #E4E7EC;  --mfl-hecho: #1F7A4D;  --mfl-actual: #F2A93B;  --mfl-actual-fondo: #FDE7C2;
+  --mfl-pendiente: #69757B;  --mfl-estado: #FFF4E0;  --mfl-estado-texto: #8A520A;  --mfl-texto-suave: #556070;
+  --mfl-foto-1: #DCE3E8;  --mfl-foto-2: #E6ECEF;  --mfl-foto-3: #D5DDE3;  --mfl-foto-4: #E1E7EB;  --mfl-foto-trazo: #6F8190;  --mfl-oscuro: #14212B;
+}
+
 /* ── Legado v2: nombres viejos apuntando a valores v3 ───────
    Los usan las secciones aún no reemplazadas y las páginas legales.
    Se retiran al certificar v3. */
