@@ -17,6 +17,8 @@
 * { margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; }
+/* Los saltos del menú dejan la sección debajo de la cabecera fija */
+[id] { scroll-margin-top: var(--cab-alto); }
 html, body { overflow-x: clip; }
 
 body {

@@ -239,6 +239,7 @@
   --mascara-pie: linear-gradient(#000 40%, transparent 95%);
   --mascara-escalera: radial-gradient(ellipse 60% 45% at 50% 60%, #000, transparent);
   --legal-ancho: 1040px;
+  --cab-alto: 88px;  /* altura de la cabecera fija + aire, para scroll-margin */
   --medida-titulo-legal: 20ch;  --medida-lectura: 68ch;
   /* Trazos SVG */
   --trazo-fino: 1.2;  --trazo-vivo: 1.8;  --trazo-punteado: 4 5;

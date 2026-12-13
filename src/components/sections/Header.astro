@@ -29,19 +29,52 @@ const whatsapp = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(c
   </div>
 </header>
 
+<script>
+  // El menú móvil (<details>) se cierra al elegir un destino o con Escape; si no, tapa la sección.
+  const menu = document.querySelector<HTMLDetailsElement>('details.menu');
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+  });
+</script>
+
 <style>
+  /* Fijo arriba con fondo sólido (nada se ve a través). El contenido se centra en --ancho-cabecera
+     con el padding, para que el fondo ocupe todo el ancho. */
   .cab {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: var(--z-menu);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--s-5);
-    max-width: var(--ancho-cabecera);
-    margin-inline: auto;
-    padding: var(--cab-pad-y) var(--cab-pad-x);
+    padding: var(--cab-pad-y) max(var(--cab-pad-x), calc((100% - var(--ancho-cabecera)) / 2 + var(--cab-pad-x)));
+    background: var(--fondo);
   }
+  /* Línea inferior que aparece al bajar (scroll-driven, solo opacidad) */
+  .cab::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: var(--fino-1);
+    background: var(--linea);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .cab::after {
+      animation-name: cab-linea;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 var(--fino-40);
+    }
+    @keyframes cab-linea { to { opacity: 1; } }
+  }
+  @supports not (animation-timeline: scroll()) { .cab::after { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .cab::after { opacity: 1; } }
   .marca { display: flex; align-items: center; gap: var(--hueco-marca); min-height: var(--toque-compacto); text-decoration: none; }
   .marca__txt { font-size: var(--fs-marca); font-weight: var(--peso-fuerte); letter-spacing: var(--tracking-marca); }
   .marca__sufijo { font-weight: 400; color: var(--texto-suave); }
