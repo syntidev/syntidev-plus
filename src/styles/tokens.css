@@ -29,6 +29,7 @@
 
   /* Tipografía: Geist, única familia del sitio */
   --fuente: 'Geist', system-ui, sans-serif;
+  --fuente-voz: 'Fraunces', Georgia, serif;  /* solo en cursiva, para voces humanas */
   --fs-h1: 68px;  --fs-h2: 50px;  --fs-h3: clamp(19px, 1.8vw, 24px);
   --fs-texto: 16px;  --fs-peq: 15px;  --fs-meta: 14px;  --fs-meta-chica: 13px;
   --peso-titulo: 500;  --peso-medio: 500;  --peso-fuerte: 600;
@@ -224,7 +225,7 @@
   --pie-compromisos-sep: 28px;  --pie-compromiso-hueco: 8px 24px;
 }
 @media (max-width: 1099px) { :root { --fs-principio: 44px;  --fs-contacto: 44px;  --principio-pad: 56px 32px; } }
-@media (max-width: 759px)  { :root { --fs-principio: 34px;  --fs-contacto: 34px;  --principio-pad: 40px 22px;  --fs-cita-quien: 19px;  --invisible-pad: 20px; } }
+@media (max-width: 759px)  { :root { --fs-voz-frase: 21px;  --fs-voz-cita: 22px;  --fs-voz-sol: 19px;  --fs-principio: 34px;  --fs-contacto: 34px;  --principio-pad: 40px 22px;  --fs-cita-quien: 19px;  --invisible-pad: 20px; } }
 
 /* ── Escala fina y medidas (V3-6) ──
    Ajustes de detalle por debajo de la escala --s-*, medidas de columnas de texto
@@ -239,6 +240,9 @@
   --mascara-pie: linear-gradient(#000 40%, transparent 95%);
   --mascara-escalera: radial-gradient(ellipse 60% 45% at 50% 60%, #000, transparent);
   --legal-ancho: 1040px;
+  --fs-voz-frase: 24px;  --fs-voz-cita: 27px;  --fs-voz-sol: 22px;
+  --check: 20px;  --forma-col: 76px;
+  --icono-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 0a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm4.3 6.3-5.6 5.6-2.9-2.9-1.4 1.4 4.3 4.3 7-7z'/%3E%3C/svg%3E") center / contain no-repeat;
   --cab-alto: 88px;  /* altura de la cabecera fija + aire, para scroll-margin */
   --medida-titulo-legal: 20ch;  --medida-lectura: 68ch;
   /* Trazos SVG */

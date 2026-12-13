@@ -1,14 +1,14 @@
 ---
-// Lo que escuchamos en los negocios: cuatro frases en una bandeja.
+// Lo que escuchamos en los negocios: cuatro frases dichas por dueños, en su voz (cursiva).
 import site from '../../content/site.json';
 const { escuchamos } = site.hero;
 ---
 
 <section class="escucha">
   <h2>{escuchamos.titulo}</h2>
-  <div class="bandeja sube">
+  <div class="frases">
     {escuchamos.frases.map((f) => (
-      <figure class="frase aqui"><blockquote>“{f}”</blockquote></figure>
+      <blockquote class="frase">“{f}”</blockquote>
     ))}
   </div>
 </section>
@@ -16,22 +16,25 @@ const { escuchamos } = site.hero;
 <style>
   .escucha { max-width: var(--ancho-escucha); margin-inline: auto; padding: var(--s-7) var(--s-5) var(--s-9); text-align: center; }
   h2 { margin-bottom: var(--s-5); font-size: var(--fs-meta); font-weight: 400; letter-spacing: normal; line-height: var(--texto-interlinea); color: var(--texto-suave); }
-  .bandeja {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--s-3);
-    padding: var(--bandeja-pad);
-    border-radius: var(--r-bandeja);
-    background: var(--bandeja);
-    text-align: left;
-  }
+  .frases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; }
   .frase {
-    padding: var(--fino-22) var(--fino-22) var(--fino-18);
-    border-radius: var(--r-tarjeta);
-    background: var(--superficie);
-    box-shadow: var(--e-tarjeta);
+    padding: var(--s-2) var(--s-5);
+    border-left: var(--linea-puntos);
+    font-family: var(--fuente-voz);
+    font-style: italic;
+    font-size: var(--fs-voz-frase);
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    color: var(--tinta);
   }
-  blockquote { font-size: var(--fs-cita-escucha); line-height: 1.45; }
-  @media (max-width: 1099px) { .bandeja { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 759px)  { .bandeja { grid-template-columns: minmax(0, 1fr); } }
+  .frase:first-child { border-left: 0; }
+  @media (max-width: 1099px) {
+    .frases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
+    .frase:nth-child(3) { border-left: 0; }
+  }
+  @media (max-width: 759px) {
+    .frases { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .frase { padding: var(--s-4) 0; border-left: 0; border-top: var(--linea-puntos); }
+    .frase:first-child { border-top: 0; }
+  }
 </style>

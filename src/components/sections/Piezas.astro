@@ -39,7 +39,6 @@ const emu = pz.emulaciones;
   <div class="vitrina__in">
     <div class="cab">
       <div>
-        <p class="kicker">{pz.kicker}</p>
         <h2 id="vitrina-t">{pz.titulo}</h2>
       </div>
       <p class="bajada">{pz.bajada}</p>
@@ -47,7 +46,7 @@ const emu = pz.emulaciones;
 
     <div class="rejilla">
       {vitrina.map((t) => (
-        <article class:list={['tarjeta', 'aqui', 'sube', t.ancho === 2 && 'ancha']}>
+        <article class:list={['tarjeta', t.ancho === 2 && 'ancha']}>
           <div class="pantalla">
             {t.emu === 'activopos' && <EmuActivoPOS d={emu.activopos} />}
             {t.emu === 'syntiweb' && <EmuSyntiweb d={emu.syntiweb} />}
@@ -72,13 +71,13 @@ const emu = pz.emulaciones;
 
       <div class="ancha mosaico">
         {soloTexto.map((p) => (
-          <article class="tarjeta tarjeta--texto aqui sube">
+          <article class="tarjeta tarjeta--texto">
             <div class="titulo"><h3>{p.nombre}</h3><span class:list={['estado', claseEstado(p.estado)]}>{p.estado}</span></div>
             <p class="texto">{p.texto}</p>
             {p.adaptado && <p class="adaptado">{p.adaptado}</p>}
           </article>
         ))}
-        <div class="consejo aqui sube">
+        <div class="consejo">
           <p>{pz.consejo}</p>
           <a class="boton boton--sol" href={demo} target="_blank" rel="noopener">{pz.demo}</a>
         </div>
@@ -111,7 +110,7 @@ const emu = pz.emulaciones;
   .titulo { display: flex; justify-content: space-between; align-items: center; gap: var(--s-2); }
   h3 { font-size: var(--fs-tarjeta-titulo); letter-spacing: normal; }
   .texto { font-size: var(--fs-peq); line-height: 1.5; color: var(--texto-suave); }
-  .adaptado { padding-left: var(--s-3); border-left: var(--fino-2) solid var(--sol); font-size: var(--fs-meta); line-height: 1.5; }
+  .adaptado { padding-top: var(--s-2); border-top: var(--linea-puntos); font-size: var(--fs-meta); line-height: 1.5; }
   .pie { margin-top: auto; padding-top: var(--fino-6); display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
   .pie a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); font-size: var(--fs-meta); font-weight: var(--peso-medio); color: var(--caribe); text-decoration: none; }
   .pie a:hover { text-decoration: underline; }

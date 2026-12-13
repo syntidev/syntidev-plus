@@ -11,7 +11,6 @@ const conFoto = quien.foto !== '';
     <div class:list={['cab', { 'cab--foto': conFoto }]}>
       {conFoto && <img class="foto" src={quien.foto} alt={quien.fotoAlt} width="440" height="550" loading="lazy" decoding="async" />}
       <div class="titulo">
-        <p class="kicker">{quien.kicker}</p>
         <h2 id="quien-t">{quien.titulo}</h2>
       </div>
       <figure class="cita">
@@ -22,7 +21,7 @@ const conFoto = quien.foto !== '';
 
     <ul class="oficios">
       {quien.oficios.map((o) => (
-        <li class="oficio aqui sube">
+        <li class="oficio">
           <p class="etiqueta">{o.etiqueta}</p>
           <h3>{o.titulo}</h3>
           <p class="texto">{o.texto}</p>
@@ -48,7 +47,7 @@ const conFoto = quien.foto !== '';
       </ul>
     </div>
 
-    <div class="confianza aqui sube">
+    <div class="confianza">
       <div class="confianza-cab">
         <h3>{quien.confianza.titulo}</h3>
         <p class="resumen">{quien.confianza.resumen}</p>
@@ -78,12 +77,12 @@ const conFoto = quien.foto !== '';
   .cab--foto .foto { grid-row: span 2; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-foto); background: var(--foto-fondo); }
   h2 { margin-top: var(--bandeja-pad); max-width: var(--medida-560); font-size: var(--fs-h2); }
 
-  .cita blockquote { font-size: var(--fs-cita-quien); line-height: 1.45; letter-spacing: -.01em; }
+  .cita blockquote { font-family: var(--fuente-voz); font-style: italic; font-size: var(--fs-voz-cita); line-height: 1.35; letter-spacing: -.01em; }
   .cita figcaption { margin-top: var(--s-4); font-size: var(--fs-peq); color: var(--texto-suave); }
   .cita b { font-weight: var(--peso-medio); color: var(--tinta); }
 
-  .oficios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cuaderno-hueco); margin-top: var(--oficios-sep); }
-  .oficio { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--entrada-pad); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--e-tarjeta); }
+  .oficios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6); margin-top: var(--oficios-sep); }
+  .oficio { display: flex; flex-direction: column; gap: var(--s-2); padding-top: var(--s-5); border-top: var(--fino-2) solid var(--tinta); }
   .etiqueta { font-size: var(--fs-meta-chica); color: var(--caribe); }
   .oficio h3 { font-size: var(--fs-oficio); font-weight: var(--peso-medio); }
   .texto { font-size: var(--fs-peq); line-height: 1.5; color: var(--texto-suave); }
@@ -102,16 +101,15 @@ const conFoto = quien.foto !== '';
     display: grid;
     grid-template-columns: minmax(0, .7fr) minmax(0, 2fr);
     gap: var(--s-4) var(--quien-hueco);
-    margin-top: var(--cuaderno-hueco);
-    padding: var(--invisible-pad);
-    border-radius: var(--r-invisible);
-    background: var(--superficie);
-    box-shadow: var(--e-tarjeta);
+    margin-top: var(--s-8);
+    padding-top: var(--s-6);
+    border-top: var(--fino-2) solid var(--tinta);
   }
   .confianza h3 { font-size: var(--fs-invisible-t); font-weight: var(--peso-medio); }
   .resumen { margin-top: var(--s-3); font-size: var(--fs-texto-sec); line-height: 1.4; color: var(--caribe); font-weight: var(--peso-medio); }
   .razones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-6); }
-  .razones li { display: grid; align-content: start; gap: var(--fino-4); padding-left: var(--s-4); border-left: var(--fino-3) solid var(--sol); }
+  .razones li { display: grid; grid-template-columns: var(--check) minmax(0, 1fr); align-content: start; column-gap: var(--s-3); row-gap: var(--fino-4); }
+  .razones li::before { content: ''; grid-row: span 2; width: var(--check); height: var(--check); margin-top: var(--fino-1); border-radius: 50%; background: var(--caribe); -webkit-mask: var(--icono-check); mask: var(--icono-check); }
   .razones b { font-weight: var(--peso-medio); }
   .razones span { font-size: var(--fs-peq); line-height: 1.5; color: var(--texto-suave); }
   .stack { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-3); padding-top: var(--s-4); border-top: var(--linea-puntos); }

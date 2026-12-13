@@ -37,7 +37,6 @@ const lista = (casos.lista as Caso[]).map((c) => {
     ))}
 
     <div class="cab">
-      <p class="kicker">{casos.kicker}</p>
       <h2 class="sec-titulo" id="casos-t">{casos.titulo}</h2>
       <div class="selector" role="group" aria-label={casos.selectorEtiqueta}>
         {lista.map((c) => <label for={`caso-${c.id}`}>{c.nombre}, {c.tipo}</label>)}

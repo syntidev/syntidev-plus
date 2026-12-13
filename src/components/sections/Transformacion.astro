@@ -10,13 +10,12 @@ const marcas = Array.from({ length: 34 }, (_, i) => i * 50);
   <div class="regla regla--der" aria-hidden="true">{marcas.map((n) => <span data-n={n}></span>)}</div>
 
   <div class="hoja__in">
-    <p class="kicker">{t.kicker}</p>
     <h2 class="sec-titulo" id="problema-t">{t.tituloAntes} {t.titulo}</h2>
     <p class="sec-bajada">{t.bajada}</p>
 
-    <ul class="bandeja sube">
+    <ul class="bandeja">
       {t.pares.map((p) => (
-        <li class="par aqui">
+        <li class="par">
           <span class="problema"><span class="tachado">{p.problema}</span></span>
           <svg class="flecha" viewBox="0 0 40 12" aria-hidden="true"><path d="M2,6 H34 M28,1 L35,6 L28,11" /></svg>
           <span>

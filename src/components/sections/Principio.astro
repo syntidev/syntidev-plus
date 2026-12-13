@@ -14,7 +14,7 @@ const { principio, social } = site;
       <p class="cita">“{principio.cita}”</p>
     </div>
 
-    <article class="social aqui">
+    <article class="social">
       <div class="cabeza">
         <span class="sello"><SelloColitas tono="oscuro" etiqueta={social.selloEtiqueta} /></span>
         <div>
@@ -56,7 +56,7 @@ const { principio, social } = site;
   }
   h2 { font-size: var(--fs-principio); letter-spacing: var(--tracking-h1); line-height: 1.02; }
   .texto { max-width: var(--medida-520); margin-top: var(--s-5); font-size: var(--fs-texto-sec); color: var(--principio-texto); }
-  .cita { margin-top: var(--s-5); font-size: var(--fs-cita-sol); color: var(--sol); }
+  .cita { margin-top: var(--s-5); font-family: var(--fuente-voz); font-style: italic; font-size: var(--fs-voz-sol); line-height: 1.35; color: var(--sol); }
 
   .social { padding: var(--sello-pad); border-radius: var(--r-sello); background: var(--sello-fondo); box-shadow: var(--sello-borde); }
   .cabeza { display: flex; align-items: center; gap: var(--s-4); }

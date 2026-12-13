@@ -59,7 +59,7 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
     </div>
     <ul class="piezas">
       {hero.piezas.map((texto, i) => (
-        <li class:list={['pieza', 'aqui', { 'pieza--falta': i === hero.piezas.length - 1 }]}>
+        <li class:list={['pieza', { 'pieza--falta': i === hero.piezas.length - 1 }]}>
           <span class="pieza__marca" aria-hidden="true">{i === hero.piezas.length - 1 && '+'}</span>
           {texto}
         </li>

@@ -6,13 +6,12 @@ const { escalera: esc } = site;
 
 <section class="escalera" id="soluciones" aria-labelledby="soluciones-t">
   <div class="malla" aria-hidden="true"></div>
-  <p class="kicker">{esc.kicker}</p>
   <h2 class="sec-titulo" id="soluciones-t">{esc.titulo}</h2>
   <p class="sec-bajada">{esc.bajada}</p>
 
   <ol class="peldanos">
     {esc.peldanos.map((p, i) => (
-      <li class="peldano aqui sube">
+      <li class="peldano sube">
         <span class="lego" aria-hidden="true"><i></i><i></i></span>
         <p class="numero">{esc.etiquetaPieza} {i + 1}</p>
         <h3>{p.titulo}</h3>
@@ -20,7 +19,7 @@ const { escalera: esc } = site;
         <p class="marcas">{p.marca.split(' · ').map((m) => <span>{m}</span>)}</p>
       </li>
     ))}
-    <li class="peldano peldano--abierto aqui sube">
+    <li class="peldano peldano--abierto sube">
       <span class="lego" aria-hidden="true"><i></i><i></i></span>
       <p class="numero">{esc.quinta.etiqueta}</p>
       <h3>{esc.quinta.titulo}</h3>
@@ -51,6 +50,7 @@ const { escalera: esc } = site;
     text-align: left;
   }
   .peldano {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--fino-10);

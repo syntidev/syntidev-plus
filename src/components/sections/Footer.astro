@@ -43,16 +43,7 @@ const ultimo = footer.legal.length - 1;
 
 <style>
   .pie { padding: var(--s-5) var(--s-5) 0; text-align: center; }
-  .pie__iso {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--pie-iso-caja);
-    height: var(--pie-iso-caja);
-    border-radius: var(--pie-iso-radio);
-    background: var(--superficie);
-    box-shadow: var(--e-tarjeta);
-  }
+  .pie__iso { --iso: var(--fino-40); display: inline-flex; }
   .pie__hecho { max-width: var(--medida-560); margin: var(--s-3) auto 0; font-size: var(--fs-peq); color: var(--tinta); text-wrap: balance; }
 
   .pie__compromisos { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--pie-compromiso-hueco); margin-top: var(--pie-compromisos-sep); font-size: var(--fs-meta-chica); color: var(--texto-suave); }

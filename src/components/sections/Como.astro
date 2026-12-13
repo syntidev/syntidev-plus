@@ -6,7 +6,6 @@ const { como } = site;
 
 <section class="como" id="como" aria-labelledby="como-t">
   <div class="metodo">
-    <p class="kicker">{como.kicker}</p>
     <h2 id="como-t">{como.titulo}</h2>
     <ol class="pasos">
       {como.pasos.map((p, i) => (
@@ -25,7 +24,7 @@ const { como } = site;
     <h3 class="formas-t">{como.formasTitulo}</h3>
     <ul>
       {como.formas.map((f, i) => (
-        <li class="forma aqui sube">
+        <li class="forma">
           <span class="lego" aria-hidden="true">{Array.from({ length: i + 1 }, () => <i></i>)}</span>
           <p class="etiqueta">{f.etiqueta}</p>
           <h4>{f.titulo}</h4>
@@ -72,11 +71,12 @@ const { como } = site;
 
   .formas { padding-top: var(--formas-sep); }
   .formas-t { margin-bottom: var(--s-5); font-size: var(--fs-meta); font-weight: 400; color: var(--texto-suave); }
-  .formas ul { display: grid; gap: var(--formas-hueco); }
-  .forma { padding: var(--entrada-pad); border-radius: var(--r-tarjeta); background: var(--superficie); box-shadow: var(--e-tarjeta); }
-  .lego { display: flex; gap: var(--fino-10); position: absolute; top: var(--lego-top); left: var(--entrada-pad); }
+  .formas ul { display: grid; }
+  .forma { display: grid; grid-template-columns: var(--forma-col) minmax(0, 1fr); column-gap: var(--s-4); padding-block: var(--paso-pad); border-top: var(--linea-puntos); }
+  .forma > :not(.lego) { grid-column: 2; }
+  .lego { grid-row: span 3; display: flex; gap: var(--fino-4); padding-top: var(--fino-10); }
   .lego i { width: var(--lego-ancho); height: var(--lego-alto); border-radius: var(--lego-radio); background: var(--sol); box-shadow: var(--e-lego); }
-  .etiqueta { margin-top: var(--fino-6); font-size: var(--fs-meta-chica); color: var(--texto-suave); }
+  .etiqueta { font-size: var(--fs-meta-chica); color: var(--texto-suave); }
   h4 { margin: var(--fino-4) 0 var(--fino-6); font-size: var(--fs-forma); font-weight: var(--peso-medio); }
 
   @media (max-width: 1099px) {

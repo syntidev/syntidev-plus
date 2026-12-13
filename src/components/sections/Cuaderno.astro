@@ -9,14 +9,13 @@ const claseEstado = (estado: string): string => (estados as Record<string, strin
 
 <section class="cuaderno" id="cuaderno" aria-labelledby="cuaderno-t">
   <div class="cab">
-    <p class="kicker">{cd.kicker}</p>
     <h2 class="sec-titulo" id="cuaderno-t">{cd.titulo}</h2>
     <p class="sec-bajada">{cd.bajada}</p>
   </div>
 
   <div class="entradas">
     {cd.entradas.map((e) => (
-      <article class="entrada aqui sube">
+      <article class="entrada">
         <div class="arriba">
           <p class="meta">{e.meta[0]}</p>
           <p class:list={['estado', claseEstado(e.estado)]}>{e.estado}</p>
