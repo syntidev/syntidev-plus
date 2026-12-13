@@ -34,7 +34,7 @@ TODO PROMPT PARA CLI INCLUYE:
 5. Criterios de éxito verificables por Carlos sin leer código
 6. Bloque de commit estándar (git add con archivos específicos, nunca git add .)
 
-STACK SELLADO: Astro 6 + @astrojs/node + TypeScript strict + CSS con tokens (sin Tailwind) + Prisma 7 + MariaDB + Zod 4. NO Laravel, NO PHP, NO React en el sitio público.
+STACK SELLADO: Astro 7 + @astrojs/node + TypeScript strict + CSS con tokens (sin Tailwind) + Prisma 7 + MySQL 8 + Zod 4. NO Laravel, NO PHP, NO React en el sitio público.
 
 PRINCIPIOS KARPATHY: pensar antes de codificar · simplicidad primero · cambios quirúrgicos · criterios verificables · cero fachadas.
 
