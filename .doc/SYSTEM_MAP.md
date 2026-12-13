@@ -9,9 +9,9 @@
 > Borrador CLI-A (M0, 2026-12-13) para que Carlos lo apruebe. Cada línea dice cómo se comprobó.
 
 **Git** (`git log`, `git branch -a`)
-- Repo: `github.com/syntidev/syntidev-plus`. `origin/main` = `998ee9b` (documentos v3; el último cambio de código es `e044c8a`, 2026-11-24).
-- `diseno/v3` = `061001e`, sin merge: 6 commits de código v3 (base, ajustes, hero, transformación y escalera). Hecho V3-0 a V3-2; faltan V3-3 en adelante.
-- `chore/maquinaria`: este lote, sin merge.
+- Repo: `github.com/syntidev/syntidev-plus`. El último cambio de código del sitio en `origin/main` es `e044c8a` (2026-11-24).
+- `diseno/v3` = `d70c9dc`, sin merge. Hechos V3-0 a V3-3.
+- `chore/maquinaria` (M0): fusionada en `main`, sin deploy.
 
 **Producción** (`curl`, 2026-12-13)
 - https://synti.dev responde 200 y sirve la **v2**: su `index.html` es idéntico byte a byte al compilado de `origin/main` (archivo del 2026-11-24). v3 **no** está publicada.
