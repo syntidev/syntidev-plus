@@ -87,7 +87,7 @@ Público: el dueño de negocio venezolano que todavía no cree en los sistemas. 
 
 1. **Carga del hero (una vez):** los trazos de circuito se dibujan; titular y bajada entran con desenfoque; las 12 piezas entran desordenadas (traslación + giro por pieza con `--dx --dy --r`) y encajan en cuadrícula 4×3 con 70ms entre piezas; después el marco del logo se traza y los puntos sol aparecen con rebote.
 2. **Ambiente:** resplandor Caribe/sol que deriva 14s detrás del hero; malla de puntos con máscara radial; pulsos (`<animateMotion>`) que viajan por los trazos hacia el centro; cinta de marcas en desplazamiento infinito.
-3. **Scroll (`animation-timeline: view()`, con `@supports`):** tarjetas y bandejas suben 44px; en los 8 pares, la línea que tacha el problema se dibuja. Solo `transform`/`background-size`, nunca `opacity` (para que sin soporte todo quede visible).
+3. **Scroll (`animation-timeline: view()`, con `@supports`):** tarjetas y bandejas suben 44px. Dentro de una bandeja se anima la bandeja completa, nunca sus tarjetas hijas (si no, se ven fuera de la bandeja mientras suben); en los 8 pares, la línea que tacha el problema se dibuja. Solo `transform`/`background-size`, nunca `opacity` (para que sin soporte todo quede visible).
 4. **Casos:** pulsos sol viajan de conciliación, cartera e indicadores al panel admin.
 5. **Hover «aquí estás»:** la tarjeta sube 4px, pasa a `--e-hover` y aparecen los corchetes del logo (3px Caribe, 16px) en sus esquinas, deslizándose 5px hacia afuera. También con `:focus-within`.
 6. **`prefers-reduced-motion`:** todo quieto en su estado final, pulsos ocultos, hover sin desplazamiento.
@@ -109,6 +109,7 @@ Los datos de ejemplo viven en `site.json` (`piezas.emulaciones`), no en el compo
 
 ## 6. Reglas de contenido
 
+- **Ninguna ciudad en hero ni secciones** (regla de CLAUDE.md). Solo el pie puede decir «Hecho en Margarita por SYNTIdev». Las emulaciones tampoco llevan ciudades.
 - Nombres de clientes reales (onbikemargarita.com, cafeconbike.com, heladeriabolivar.com) **no** aparecen en la home hasta que Carlos confirme el permiso. Van en `/casos` (fase posterior).
 - **Cero fachadas:** el formulario de contacto, hasta que exista F2, es un `<form action="https://wa.me/584243244788" method="get">` con un solo `<textarea name="text">` y botón «Enviar por WhatsApp». «Agendar una demo» abre WhatsApp con `piezas.demoMensaje`.
 - El selector Kredix / SYNTIfinca funciona sin JS (inputs `radio` + `:checked`).

@@ -171,6 +171,10 @@ html .aqui:focus-within { translate: 0 -4px; box-shadow: var(--e-hover); }
   @keyframes sube { from { transform: translateY(44px) scale(.97); } to { transform: none; } }
 }
 
+/* Bandejas (§4.3): se anima la bandeja completa (.bandeja.sube); las tarjetas de dentro
+   no llevan animación de scroll propia, solo el hover. Si no, se salen de la bandeja al subir. */
+.bandeja .sube { animation-name: none; }
+
 /* Encabezado de sección estilo cuaderno: número a la izquierda, título a la derecha */
 .sec { padding-block: var(--s-9); border-top: var(--borde); }
 .sec__cab { margin-bottom: var(--s-7); }
