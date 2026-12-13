@@ -171,6 +171,30 @@ html .aqui:focus-within { translate: 0 -4px; box-shadow: var(--e-hover); }
   @keyframes sube { from { transform: translateY(44px) scale(.97); } to { transform: none; } }
 }
 
+/* Cabecera de sección: pastilla, título y bajada */
+.kicker {
+  display: inline-block;
+  padding: var(--kicker-pad);
+  border-radius: var(--r-pill);
+  background: var(--superficie);
+  box-shadow: var(--e-tarjeta);
+  font-size: var(--fs-meta-chica);
+}
+.sec-titulo { max-width: var(--titulo-ancho); margin: var(--bandeja-pad) auto 0; font-size: var(--fs-h2); text-wrap: wrap; }
+.sec-bajada { max-width: var(--texto-sec-ancho); margin: var(--s-4) auto 0; font-size: var(--fs-texto-sec); color: var(--texto-suave); }
+
+/* Malla de puntos con máscara radial */
+.malla {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--malla) 1px, transparent 1.3px);
+  background-size: var(--malla-paso) var(--malla-paso);
+  -webkit-mask-image: var(--malla-mascara, radial-gradient(ellipse 55% 50% at 50% 45%, #000, transparent));
+          mask-image: var(--malla-mascara, radial-gradient(ellipse 55% 50% at 50% 45%, #000, transparent));
+}
+
 /* Bandejas (§4.3): se anima la bandeja completa (.bandeja.sube); las tarjetas de dentro
    no llevan animación de scroll propia, solo el hover. Si no, se salen de la bandeja al subir. */
 .bandeja .sube { animation-name: none; }

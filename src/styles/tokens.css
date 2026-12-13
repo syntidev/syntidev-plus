@@ -107,7 +107,7 @@
   --marco-salida: 40px;  --marco-esquina: 74px;
   --u-desorden: 1px;  /* escala del desorden inicial de las piezas */
 
-  --ancho-escucha: 1100px;  --r-bandeja: 28px;  --bandeja-pad: 14px;  --fs-cita-escucha: 17px;
+  --ancho-escucha: 1148px;  /* 1100 de contenido + márgenes */  --r-bandeja: 28px;  --bandeja-pad: 14px;  --fs-cita-escucha: 17px;
 
   --esquina: 16px;  --esquina-trazo: 3px;  --esquina-radio: 5px;  --esquina-salida: 7px;  --esquina-viaje: 5px;
 }
@@ -119,6 +119,25 @@
     --pieza-hueco: 10px;  --pieza-marca: 20px;  --pieza-pad: 10px;  --pieza-gap: 8px;
     --u-desorden: .35px;
   }
+}
+
+/* ── Transformación y escalera (medidas de la referencia D2) ── */
+:root {
+  --trazo-tachado: #C4CDD1;
+  --regla-linea: #E3E8E9;  --regla-num: #BAC4C8;
+  --sol-texto: #856824;    /* «Pieza 5»: 5,08:1 sobre --sol-fondo (la referencia daba 3,9) */
+
+  --hoja-margen: 10px;  --hoja-ancho: 1040px;  --hoja-pad: 96px;
+  --regla-ancho: 20px;  --regla-paso: 56px;  --regla-top: 40px;  --regla-izq: 600px;  --regla-der: 580px;  --fs-regla: 9px;
+
+  --kicker-pad: 4px 12px;  --titulo-ancho: 760px;  --texto-sec-ancho: 560px;  --fs-texto-sec: 17px;
+  --r-par: 16px;  --par-pad: 16px 20px;  --par-flecha: 40px;  --fs-par: 17px;
+
+  --escalera-ancho: 1288px;  --escalera-pad-top: 120px;  --escalera-pad-bottom: 110px;
+  --escalera-sep: 72px;  --escalera-hueco: 14px;  --escalon: 44px;  --peldano-pad: 28px 20px 20px;
+  --lego-ancho: 22px;  --lego-alto: 9px;  --lego-radio: 6px 6px 2px 2px;  --lego-top: -7px;  --lego-izq: 22px;
+  --e-lego: 0 -1px 0 rgba(255,255,255,.5) inset, 0 1px 0 rgba(14,42,58,.15);
+  --etiqueta-alto: 28px;  --fs-peldano: 24px;  --cierre-sep: 40px;
 }
 
 /* ── Legado v2: nombres viejos apuntando a valores v3 ───────

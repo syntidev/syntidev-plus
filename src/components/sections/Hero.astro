@@ -80,7 +80,7 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
   }
 
   /* Ambiente */
-  .resplandor, .malla, .circuito { position: absolute; z-index: -1; pointer-events: none; }
+  .resplandor, .circuito { position: absolute; z-index: -1; pointer-events: none; }
   .resplandor {
     left: 50%;
     top: var(--glow-top);
@@ -95,13 +95,6 @@ const trazos = [...izquierda, ...derecha].map((d, i) => ({
     animation: deriva 14s ease-in-out infinite alternate;
   }
   @keyframes deriva { to { translate: 40px 10px; scale: 1.08; } }
-  .malla {
-    inset: 0;
-    background-image: radial-gradient(var(--malla) 1px, transparent 1.3px);
-    background-size: var(--malla-paso) var(--malla-paso);
-    -webkit-mask-image: radial-gradient(ellipse 55% 50% at 50% 45%, #000, transparent);
-            mask-image: radial-gradient(ellipse 55% 50% at 50% 45%, #000, transparent);
-  }
   .circuito { top: 0; left: 50%; translate: -50% 0; width: var(--circuito-ancho); max-width: none; height: var(--circuito-alto); }
   .circuito path {
     fill: none;

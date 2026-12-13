@@ -4,13 +4,13 @@ import Header from '../components/sections/Header.astro';
 import Footer from '../components/sections/Footer.astro';
 import Hero from '../components/sections/Hero.astro';
 import Escuchamos from '../components/sections/Escuchamos.astro';
+import Transformacion from '../components/sections/Transformacion.astro';
+import Escalera from '../components/sections/Escalera.astro';
 /* v3: las secciones vuelven una por fase (orden de .doc/DESIGN_V3.md §1)
 import Trazo from '../components/ui/Trazo.astro';
-import Transformacion from '../components/ui/Transformacion.astro';
 import Quien from '../components/sections/Quien.astro';
 import Como from '../components/sections/Como.astro';
 import Cuaderno from '../components/sections/Cuaderno.astro';
-import Escalera from '../components/sections/Escalera.astro';
 import Casos from '../components/sections/Casos.astro';
 import Principio from '../components/sections/Principio.astro';
 import Contacto from '../components/sections/Contacto.astro';
@@ -22,10 +22,10 @@ import Contacto from '../components/sections/Contacto.astro';
   <main>
     <Hero />
     <Escuchamos />
+    <Transformacion />
+    <Escalera />
     {/*
       Faltan (DESIGN_V3 §1):
-       3. <Transformacion />  nuevo en sections/ (reemplaza ui/Transformacion)
-       4. <Escalera />        reescribir
        5. <Piezas />          reescribir + components/emu/
        6. <Como />            reescribir
        7. <Casos />           reescribir

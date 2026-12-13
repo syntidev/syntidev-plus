@@ -337,6 +337,8 @@
     "titulo": "Así lo dejamos funcionando.",
     "tituloEspejo": "¿Así quieres volver a trabajar?",
     "invita": "Cuéntanos tu caso",
+    "kicker": "El problema y la solución",
+    "bajada": "Ocho problemas que vemos una y otra vez, y en qué se convierten cuando el negocio corre sobre un sistema.",
     "pares": [
       { "problema": "Ventas sin control", "solucion": "Caja cuadrada", "beneficio": "Cada venta queda registrada." },
       { "problema": "¿Quién me debe?", "solucion": "Cartera al día", "beneficio": "Sabes quién debe y desde cuándo." },
@@ -413,6 +415,15 @@
       "Atrasado",
       "En riesgo"
     ],
+    "kicker": "Crecimiento por piezas",
+    "etiquetaPieza": "Pieza",
+    "quinta": {
+      "etiqueta": "Pieza 5, sin límite",
+      "titulo": "La que tu negocio necesite",
+      "texto": "Desarrollos a medida para empresas que operan puertas adentro, y otras soluciones que hoy no están en vitrina.",
+      "cta": "Cuéntanos qué falta"
+    },
+    "cierre": "Cada pieza encaja en la anterior: los mismos clientes, los mismos datos, el mismo panel. No acumulas programas sueltos.",
     "ademas": "Además: desarrollos a medida para empresas que operan puertas adentro, y otras soluciones que hoy no están en vitrina."
   },
   "casos": {
