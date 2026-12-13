@@ -97,8 +97,9 @@ const lista = (casos.lista as Caso[]).map((c) => {
   .casos__in { max-width: var(--sec-ancho-ancho); margin-inline: auto; padding: var(--s-9) var(--s-5); }
   .cab { text-align: center; }
 
-  /* Radios accesibles pero fuera de la vista; las etiquetas hacen de selector */
-  .radio { position: absolute; width: var(--fino-1); height: var(--fino-1); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* Radios accesibles pero fuera de la vista; las etiquetas hacen de selector.
+     position: fixed los deja siempre «a la vista»: al recibir el foco el navegador no desplaza la página hasta ellos. */
+  .radio { position: fixed; top: 0; left: 0; width: var(--fino-1); height: var(--fino-1); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   .selector { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: var(--fino-6); margin-top: var(--s-5); padding: var(--selector-pad); border-radius: var(--r-pill); background: var(--selector-fondo); }
   .selector label {
