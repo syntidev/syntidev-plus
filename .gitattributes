@@ -1,0 +1,2 @@
+# Los .sh corren en Linux: siempre LF, también en Windows
+*.sh text eol=lf
