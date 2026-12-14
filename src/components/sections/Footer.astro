@@ -6,6 +6,20 @@ import SelloColitas from '../ui/SelloColitas.astro';
 
 const { footer, contacto, social } = site;
 const ultimo = footer.legal.length - 1;
+
+// La palabra del pie se llena de mar: una ola de fondo y otra de frente, recortadas por las letras.
+// Unidades del viewBox (1000 × 190). La ola se dibuja el doble de ancho para poder desplazarse en bucle.
+const PERIODO = 250; // igual a --pie-periodo en tokens.css
+function ola(nivel: number, amplitud: number, cerrada: boolean): string {
+  let d = `M0 ${nivel}`;
+  for (let x = 0; x < 2000; x += PERIODO) {
+    d += ` Q${x + PERIODO / 4} ${nivel - amplitud} ${x + PERIODO / 2} ${nivel} T${x + PERIODO} ${nivel}`;
+  }
+  return cerrada ? `${d} V190 H0 Z` : d;
+}
+const olaFondo = ola(88, 9, true);
+const olaFrente = ola(100, 12, true);
+const cresta = ola(100, 12, false);
 ---
 
 <footer class="pie">
@@ -38,7 +52,21 @@ const ultimo = footer.legal.length - 1;
       </nav>
     </div>
   </div>
-  <p class="pie__palabra" aria-hidden="true">{footer.palabra}</p>
+  <svg class="pie__palabra" viewBox="0 0 1000 190" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="pie-letras"><text x="500" y="180">{footer.palabra}</text></clipPath>
+    </defs>
+    <text class="pie__letras" x="500" y="180">{footer.palabra}</text>
+    <g clip-path="url(#pie-letras)">
+      <g class="pie__marea">
+        <path class="pie__ola pie__ola--fondo" d={olaFondo} />
+        <g class="pie__ola pie__ola--frente">
+          <path class="pie__agua" d={olaFrente} />
+          <path class="pie__cresta" d={cresta} />
+        </g>
+      </g>
+    </g>
+  </svg>
 </footer>
 
 <style>
@@ -77,15 +105,32 @@ const ultimo = footer.legal.length - 1;
   @media (max-width: 759px) {
     .pie__legal, .pie__enlaces { justify-content: center; text-align: center; }
   }
-  .pie__palabra {
-    margin-top: var(--s-3);
-    font-size: var(--fs-palabra);
+  /* La palabra se llena de mar al llegar al final: el sitio abre con el horizonte y cierra con la marea. */
+  .pie__palabra { display: block; width: var(--palabra-ancho); margin: var(--s-3) auto 0; padding-bottom: var(--s-4); overflow: visible; }
+  @media (max-width: 759px) { .pie__palabra { padding-bottom: var(--pie-libre-movil); } }
+  .pie__palabra text {
+    font-family: var(--fuente);
+    font-size: var(--pie-palabra-fs);
     font-weight: var(--peso-fuerte);
     letter-spacing: var(--tracking-palabra);
-    line-height: .8;
-    white-space: nowrap;
-    color: var(--marca-agua);
-    -webkit-mask-image: var(--mascara-pie);
-            mask-image: var(--mascara-pie);
+    text-anchor: middle;
   }
+  .pie__letras { fill: var(--marca-agua); }
+  .pie__ola--fondo { fill: var(--caribe-claro); opacity: var(--pie-agua-fondo); }
+  .pie__agua { fill: var(--caribe); opacity: var(--pie-agua-frente); }
+  .pie__cresta { fill: none; stroke: var(--sol); stroke-width: var(--pie-cresta); opacity: var(--pie-agua-cresta); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pie__ola--fondo { animation: pie-oleaje var(--pie-t-ola-fondo) linear infinite reverse; }
+    .pie__ola--frente { animation: pie-oleaje var(--pie-t-ola-frente) linear infinite; }
+    @supports (animation-timeline: view()) {
+      .pie__marea {
+        animation: pie-sube linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+  @keyframes pie-oleaje { to { transform: translateX(calc(-1 * var(--pie-periodo))); } }
+  @keyframes pie-sube { from { transform: translateY(var(--pie-marea-baja)); } to { transform: translateY(0); } }
 </style>

@@ -255,4 +255,11 @@
   --ola-rebote: cubic-bezier(.34, 1.56, .64, 1);
   --malla-punto: radial-gradient(var(--malla) 1px, transparent 1.3px);
   --mascara-malla: radial-gradient(ellipse 55% 50% at 50% 45%, #000, transparent);
+  /* Pie: la marea dentro de la palabra (sube con el scroll y oscila como el horizonte del hero) */
+  --palabra-ancho: min(1040px, 100%);
+  --pie-libre-movil: 88px;   /* bajo la palabra, para que el botón flotante de WhatsApp no la tape */
+  --pie-marea-baja: 112px;   /* en unidades del viewBox: el agua empieza bajo la línea base */
+  --pie-agua-fondo: .16;  --pie-agua-frente: .22;  --pie-agua-cresta: .9;
+  --pie-palabra-fs: 240px;  --pie-cresta: 2px;  --pie-periodo: 250px;  /* periodo = PERIODO de Footer.astro */
+  --pie-t-ola-frente: 24s;  --pie-t-ola-fondo: 38s;
 }
