@@ -1,9 +1,12 @@
 ---
 // lleva.app recreado en código: tienda en el teléfono con pedido por WhatsApp. Datos de ejemplo.
-// Pieza viva: alguien toca «+» en la gorra, el total cambia, toca «Pedir» y el mensaje sale hacia la tienda.
-// Las teclas tienen altura (cara sobre base) y se hunden al tocarlas. Solo transform y opacity.
+// Pieza viva: alguien toca «+» en la gorra, el carrito y el total suben, toca «Pedir» y el mensaje sale hacia la tienda.
 import type { EmuLleva } from '../../types/emu';
 import Telefono from './Telefono.astro';
+import Tecla from './Tecla.astro';
+import Cambio from './Cambio.astro';
+import Carrito from './Carrito.astro';
+import Burbuja from './Burbuja.astro';
 interface Props { d: EmuLleva }
 const { d } = Astro.props;
 const trazos: Record<string, string> = {
@@ -13,11 +16,12 @@ const trazos: Record<string, string> = {
   reloj: 'M17,12 A5,5 0 1 1 7,12 A5,5 0 1 1 17,12 M10,4 H14 M10,20 H14 M12,10 V12 L13.5,13',
 };
 const ultimo = d.productos.length - 1;
+const D = 1;
 ---
 
 <Telefono>
   <div class="tienda">
-    <div class="cab"><b>{d.tienda}</b><i></i></div>
+    <div class="cab"><b>{d.tienda}</b><Carrito antes={d.carritoAntes} despues={d.carrito} tono="violeta" desfase={D} /></div>
     <div class="buscar">{d.buscar}</div>
     <div class="cats">{d.categorias.map((c, i) => <span class={i === 0 ? 'activa' : ''}>{c}</span>)}</div>
     <div class="prods">
@@ -27,27 +31,23 @@ const ultimo = d.productos.length - 1;
           <span class="nom">{p.nombre}</span>
           <span class="fila">
             <b>{p.precio}</b>
-            <span class="tecla tecla--mas"><span class="cara"><svg viewBox="0 0 12 12"><path d="M6 2.5v7M2.5 6h7" /></svg></span></span>
+            <Tecla tono="violeta" forma="mas" momento={i === ultimo ? 'antes' : undefined} desfase={D}><svg class="signo" viewBox="0 0 12 12"><path d="M6 2.5v7M2.5 6h7" /></svg></Tecla>
           </span>
         </div>
       ))}
     </div>
   </div>
   <div class="caja">
-    <div class="total"><span>{d.etiquetaTotal}</span><span class="cifras"><b class="antes">{d.totalAntes}</b><b class="despues">{d.total}</b></span></div>
-    <span class="tecla tecla--pedir"><span class="cara">{d.pedir}</span></span>
+    <div class="total"><span>{d.etiquetaTotal}</span><b><Cambio antes={d.totalAntes} despues={d.total} momento="antes" desfase={D} /></b></div>
+    <Tecla tono="violeta" forma="barra" momento="principal" desfase={D}><span class="centro">{d.pedir}</span></Tecla>
   </div>
-  <div slot="fuera" class="burbuja">
-    <p>{d.mensaje}</p>
-    <span class="enviado">{d.enviado}<svg viewBox="0 0 18 10"><path d="M1 5.5l3 3L11 1.5M7 8.5L14 1.5" /></svg></span>
-  </div>
+  <div slot="fuera" class="sale"><Burbuja mensaje={d.mensaje} enviado={d.enviado} desfase={D} /></div>
 </Telefono>
 
 <style>
   .tienda { padding: var(--fino-12) var(--fino-10) 0; color: var(--lleva-texto); }
   .cab { display: flex; justify-content: space-between; align-items: center; font-size: var(--emu-fs-4); }
-  .cab i { width: var(--fino-18); height: var(--fino-18); border-radius: var(--emu-r-1); background: var(--lleva-violeta); }
-  .buscar { margin-top: var(--fino-8); height: var(--fino-20); padding-left: var(--fino-8); border-radius: var(--r-pill); background: var(--lleva-gris); font-size: var(--emu-fs-1); line-height: var(--fino-20); color: var(--lleva-texto-suave); }
+  .buscar { margin-top: var(--fino-6); height: var(--fino-20); padding-left: var(--fino-8); border-radius: var(--r-pill); background: var(--lleva-gris); font-size: var(--emu-fs-1); line-height: var(--fino-20); color: var(--lleva-texto-suave); }
   .cats { display: flex; gap: var(--fino-4); margin-top: var(--fino-8); font-size: var(--emu-fs-1); white-space: nowrap; }
   .cats span { padding: var(--fino-3) var(--fino-7); border-radius: var(--r-pill); background: var(--lleva-gris); }
   .cats .activa { background: var(--lleva-violeta); color: var(--superficie); }
@@ -59,54 +59,16 @@ const ultimo = d.productos.length - 1;
   .nom { display: block; margin-top: var(--fino-4); font-size: var(--emu-fs-1); }
   .fila { display: flex; justify-content: space-between; align-items: center; }
   .prod b { font-size: var(--emu-fs-2); color: var(--lleva-violeta); }
-
-  /* Tecla: una base oscura y una cara que flota --tecla-alto por encima; al tocarla, la cara baja a la base */
-  .tecla { display: block; border-radius: var(--emu-r-2); background: var(--lleva-violeta-hondo); box-shadow: var(--lleva-tecla-sombra); }
-  .cara { display: flex; align-items: center; justify-content: center; border-radius: inherit; background: var(--lleva-violeta); color: var(--superficie); transform: translateY(calc(-1 * var(--tecla-alto))); }
-  .tecla--mas { width: var(--fino-18); height: var(--fino-18); border-radius: var(--r-pill); }
-  .tecla--mas .cara { height: 100%; }
-  .tecla--mas svg { width: var(--fino-10); height: var(--fino-10); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .signo { width: var(--fino-10); height: var(--fino-10); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .centro { flex: 1; text-align: center; }
 
   .caja { position: absolute; left: var(--fino-8); right: var(--fino-8); bottom: var(--fino-10); }
   .total { display: flex; justify-content: space-between; align-items: baseline; padding-inline: var(--fino-2); margin-bottom: var(--fino-7); font-size: var(--emu-fs-1); color: var(--lleva-texto-suave); }
-  .cifras { display: grid; }
-  .cifras b { grid-area: 1 / 1; justify-self: end; font-size: var(--emu-fs-4); color: var(--lleva-texto); }
-  .antes { opacity: 0; }
-  .tecla--pedir .cara { height: var(--fino-26); font-size: var(--emu-fs-2); font-weight: var(--peso-fuerte); white-space: nowrap; }
-
-  /* El mensaje que sale del sistema: más alto que el teléfono, con su propia sombra */
-  .burbuja {
-    position: absolute; right: var(--fino-10); bottom: var(--fino-46); z-index: 1;
-    width: var(--burbuja-ancho); padding: var(--fino-7) var(--fino-9) var(--fino-6);
-    border-radius: var(--emu-r-3) var(--emu-r-3) var(--fino-2) var(--emu-r-3);
-    background: var(--burbuja-fondo); color: var(--burbuja-texto); box-shadow: var(--burbuja-sombra);
-    font-size: var(--emu-fs-2); line-height: 1.35;
-  }
-  .enviado { display: flex; justify-content: flex-end; align-items: center; gap: var(--fino-4); margin-top: var(--fino-3); font-size: var(--emu-fs-1); color: var(--lleva-texto-suave); }
-  .enviado svg { width: var(--fino-14); height: var(--fino-8); fill: none; stroke: var(--burbuja-check); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .total b { font-size: var(--emu-fs-4); color: var(--lleva-texto); }
+  .sale { position: absolute; right: var(--fino-10); bottom: var(--fino-46); z-index: 1; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .toca .tecla--mas .cara { animation: lleva-tocar-mas var(--emu-ciclo) var(--ola-marea) infinite; }
-    .toca::after { animation: lleva-elegido var(--emu-ciclo) var(--ola-marea) infinite; }
-    .antes { animation: lleva-antes var(--emu-ciclo) linear infinite; }
-    .despues { animation: lleva-despues var(--emu-ciclo) linear infinite; }
-    .tecla--pedir .cara { animation: lleva-tocar-pedir var(--emu-ciclo) var(--ola-marea) infinite; }
-    .burbuja { animation: lleva-sale var(--emu-ciclo) var(--ola-suave) infinite; }
-  }
-  @keyframes lleva-tocar-mas {
-    0%, 14%, 22%, 100% { transform: translateY(calc(-1 * var(--tecla-alto))); }
-    17%, 19% { transform: translateY(0); }
+    .toca::after { animation: lleva-elegido var(--emu-ciclo) var(--ola-marea) var(--emu-desfase-1) infinite; }
   }
   @keyframes lleva-elegido { 0%, 15% { opacity: 0; } 19%, 34% { opacity: 1; } 44%, 100% { opacity: 0; } }
-  @keyframes lleva-antes { 0%, 18% { opacity: 1; } 20%, 95% { opacity: 0; } 98%, 100% { opacity: 1; } }
-  @keyframes lleva-despues { 0%, 18% { opacity: 0; } 20%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
-  @keyframes lleva-tocar-pedir {
-    0%, 44%, 52%, 100% { transform: translateY(calc(-1 * var(--tecla-alto))); }
-    47%, 49% { transform: translateY(0); }
-  }
-  @keyframes lleva-sale {
-    0%, 50% { opacity: 0; transform: translateY(var(--fino-14)) scale(.94); }
-    58%, 88% { opacity: 1; transform: translateY(0) scale(1); }
-    95%, 100% { opacity: 0; transform: translateY(calc(-1 * var(--fino-6))) scale(1); }
-  }
 </style>

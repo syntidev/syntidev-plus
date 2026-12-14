@@ -1,14 +1,18 @@
 ---
 // ActivoPOS recreado en código: «Tu día, hoy» y una venta en curso. Datos de ejemplo.
+// Pieza viva: se toca «Cobrar», la venta queda cobrada y lo vendido del día sube ($284,50 + $14,45).
 import type { EmuActivoPOS } from '../../types/emu';
+import Tecla from './Tecla.astro';
+import Cambio from './Cambio.astro';
 interface Props { d: EmuActivoPOS }
 const { d } = Astro.props;
+const D = 3;
 ---
 
 <div class="emu" aria-hidden="true">
   <div class="dia">
     <span class="dia__eti"><i></i>{d.dia}</span>
-    <span class="dia__monto">{d.vendido}</span>
+    <span class="dia__monto"><Cambio antes={d.vendido} despues={d.vendidoDespues} momento="principal" desfase={D} /></span>
     <span class="dia__texto">{d.vendidoTexto}</span>
     <span class="dia__cuadre">{d.cuadre}</span>
     <span class="dia__tasa">{d.tasa}</span>
@@ -19,7 +23,8 @@ const { d } = Astro.props;
       <span class="item"><span>{it.nombre}</span><span class="item__cant">{it.cantidad} × {it.precio}</span></span>
     ))}
     <span class="total"><span class="venta__eti">{d.totalTexto}</span><b>{d.total}</b></span>
-    <span class="cobrar">{d.cobrar}</span>
+    <span class="cobrar"><Tecla tono="ambar" forma="bloque" momento="principal" desfase={D}>{d.cobrar}</Tecla></span>
+    <span class="cobrado"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" /><path d="M6 10.4l2.6 2.6L14.2 7.4" /></svg>{d.cobrado}</span>
   </div>
 </div>
 
@@ -45,16 +50,48 @@ const { d } = Astro.props;
   }
   .dia__eti { display: flex; align-items: center; gap: var(--fino-6); font-size: var(--emu-fs-4); }
   .dia__eti i { width: var(--fino-7); height: var(--fino-7); border-radius: 50%; background: var(--apos-ok); }
-  .dia__monto { font-family: 'Fraunces', serif; font-size: var(--emu-fs-8); font-weight: 600; line-height: 1; }
+  .dia__monto { font-family: 'Fraunces', serif; font-size: var(--emu-fs-8); font-weight: var(--peso-fuerte); line-height: 1; }
+  .dia__monto { --cambio-lado: start; }
   .dia__texto { font-size: var(--emu-fs-4); }
   .dia__cuadre { margin-top: auto; padding: var(--s-2) var(--s-3); border-radius: var(--emu-r-3); background: var(--superficie); color: var(--apos-ok-texto); font-size: var(--emu-fs-4); }
   .dia__tasa { font-size: var(--emu-fs-3); }
-  .venta { display: flex; flex-direction: column; padding: var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); color: var(--apos-noche); }
+  .venta { position: relative; display: flex; flex-direction: column; padding: var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); color: var(--apos-noche); }
   .venta__eti { font-size: var(--emu-fs-4); color: var(--apos-texto-suave); }
   .item { display: flex; justify-content: space-between; gap: var(--s-2); padding: var(--fino-7) 0; border-bottom: var(--fino-1) dashed var(--apos-linea); font-size: var(--emu-fs-4); }
   .item__cant { white-space: nowrap; color: var(--apos-texto-suave); }
   .total { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; }
-  .total b { font-family: 'Fraunces', serif; font-size: var(--emu-fs-6); font-weight: 600; }
-  .cobrar { margin-top: var(--s-2); padding: var(--s-2); border-radius: var(--emu-r-3); background: var(--apos-ambar); color: var(--apos-sobre-ambar); font-size: var(--emu-fs-4); font-weight: 600; text-align: center; }
-  @media (max-width: 759px) { .emu { grid-template-columns: minmax(0, 1fr); } .venta { display: none; } }
+  .total b { font-family: 'Fraunces', serif; font-size: var(--emu-fs-6); font-weight: var(--peso-fuerte); }
+  .cobrar { margin-top: var(--s-2); }
+
+  /* El resultado: un sello que flota sobre la venta, más alto que todo, con sombra propia */
+  .cobrado {
+    position: absolute; left: 50%; top: 42%; z-index: 1;
+    display: inline-flex; align-items: center; gap: var(--fino-6);
+    padding: var(--fino-7) var(--fino-12); border-radius: var(--r-pill);
+    background: var(--superficie); color: var(--apos-ok-texto); box-shadow: var(--burbuja-sombra), 0 0 0 var(--fino-1) var(--apos-linea);
+    font-size: var(--emu-fs-4); font-weight: var(--peso-fuerte); white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+  .cobrado svg { width: var(--fino-16); height: var(--fino-16); flex: none; }
+  .cobrado circle { fill: var(--apos-ok); }
+  .cobrado path { fill: none; stroke: var(--apos-ok-texto); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cobrado { animation: apos-cobrado var(--emu-ciclo) var(--ola-suave) var(--emu-desfase-3) infinite; }
+  }
+  @keyframes apos-cobrado {
+    0%, 50% { opacity: 0; transform: translate(-50%, calc(-50% + var(--fino-12))) scale(.94); }
+    58%, 88% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    95%, 100% { opacity: 0; transform: translate(-50%, calc(-50% - var(--fino-6))) scale(1); }
+  }
+
+  /* Móvil: el día queda como franja arriba y la venta se ve completa debajo */
+  @media (max-width: 759px) {
+    .emu { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: var(--fino-10); padding: var(--fino-12); }
+    .dia { flex-direction: row; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--fino-4) var(--fino-10); padding: var(--fino-10) var(--fino-14); }
+    .dia__monto { font-size: var(--emu-fs-6); }
+    .dia__texto, .dia__cuadre, .dia__tasa { display: none; }
+    .venta { padding: var(--fino-10) var(--fino-12); }
+    .item { padding: var(--fino-4) 0; }
+  }
 </style>

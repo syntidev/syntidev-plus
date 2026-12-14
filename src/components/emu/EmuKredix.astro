@@ -1,8 +1,12 @@
 ---
 // Kredix recreado en código (sistema privado): cartera por antigüedad. Datos ficticios.
+// Pieza viva: llega el Zelle de José R., se toca «Conciliar pago», su saldo baja $200 y el dinero en la calle también.
 import type { EmuKredix } from '../../types/emu';
+import Tecla from './Tecla.astro';
+import Cambio from './Cambio.astro';
 interface Props { d: EmuKredix }
 const { d } = Astro.props;
+const D = 5;
 const nivel = (dias: number): string => (dias >= 60 ? 'vencido' : dias >= 30 ? 'riesgo' : 'ok');
 ---
 
@@ -10,10 +14,10 @@ const nivel = (dias: number): string => (dias >= 60 ? 'vencido' : dias >= 30 ? '
   <div class="cartera">
     <div class="cab"><b>{d.titulo}</b><span>{d.hoy}</span></div>
     {d.filas.map((f) => (
-      <div class="fila">
+      <div class:list={['fila', f.saldoDespues && 'paga']}>
         <span class="ini">{f.iniciales}</span>
         <span class="nom">{f.nombre}</span>
-        <b>{f.saldo}</b>
+        <b>{f.saldoDespues ? <Cambio antes={f.saldo} despues={f.saldoDespues} momento="principal" desfase={D} /> : f.saldo}</b>
         <span class="dias">
           <span>{f.diasTexto}</span>
           <meter class={nivel(f.dias)} min="0" max="90" value={Math.min(f.dias, 90)}></meter>
@@ -22,13 +26,20 @@ const nivel = (dias: number): string => (dias >= 60 ? 'vencido' : dias >= 30 ? '
     ))}
   </div>
   <div class="lado">
-    <div class="calle"><span>{d.calleTitulo}</span><b>{d.calle}</b><span>{d.calleTexto}</span></div>
-    <div class="pago"><span class="sello">{d.conciliado}</span><p>{d.conciliadoTexto}</p></div>
+    <div class="calle"><span>{d.calleTitulo}</span><b><Cambio antes={d.calle} despues={d.calleDespues} momento="principal" desfase={D} /></b><span>{d.calleTexto}</span></div>
+    <div class="pago">
+      <span class="accion">
+        <span class="accion__tecla"><Tecla tono="caribe" forma="chica" momento="principal" desfase={D}>{d.conciliar}</Tecla></span>
+        <span class="sello">{d.conciliado}</span>
+      </span>
+      <p>{d.conciliadoTexto}</p>
+    </div>
   </div>
+  <span class="flota">{d.conciliado}</span>
 </div>
 
 <style>
-  .emu { height: var(--pantalla-alto); display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--fino-14); padding: var(--fino-16) var(--fino-18); background: var(--kdx-fondo); font-family: var(--fuente); color: var(--tinta); }
+  .emu { position: relative; height: var(--pantalla-alto); display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--fino-14); padding: var(--fino-16) var(--fino-18); background: var(--kdx-fondo); font-family: var(--fuente); color: var(--tinta); }
   .cartera { padding: var(--fino-12) var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--kdx-linea); }
   .cab { display: flex; justify-content: space-between; font-size: var(--emu-fs-4); }
   .cab b { font-weight: 600; }
@@ -49,9 +60,37 @@ const nivel = (dias: number): string => (dias >= 60 ? 'vencido' : dias >= 30 ? '
   .lado { display: flex; flex-direction: column; gap: var(--fino-10); }
   .calle { display: flex; flex-direction: column; padding: var(--fino-12) var(--fino-14); border-radius: var(--emu-r-5); background: var(--noche); color: var(--superficie); font-size: var(--emu-fs-2); }
   .calle span { color: var(--kdx-sobre-noche); }
-  .calle b { font-size: var(--emu-fs-8); font-weight: 600; line-height: 1.2; }
+  .calle b { --cambio-lado: start; font-size: var(--emu-fs-8); font-weight: var(--peso-fuerte); line-height: 1.2; }
   .pago { padding: var(--fino-12) var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--kdx-linea); font-size: var(--emu-fs-3); }
+  .accion { display: inline-grid; align-items: center; }
+  .accion > * { grid-area: 1 / 1; justify-self: start; }
   .sello { display: inline-block; padding: var(--fino-2) var(--fino-8); border-radius: var(--r-pill); background: var(--kdx-conciliado); color: var(--kdx-conciliado-texto); font-size: var(--emu-fs-2); }
+  .fila { position: relative; }
+  .paga::after { content: ''; position: absolute; inset: 0 calc(-1 * var(--fino-6)); border-radius: var(--emu-r-2); background: var(--kdx-conciliado); opacity: 0; z-index: -1; }
+  .cartera { position: relative; z-index: 0; }
+  .flota {
+    display: none; position: absolute; left: 50%; top: 50%; z-index: 1;
+    padding: var(--fino-7) var(--fino-12); border-radius: var(--r-pill);
+    background: var(--superficie); color: var(--kdx-conciliado-texto); box-shadow: var(--burbuja-sombra), 0 0 0 var(--fino-1) var(--kdx-linea);
+    font-size: var(--emu-fs-4); font-weight: var(--peso-fuerte); white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .accion__tecla { animation: kdx-tecla-se-va var(--emu-ciclo) linear var(--emu-desfase-5) infinite; }
+    .sello { animation: kdx-sello-llega var(--emu-ciclo) var(--ola-suave) var(--emu-desfase-5) infinite; }
+    .paga::after { animation: kdx-fila var(--emu-ciclo) var(--ola-marea) var(--emu-desfase-5) infinite; }
+    .flota { animation: kdx-flota var(--emu-ciclo) var(--ola-suave) var(--emu-desfase-5) infinite; }
+  }
+  @keyframes kdx-tecla-se-va { 0%, 50% { opacity: 1; } 53%, 95% { opacity: 0; } 98%, 100% { opacity: 1; } }
+  @keyframes kdx-sello-llega { 0%, 51% { opacity: 0; transform: scale(.9); } 56%, 95% { opacity: 1; transform: scale(1); } 98%, 100% { opacity: 0; } }
+  @keyframes kdx-fila { 0%, 48% { opacity: 0; } 54%, 80% { opacity: 1; } 92%, 100% { opacity: 0; } }
+  @keyframes kdx-flota {
+    0%, 50% { opacity: 0; transform: translate(-50%, calc(-50% + var(--fino-12))) scale(.94); }
+    58%, 88% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    95%, 100% { opacity: 0; transform: translate(-50%, calc(-50% - var(--fino-6))) scale(1); }
+  }
+  .accion__tecla { opacity: 0; }
   .pago p { margin-top: var(--fino-6); color: var(--kdx-texto-suave); }
-  @media (max-width: 759px) { .emu { grid-template-columns: minmax(0, 1fr); } .lado { display: none; } }
+  @media (max-width: 759px) { .emu { grid-template-columns: minmax(0, 1fr); } .lado { display: none; } .flota { display: inline-flex; } }
+  @media (prefers-reduced-motion: reduce) { .flota { display: none; } }
 </style>

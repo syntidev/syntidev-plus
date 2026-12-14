@@ -436,6 +436,7 @@
       "activopos": {
         "dia": "Tu día, hoy",
         "vendido": "$284,50",
+        "vendidoDespues": "$298,95",
         "vendidoTexto": "Vendido hasta ahora",
         "cuadre": "Caja cuadrada al cierre",
         "tasa": "Precios en dólares y bolívares a la tasa del día",
@@ -459,7 +460,8 @@
         ],
         "totalTexto": "Total",
         "total": "$14,45",
-        "cobrar": "Cobrar"
+        "cobrar": "Cobrar",
+        "cobrado": "Venta cobrada"
       },
       "syntiweb": {
         "url": "panaderialaesquina.ejemplo",
@@ -473,6 +475,8 @@
         "tituloAcento": "todos los días.",
         "texto": "Encarga por WhatsApp y retira sin hacer cola.",
         "boton": "Pedir por WhatsApp",
+        "mensaje": "Hola, quiero encargar 6 canillas para retirar a las 5:00 p. m.",
+        "enviado": "Enviado a La Esquina",
         "productos": [
           "Canilla",
           "Golfeado",
@@ -501,6 +505,8 @@
           }
         ],
         "pedir": "Pedir por WhatsApp",
+        "carritoAntes": "1",
+        "carrito": "2",
         "etiquetaTotal": "Total",
         "totalAntes": "$12",
         "total": "$21",
@@ -509,27 +515,26 @@
       },
       "ordena": {
         "local": "Brasa 44",
-        "estado": "Abierto, pedidos por WhatsApp",
+        "estado": "Pedidos por WhatsApp",
         "seccion": "Destacados",
         "platos": [
           {
             "nombre": "Hamburguesa clásica",
-            "detalle": "Carne, queso, vegetales",
             "precio": "$6,50"
           },
           {
             "nombre": "Papas rústicas",
-            "detalle": "Con salsa de la casa",
             "precio": "$3,00"
-          },
-          {
-            "nombre": "Malteada",
-            "detalle": "Vainilla o chocolate",
-            "precio": "$4,00"
           }
         ],
+        "verPedidoAntes": "Ver pedido (1)",
         "verPedido": "Ver pedido (2)",
-        "total": "$9,50"
+        "carritoAntes": "1",
+        "carrito": "2",
+        "totalAntes": "$6,50",
+        "total": "$9,50",
+        "mensaje": "Hola, quiero pedir: Hamburguesa clásica y Papas rústicas. Total $9,50",
+        "enviado": "Enviado al local"
       },
       "kredix": {
         "titulo": "Cartera por antigüedad",
@@ -546,6 +551,7 @@
             "iniciales": "JR",
             "nombre": "José R.",
             "saldo": "$340",
+            "saldoDespues": "$140",
             "dias": 38,
             "diasTexto": "38 días"
           },
@@ -566,13 +572,17 @@
         ],
         "calleTitulo": "Dinero en la calle",
         "calle": "$1.055",
+        "calleDespues": "$855",
         "calleTexto": "Otorgado contra cobrado",
         "conciliado": "Pago conciliado",
-        "conciliadoTexto": "Zelle de José R. con referencia y comprobante. Ya bajó su saldo."
+        "conciliar": "Conciliar pago",
+        "conciliadoTexto": "Zelle de José R. por $200, con referencia y comprobante."
       },
       "mecaflow": {
         "orden": "Orden 1043",
         "estado": "En taller",
+        "estadoDespues": "Lista para entregar",
+        "accion": "Marcar reparación lista",
         "unidad": "Camioneta de reparto, sucursal centro",
         "pasos": [
           {

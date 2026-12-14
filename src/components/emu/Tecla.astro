@@ -1,0 +1,55 @@
+---
+// Tecla con altura: una base oscura y una cara que flota --tecla-alto por encima.
+// Al «tocarla», la cara baja hasta la base. Solo transform. Decorativa: vive dentro de emulaciones aria-hidden.
+// momento: 'antes' se toca al 17 % del ciclo (elegir algo), 'principal' al 47 % (la acción que dispara el resultado).
+interface Props {
+  tono: 'violeta' | 'naranja' | 'ambar' | 'verde' | 'caribe' | 'hecho';
+  forma: 'mas' | 'barra' | 'pastilla' | 'bloque' | 'chica';
+  momento?: 'antes' | 'principal';
+  desfase: 1 | 2 | 3 | 4 | 5 | 6;
+}
+const { tono, forma, momento, desfase } = Astro.props;
+---
+
+<span class:list={['tecla', tono, forma, momento, `d${desfase}`]}><span class="cara"><slot /></span></span>
+
+<style>
+  .tecla { display: block; border-radius: var(--emu-r-2); background: var(--base); box-shadow: var(--tecla-sombra); }
+  .cara {
+    display: flex; align-items: center; justify-content: center; gap: var(--fino-6);
+    height: 100%; border-radius: inherit; background: var(--cara); color: var(--letra);
+    font-weight: var(--peso-fuerte); white-space: nowrap;
+    transform: translateY(calc(-1 * var(--tecla-alto)));
+  }
+  .violeta { --cara: var(--lleva-violeta); --base: var(--lleva-violeta-hondo); --letra: var(--superficie); }
+  .naranja { --cara: var(--ordena-naranja); --base: var(--ordena-naranja-hondo); --letra: var(--superficie); }
+  .ambar { --cara: var(--apos-ambar); --base: var(--apos-ambar-hondo); --letra: var(--apos-sobre-ambar); }
+  .verde { --cara: var(--sweb-whatsapp); --base: var(--sweb-whatsapp-hondo); --letra: var(--sweb-sobre-whatsapp); }
+  .caribe { --cara: var(--caribe); --base: var(--caribe-hondo); --letra: var(--superficie); }
+  .hecho { --cara: var(--mfl-hecho); --base: var(--mfl-hecho-hondo); --letra: var(--superficie); }
+
+  .mas { width: var(--fino-18); height: var(--fino-18); flex: none; border-radius: var(--r-pill); }
+  .barra { width: 100%; height: var(--fino-26); border-radius: var(--emu-r-3); font-size: var(--emu-fs-2); }
+  .barra .cara { justify-content: space-between; padding-inline: var(--fino-10); }
+  .pastilla { display: inline-block; height: var(--fino-26); border-radius: var(--r-pill); font-size: var(--emu-fs-3); }
+  .pastilla .cara { padding-inline: var(--fino-12); }
+  .bloque { width: 100%; height: var(--fino-28); border-radius: var(--emu-r-3); font-size: var(--emu-fs-4); }
+  .chica { display: inline-block; height: var(--fino-20); border-radius: var(--r-pill); font-size: var(--emu-fs-2); }
+  .chica .cara { padding-inline: var(--fino-9); }
+
+  .d1 { --retraso: var(--emu-desfase-1); }  .d2 { --retraso: var(--emu-desfase-2); }  .d3 { --retraso: var(--emu-desfase-3); }
+  .d4 { --retraso: var(--emu-desfase-4); }  .d5 { --retraso: var(--emu-desfase-5); }  .d6 { --retraso: var(--emu-desfase-6); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .antes .cara { animation: tecla-antes var(--emu-ciclo) var(--ola-marea) var(--retraso) infinite; }
+    .principal .cara { animation: tecla-principal var(--emu-ciclo) var(--ola-marea) var(--retraso) infinite; }
+  }
+  @keyframes tecla-antes {
+    0%, 14%, 22%, 100% { transform: translateY(calc(-1 * var(--tecla-alto))); }
+    17%, 19% { transform: translateY(0); }
+  }
+  @keyframes tecla-principal {
+    0%, 44%, 52%, 100% { transform: translateY(calc(-1 * var(--tecla-alto))); }
+    47%, 49% { transform: translateY(0); }
+  }
+</style>

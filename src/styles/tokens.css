@@ -264,7 +264,10 @@
   --pie-t-ola-frente: 24s;  --pie-t-ola-fondo: 38s;
   /* Piezas vivas: teclas con altura (cara + base) y un ciclo que muestra el sistema trabajando */
   --tecla-alto: 3px;  --emu-ciclo: 7s;
-  --lleva-violeta-hondo: #5B21B6;  --lleva-tecla-sombra: 0 6px 10px -6px rgba(76,29,149,.7);
+  --tecla-sombra: 0 6px 10px -6px rgba(10,22,40,.55);
+  --lleva-violeta-hondo: #5B21B6;  --ordena-naranja-hondo: #8A2C08;  --apos-ambar-hondo: #A86200;
+  --sweb-whatsapp-hondo: #128C4A;  --caribe-hondo: #063B4F;  --mfl-hecho-hondo: #11502F;
+  --emu-desfase-1: 0s;  --emu-desfase-2: -4.2s;  --emu-desfase-3: -1.4s;  --emu-desfase-4: -5.6s;  --emu-desfase-5: -2.8s;  --emu-desfase-6: -.7s;
   --burbuja-fondo: #D9FDD3;  --burbuja-texto: #111B21;  --burbuja-check: #53BDEB;
   --burbuja-ancho: 150px;  --burbuja-sombra: 0 18px 30px -14px rgba(17,27,33,.45), 0 2px 6px -2px rgba(17,27,33,.18);
   --telefono-zona-movil: 336px;  --telefono-escala-movil: 1.22;

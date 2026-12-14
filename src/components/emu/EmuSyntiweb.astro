@@ -1,8 +1,12 @@
 ---
 // SYNTIweb recreado en código: la página de un negocio ficticio, como la recibe el cliente.
+// Pieza viva: alguien toca «Pedir por WhatsApp» y el encargo le llega a la panadería.
 import type { EmuSyntiweb } from '../../types/emu';
+import Tecla from './Tecla.astro';
+import Burbuja from './Burbuja.astro';
 interface Props { d: EmuSyntiweb }
 const { d } = Astro.props;
+const D = 4;
 ---
 
 <div class="emu" aria-hidden="true">
@@ -12,31 +16,36 @@ const { d } = Astro.props;
     <div>
       <p class="titulo">{d.titulo}<br /><span>{d.tituloAcento}</span></p>
       <p class="texto">{d.texto}</p>
-      <span class="boton">{d.boton}</span>
+      <span class="pide"><Tecla tono="verde" forma="pastilla" momento="principal" desfase={D}>{d.boton}</Tecla></span>
     </div>
     <div class="panes">
       {d.productos.map((p) => <span class="pan"><i></i>{p}</span>)}
     </div>
   </div>
+  <div class="sale"><Burbuja mensaje={d.mensaje} enviado={d.enviado} desfase={D} /></div>
 </div>
 
 <style>
-  .emu { height: var(--pantalla-alto); display: flex; flex-direction: column; background: var(--superficie); font-family: 'Space Grotesk', sans-serif; }
+  .emu { position: relative; height: var(--pantalla-alto); display: flex; flex-direction: column; background: var(--superficie); font-family: 'Space Grotesk', sans-serif; }
   .barra { display: flex; align-items: center; gap: var(--fino-6); padding: var(--fino-8) var(--fino-12); background: var(--sweb-gris); }
   .barra i { width: var(--fino-8); height: var(--fino-8); border-radius: 50%; background: var(--sweb-punto); }
   .barra span { margin-left: var(--fino-10); padding: var(--fino-2) var(--fino-12); border-radius: var(--r-pill); background: var(--superficie); font-size: var(--emu-fs-3); color: var(--apos-texto-suave); }
   .nav { display: flex; justify-content: space-between; align-items: center; padding: var(--fino-10) var(--fino-18); font-size: var(--emu-fs-4); color: var(--sweb-noche); }
   .nav > span { display: flex; gap: var(--fino-14); color: var(--apos-texto-suave); }
   .portada { flex: 1; display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--fino-14); align-items: center; padding: var(--fino-22) var(--fino-18); background: var(--sweb-noche); color: var(--superficie); }
-  .titulo { font-size: var(--emu-fs-7); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
+  .titulo { font-size: var(--emu-fs-7); font-weight: var(--peso-fuerte); line-height: 1.05; letter-spacing: -.02em; }
   .titulo span { color: var(--sweb-acento); }
   .texto { margin-top: var(--fino-8); font-size: var(--emu-fs-3); color: var(--sweb-texto-suave); }
-  .boton { display: inline-block; margin-top: var(--fino-12); padding: var(--fino-7) var(--fino-12); border-radius: var(--r-pill); background: var(--sweb-whatsapp); color: var(--sweb-sobre-whatsapp); font-size: var(--emu-fs-3); font-weight: 600; }
+  .pide { display: inline-block; margin-top: var(--fino-12); }
   .panes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fino-8); }
   .pan { padding: var(--fino-8); border-radius: var(--emu-r-3); background: var(--sweb-tarjeta); font-size: var(--emu-fs-3); }
   .pan i { display: block; height: var(--fino-34); margin-bottom: var(--fino-6); border-radius: var(--fino-7); background: var(--sweb-pan-1); }
   .pan:nth-child(2) i { background: var(--sweb-pan-2); }
   .pan:nth-child(3) i { background: var(--sweb-pan-3); }
   .pan:nth-child(4) i { background: var(--sweb-pan-4); }
-  @media (max-width: 759px) { .portada { grid-template-columns: minmax(0, 1fr); } .panes { display: none; } }
+  .sale { position: absolute; right: var(--fino-14); bottom: var(--fino-14); z-index: 1; }
+  @media (max-width: 759px) {
+    .portada { grid-template-columns: minmax(0, 1fr); }
+    .panes { display: none; }
+  }
 </style>

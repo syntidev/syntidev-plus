@@ -1,23 +1,33 @@
 ---
 // MecaFlow recreado en código: una orden de servicio paso a paso. Datos de ejemplo.
+// Pieza viva: el técnico marca la reparación lista, el paso se completa, la entrega pasa a ser el actual y cambia el estado.
 import type { EmuMecaFlow } from '../../types/emu';
+import Tecla from './Tecla.astro';
+import Cambio from './Cambio.astro';
 interface Props { d: EmuMecaFlow }
 const { d } = Astro.props;
+const D = 6;
+const iActual = d.pasos.findIndex((p) => p.estado === 'actual');
 const camion = 'M3,20 V8 Q3,5 6,5 H28 V20 Z M28,10 H37 L44,16 V20 H28';
 ---
 
 <div class="emu" aria-hidden="true">
   <div class="orden">
-    <div class="cab"><b>{d.orden}</b><span class="estado">{d.estado}</span></div>
+    <div class="cab"><b>{d.orden}</b><span class="estado"><Cambio antes={d.estado} despues={d.estadoDespues} momento="principal" desfase={D} /></span></div>
     <p class="unidad">{d.unidad}</p>
     <ol>
-      {d.pasos.map((p) => (
-        <li class={p.estado === 'pendiente' ? 'espera' : p.estado}>
-          <span class="punto">{p.estado === 'hecho' && <svg viewBox="0 0 10 10"><path d="M2,5 L4.2,7 L8,3" /></svg>}</span>
+      {d.pasos.map((p, i) => (
+        <li class:list={[p.estado === 'pendiente' ? 'espera' : p.estado, i === iActual && 'cierra', i === iActual + 1 && 'sigue']}>
+          <span class="punto">
+            {p.estado === 'hecho' && <svg viewBox="0 0 10 10"><path d="M2,5 L4.2,7 L8,3" /></svg>}
+            {i === iActual && <span class="capa capa--hecho"><svg viewBox="0 0 10 10"><path d="M2,5 L4.2,7 L8,3" /></svg></span>}
+            {i === iActual + 1 && <span class="capa capa--actual"></span>}
+          </span>
           <span><b>{p.titulo}</b> {p.detalle}</span>
         </li>
       ))}
     </ol>
+    <span class="accion"><Tecla tono="hecho" forma="chica" momento="principal" desfase={D}>{d.accion}</Tecla></span>
   </div>
   <div class="lado">
     <div class="fotos">
@@ -32,7 +42,7 @@ const camion = 'M3,20 V8 Q3,5 6,5 H28 V20 Z M28,10 H37 L44,16 V20 H28';
 
 <style>
   .emu { height: var(--pantalla-alto); display: grid; grid-template-columns: 1fr 1fr; gap: var(--fino-14); padding: var(--fino-16) var(--fino-18); background: var(--mfl-fondo); font-family: var(--fuente); color: var(--tinta); }
-  .orden { padding: var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--mfl-linea); }
+  .orden { display: flex; flex-direction: column; padding: var(--fino-14); border-radius: var(--emu-r-5); background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--mfl-linea); }
   .cab { display: flex; justify-content: space-between; align-items: center; font-size: var(--emu-fs-5); }
   .cab b { font-weight: 600; }
   .estado { padding: var(--fino-2) var(--fino-8); border-radius: var(--r-pill); background: var(--mfl-estado); color: var(--mfl-estado-texto); font-size: var(--emu-fs-2); }
@@ -41,10 +51,19 @@ const camion = 'M3,20 V8 Q3,5 6,5 H28 V20 Z M28,10 H37 L44,16 V20 H28';
   li { display: flex; gap: var(--fino-10); align-items: center; font-size: var(--emu-fs-3); color: var(--mfl-texto-suave); }
   li b { font-size: var(--emu-fs-4); font-weight: 600; color: var(--tinta); }
   li.espera b { color: var(--mfl-pendiente); }
-  .punto { width: var(--fino-18); height: var(--fino-18); flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--mfl-linea) inset; }
+  .punto { position: relative; width: var(--fino-18); height: var(--fino-18); flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--superficie); box-shadow: 0 0 0 var(--fino-1) var(--mfl-linea) inset; }
   .hecho .punto { background: var(--mfl-hecho); box-shadow: none; }
   .actual .punto { box-shadow: 0 0 0 var(--fino-4) var(--mfl-actual-fondo) inset, 0 0 0 var(--fino-1) var(--mfl-actual); }
   .punto svg { width: var(--fino-10); height: var(--fino-10); fill: none; stroke: var(--superficie); stroke-width: 1.6; }
+  .capa { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; opacity: 0; }
+  .capa--hecho { background: var(--mfl-hecho); }
+  .capa--actual { background: var(--superficie); box-shadow: 0 0 0 var(--fino-4) var(--mfl-actual-fondo) inset, 0 0 0 var(--fino-1) var(--mfl-actual); }
+  .accion { margin-top: auto; padding-top: var(--fino-8); }
+  @media (prefers-reduced-motion: no-preference) {
+    .capa { animation: mfl-capa var(--emu-ciclo) var(--ola-suave) var(--emu-desfase-6) infinite; }
+  }
+  @media (prefers-reduced-motion: reduce) { .capa { opacity: 1; } }
+  @keyframes mfl-capa { 0%, 50% { opacity: 0; transform: scale(.6); } 56%, 95% { opacity: 1; transform: scale(1); } 98%, 100% { opacity: 0; } }
   .lado { display: flex; flex-direction: column; gap: var(--fino-10); }
   .fotos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fino-6); }
   .fotos span { display: grid; place-items: center; height: var(--medida-58); border-radius: var(--emu-r-3); background: var(--mfl-foto-1); }

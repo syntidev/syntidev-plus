@@ -4,6 +4,7 @@
 export interface EmuActivoPOS {
   dia: string;
   vendido: string;
+  vendidoDespues: string;
   vendidoTexto: string;
   cuadre: string;
   tasa: string;
@@ -12,6 +13,7 @@ export interface EmuActivoPOS {
   totalTexto: string;
   total: string;
   cobrar: string;
+  cobrado: string;
 }
 
 export interface EmuSyntiweb {
@@ -22,6 +24,8 @@ export interface EmuSyntiweb {
   tituloAcento: string;
   texto: string;
   boton: string;
+  mensaje: string;
+  enviado: string;
   productos: string[];
 }
 
@@ -33,6 +37,8 @@ export interface EmuLleva {
   categorias: string[];
   productos: { nombre: string; precio: string; icono: string }[];
   pedir: string;
+  carritoAntes: string;
+  carrito: string;
   etiquetaTotal: string;
   totalAntes: string;
   total: string;
@@ -44,18 +50,26 @@ export interface EmuOrdena {
   local: string;
   estado: string;
   seccion: string;
-  platos: { nombre: string; detalle: string; precio: string }[];
+  platos: { nombre: string; precio: string }[];
+  verPedidoAntes: string;
   verPedido: string;
+  carritoAntes: string;
+  carrito: string;
+  totalAntes: string;
   total: string;
+  mensaje: string;
+  enviado: string;
 }
 
 export interface EmuKredix {
   titulo: string;
   hoy: string;
-  filas: { iniciales: string; nombre: string; saldo: string; dias: number; diasTexto: string }[];
+  filas: { iniciales: string; nombre: string; saldo: string; saldoDespues?: string; dias: number; diasTexto: string }[];
   calleTitulo: string;
   calle: string;
+  calleDespues: string;
   calleTexto: string;
+  conciliar: string;
   conciliado: string;
   conciliadoTexto: string;
 }
@@ -65,6 +79,8 @@ export type EstadoPaso = 'hecho' | 'actual' | 'pendiente';
 export interface EmuMecaFlow {
   orden: string;
   estado: string;
+  estadoDespues: string;
+  accion: string;
   unidad: string;
   pasos: { titulo: string; detalle: string; estado: string }[];
   fotos: string;

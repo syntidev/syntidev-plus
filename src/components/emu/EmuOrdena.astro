@@ -1,43 +1,57 @@
 ---
 // ordena.menu recreado en código: carta en el teléfono con pedido. Datos de ejemplo.
+// Pieza viva: «+» en las papas, el carrito y el pedido suben, «Ver pedido» y el pedido sale por WhatsApp.
 import type { EmuOrdena } from '../../types/emu';
 import Telefono from './Telefono.astro';
+import Tecla from './Tecla.astro';
+import Cambio from './Cambio.astro';
+import Carrito from './Carrito.astro';
+import Burbuja from './Burbuja.astro';
 interface Props { d: EmuOrdena }
 const { d } = Astro.props;
+const ultimo = d.platos.length - 1;
+const D = 2;
 ---
 
 <Telefono>
-  <div class="portada"></div>
+  <div class="portada"><Carrito antes={d.carritoAntes} despues={d.carrito} tono="naranja" desfase={D} /></div>
   <div class="carta">
     <div class="local"><i></i><b>{d.local}</b></div>
     <p class="estado">{d.estado}</p>
     <p class="seccion">{d.seccion}</p>
-    {d.platos.map((p) => (
+    {d.platos.map((p, i) => (
       <div class="plato">
         <span class="foto"></span>
-        <span class="info"><b>{p.nombre}</b><span>{p.detalle}</span><b class="precio">{p.precio}</b></span>
-        <span class="mas">+</span>
+        <span class="info"><b class="nombre">{p.nombre}</b><b class="precio">{p.precio}</b></span>
+        <Tecla tono="naranja" forma="mas" momento={i === ultimo ? 'antes' : undefined} desfase={D}><svg class="signo" viewBox="0 0 12 12"><path d="M6 2.5v7M2.5 6h7" /></svg></Tecla>
       </div>
     ))}
   </div>
-  <div class="pedido"><span>{d.verPedido}</span><b>{d.total}</b></div>
+  <div class="caja">
+    <Tecla tono="naranja" forma="barra" momento="principal" desfase={D}>
+      <Cambio antes={d.verPedidoAntes} despues={d.verPedido} momento="antes" desfase={D} />
+      <Cambio antes={d.totalAntes} despues={d.total} momento="antes" desfase={D} />
+    </Tecla>
+  </div>
+  <div slot="fuera" class="sale"><Burbuja mensaje={d.mensaje} enviado={d.enviado} desfase={D} /></div>
 </Telefono>
 
 <style>
-  .portada { height: var(--medida-62); background: linear-gradient(135deg, var(--ordena-cabecera-1), var(--ordena-cabecera-2)); }
+  .portada { display: flex; justify-content: flex-end; align-items: flex-start; height: var(--fino-46); padding: var(--fino-9) var(--fino-9) 0; background: linear-gradient(135deg, var(--ordena-cabecera-1), var(--ordena-cabecera-2)); }
   .carta { padding: 0 var(--fino-10); color: var(--tinta); }
   .local { display: flex; align-items: flex-end; gap: var(--fino-8); margin-top: calc(var(--fino-18) * -1); font-size: var(--emu-fs-4); }
   .local i { width: var(--fino-38); height: var(--fino-38); flex: none; border: var(--fino-3) solid var(--superficie); border-radius: 50%; background: var(--ordena-marca); }
   .local b { padding-bottom: var(--fino-2); }
-  .estado { margin-top: var(--fino-6); font-size: var(--emu-fs-1); color: var(--ordena-texto-suave); }
-  .seccion { margin-top: var(--fino-8); font-size: var(--emu-fs-2); font-weight: 700; }
-  .plato { display: flex; gap: var(--fino-8); align-items: center; padding: var(--fino-7) 0; border-bottom: var(--fino-1) solid var(--ordena-linea); }
-  .foto { width: var(--fino-34); height: var(--fino-34); flex: none; border-radius: var(--emu-r-2); background: var(--ordena-plato-1); }
+  .estado { margin-top: var(--fino-6); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--emu-fs-1); color: var(--ordena-texto-suave); }
+  .seccion { margin-top: var(--fino-6); font-size: var(--emu-fs-2); font-weight: var(--peso-fuerte); }
+  .plato { display: flex; gap: var(--fino-8); align-items: center; padding: var(--fino-4) 0; border-bottom: var(--fino-1) solid var(--ordena-linea); }
+  .foto { width: var(--fino-28); height: var(--fino-28); flex: none; border-radius: var(--emu-r-2); background: var(--ordena-plato-1); }
   .plato:nth-of-type(2) .foto { background: var(--ordena-plato-2); }
-  .plato:nth-of-type(3) .foto { background: var(--ordena-plato-3); }
   .info { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: var(--emu-fs-1); color: var(--ordena-texto-suave); }
   .info b { font-size: var(--emu-fs-2); color: var(--tinta); }
+  .nombre { line-height: 1.2; }
   .info .precio { color: var(--ordena-naranja); }
-  .mas { width: var(--fino-18); height: var(--fino-18); border-radius: 50%; background: var(--ordena-naranja); color: var(--superficie); font-size: var(--emu-fs-4); line-height: var(--fino-18); text-align: center; }
-  .pedido { position: absolute; left: var(--fino-8); right: var(--fino-8); bottom: var(--fino-10); display: flex; justify-content: space-between; padding: var(--fino-8) var(--fino-10); border-radius: var(--emu-r-4); background: var(--ordena-naranja); color: var(--superficie); font-size: var(--emu-fs-2); }
+  .signo { width: var(--fino-10); height: var(--fino-10); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .caja { position: absolute; left: var(--fino-8); right: var(--fino-8); bottom: var(--fino-10); }
+  .sale { position: absolute; right: var(--fino-10); bottom: var(--fino-46); z-index: 1; }
 </style>
