@@ -1,32 +1,87 @@
 ---
-// Casos: selector sin JS (radio + :checked) y circuito SVG generado desde casos.lista[].nodos.
-// En modo «hub» todos los nodos alimentan el panel; en «circuito», solo los marcados alPanel.
+// Casos: selector sin JS (radio + :checked). Cada caso dibuja su forma real:
+//  - «anillo» (Kredix): venta y taller cargan la cuenta; el dinero gira cuenta → cartera → cobranza → abono → conciliación → cuenta;
+//    el panel del dueño lee cartera y conciliación.
+//  - «campo» (SYNTIfinca): cada rol registra en el campo, el sistema se actualiza solo y el dueño lo ve.
+// Textos en site.json; aquí solo la geometría (viewBox 720×520).
 import site from '../../content/site.json';
 const { casos } = site;
 
-interface Nodo { icono: string; nombre: string; sub: string; movil: string; alPanel?: boolean }
+interface Nodo { nombre: string; sub: string; movil: string; alPanel?: boolean }
 interface Caso {
   id: string; nombre: string; tipo: string; modo: string; titulo: string; bajada: string;
-  centro: string; nodos: Nodo[]; cierre: string;
+  centro: string; centroSub: string; cierre: string;
+  entradas?: Nodo[]; anillo?: Nodo[]; nodos?: Nodo[]; columnas?: string[];
 }
+interface Pt { x: number; y: number }
+interface Caja extends Pt { n: Nodo }
 
-// Seis posiciones alrededor del centro (viewBox 640×500), en el orden de la referencia D2.
-const CENTRO = { x: 320, y: 250 };
-const POS: ReadonlyArray<{ x: number; y: number }> = [
-  { x: 103, y: 165 }, { x: 320, y: 80 }, { x: 537, y: 165 },
-  { x: 537, y: 335 }, { x: 320, y: 420 }, { x: 103, y: 335 },
-];
+const W = 85, H = 28;               // media caja de nodo
+const PANEL = { x: 360, y: 285, w: 92, h: 38 };
+
+// Recorta el segmento a→b al borde de las cajas (para que las flechas no entren en ellas)
+function borde(a: Pt, b: Pt, wa: number, ha: number, wb: number, hb: number, hueco = 6): [Pt, Pt] {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const ta = Math.min(wa / Math.abs(dx || 1e-9), ha / Math.abs(dy || 1e-9));
+  const tb = Math.min(wb / Math.abs(dx || 1e-9), hb / Math.abs(dy || 1e-9));
+  const len = Math.hypot(dx, dy);
+  const ea = ta + hueco / len, eb = tb + hueco / len;
+  return [{ x: a.x + dx * ea, y: a.y + dy * ea }, { x: b.x - dx * eb, y: b.y - dy * eb }];
+}
+const r = (n: number): string => n.toFixed(1);
+
+const ANILLO: Pt[] = [{ x: 360, y: 95 }, { x: 575, y: 215 }, { x: 505, y: 435 }, { x: 215, y: 435 }, { x: 145, y: 215 }];
+const ENTRADAS: Pt[] = [{ x: 115, y: 60 }, { x: 605, y: 60 }];
+const CAMPO_Y = [110, 200, 290, 380, 470];
+
 const lista = (casos.lista as Caso[]).map((c) => {
-  const nodos = c.nodos.slice(0, POS.length).map((n, i) => ({
-    ...n,
-    ...POS[i],
-    vivo: c.modo === 'hub' || Boolean(n.alPanel),
-  }));
+  const cajas: Caja[] = [];
+  const lineas: { a: Pt; b: Pt; clase: string }[] = [];
+  const pulsos: { d: string; dur: number; begin: number }[] = [];
+  let movil: Nodo[] = [];
+  let columnas: { x: number; t: string }[] = [];
+
+  if (c.modo === 'anillo' && c.anillo && c.entradas) {
+    const an = c.anillo.slice(0, ANILLO.length);
+    an.forEach((n, i) => cajas.push({ ...ANILLO[i], n }));
+    c.entradas.slice(0, 2).forEach((n, i) => cajas.push({ ...ENTRADAS[i], n }));
+    an.forEach((_, i) => {
+      const [a, b] = borde(ANILLO[i], ANILLO[(i + 1) % an.length], W, H, W, H);
+      lineas.push({ a, b, clase: 'via via--anillo' });
+    });
+    ENTRADAS.forEach((e) => { const [a, b] = borde(e, ANILLO[0], W, H, W, H); lineas.push({ a, b, clase: 'via via--entrada' }); });
+    an.forEach((n, i) => {
+      if (!n.alPanel) return;
+      const [a, b] = borde(ANILLO[i], PANEL, W, H, PANEL.w, PANEL.h);
+      lineas.push({ a, b, clase: 'via via--panel' });
+      pulsos.push({ d: `M${r(a.x)},${r(a.y)} L${r(b.x)},${r(b.y)}`, dur: 2.4, begin: 1.2 + i * 0.5 });
+    });
+    const giro = ANILLO.slice(0, an.length).map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join(' ') + ' Z';
+    pulsos.push({ d: giro, dur: 10, begin: 0 }, { d: giro, dur: 10, begin: 5 });
+    ENTRADAS.forEach((e, i) => pulsos.push({ d: `M${e.x},${e.y} L${ANILLO[0].x},${ANILLO[0].y}`, dur: 3, begin: 0.6 + i * 1.5 }));
+    movil = [...c.entradas, ...an];
+  }
+
+  if (c.modo === 'campo' && c.nodos) {
+    const ns = c.nodos.slice(0, CAMPO_Y.length);
+    const xBus = 360, xN = 140, panel = { x: 585, y: 290 };
+    ns.forEach((n, i) => {
+      cajas.push({ x: xN, y: CAMPO_Y[i], n });
+      lineas.push({ a: { x: xN + W + 6, y: CAMPO_Y[i] }, b: { x: xBus, y: CAMPO_Y[i] }, clase: 'via via--bus sin-flecha' });
+      pulsos.push({ d: `M${xN + W},${CAMPO_Y[i]} L${xBus},${CAMPO_Y[i]} L${xBus},${panel.y} L${panel.x - PANEL.w},${panel.y}`, dur: 3.2, begin: 0.4 + i * 0.7 });
+    });
+    lineas.push({ a: { x: xBus, y: CAMPO_Y[0] }, b: { x: xBus, y: CAMPO_Y[ns.length - 1] }, clase: 'via via--bus sin-flecha' });
+    lineas.push({ a: { x: xBus, y: panel.y }, b: { x: panel.x - PANEL.w - 6, y: panel.y }, clase: 'via via--bus' });
+    columnas = (c.columnas ?? []).map((t2, i) => ({ x: [xN, xBus, panel.x][i], t: t2 }));
+    movil = ns;
+  }
+
+  const pc: Pt = c.modo === 'campo' ? { x: 585, y: 290 } : PANEL;
   const etiqueta = casos.diagramaEtiqueta
     .replace('{nombre}', c.nombre)
-    .replace('{nodos}', nodos.map((n) => n.nombre.toLowerCase()).join(', '))
+    .replace('{nodos}', movil.map((n) => n.nombre.toLowerCase()).join(', '))
     .replace('{centro}', c.centro.toLowerCase());
-  return { ...c, nodos, etiqueta };
+  return { ...c, cajas, lineas, pulsos, movil, columnas, pc, etiqueta };
 });
 ---
 
@@ -54,35 +109,44 @@ const lista = (casos.lista as Caso[]).map((c) => {
           </div>
 
           <div class="diagrama">
-            <svg viewBox="0 0 640 500" role="img" aria-label={c.etiqueta}>
-              {c.nodos.map((n) => (
-                <line class:list={['via', { 'via--viva': n.vivo }]} x1={n.x} y1={n.y} x2={CENTRO.x} y2={CENTRO.y} />
+            <svg viewBox="0 0 720 520" role="img" aria-label={c.etiqueta}>
+              <defs>
+                <marker id={`flecha-${c.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path class="punta" d="M1,1 L9,5 L1,9 z" />
+                </marker>
+              </defs>
+              {c.columnas.map((col) => <text class="columna" x={col.x} y="40" text-anchor="middle">{col.t}</text>)}
+              {c.lineas.map((l) => (
+                <line class={l.clase} x1={l.a.x} y1={l.a.y} x2={l.b.x} y2={l.b.y}
+                  marker-end={l.clase.includes('sin-flecha') ? undefined : `url(#flecha-${c.id})`} />
               ))}
-              {c.nodos.filter((n) => n.vivo).map((n, k) => (
-                <circle class="pulso" r="4.5">
-                  <animateMotion dur="2.6s" begin={`${(0.9 + k * 0.45).toFixed(2)}s`} repeatCount="indefinite" path={`M${n.x},${n.y} L${CENTRO.x},${CENTRO.y}`} />
+              {c.pulsos.map((p) => (
+                <circle class="pulso" r="5">
+                  <animateMotion dur={`${p.dur}s`} begin={`-${p.begin}s`} repeatCount="indefinite" path={p.d} />
                 </circle>
               ))}
-              <rect class="centro" x="240" y="216" width="160" height="68" rx="18" />
-              <text class="centro-t" x={CENTRO.x} y="256" text-anchor="middle">{c.centro}</text>
-              <circle class="punto" cx="400" cy="216" r="7" />
-              <circle class="punto" cx="240" cy="284" r="7" />
-              {c.nodos.map((n) => (
-                <g class:list={['nodo', { 'nodo--vivo': n.vivo }]}>
-                  <rect x={n.x - 89} y={n.y - 27} width="178" height="54" rx="14" />
-                  <text class="nodo-n" x={n.x} y={n.y - 3} text-anchor="middle">{n.nombre}</text>
-                  <text class="nodo-s" x={n.x} y={n.y + 16} text-anchor="middle">{n.sub}</text>
+              <rect class="centro" x={c.pc.x - PANEL.w} y={c.pc.y - PANEL.h} width={PANEL.w * 2} height={PANEL.h * 2} rx="18" />
+              <text class="centro-t" x={c.pc.x} y={c.pc.y - 4} text-anchor="middle">{c.centro}</text>
+              <text class="centro-s" x={c.pc.x} y={c.pc.y + 17} text-anchor="middle">{c.centroSub}</text>
+              <circle class="punto" cx={c.pc.x + PANEL.w} cy={c.pc.y - PANEL.h} r="7" />
+              <circle class="punto" cx={c.pc.x - PANEL.w} cy={c.pc.y + PANEL.h} r="7" />
+              {c.cajas.map((k) => (
+                <g class:list={['nodo', { 'nodo--panel': k.n.alPanel || c.modo === 'campo' }]}>
+                  <rect x={k.x - W} y={k.y - H} width={W * 2} height={H * 2} rx="14" />
+                  <text class="nodo-n" x={k.x} y={k.y - 3} text-anchor="middle">{k.n.nombre}</text>
+                  <text class="nodo-s" x={k.x} y={k.y + 16} text-anchor="middle">{k.n.sub}</text>
                 </g>
               ))}
             </svg>
 
             <ol class="nodos" aria-label={c.centro}>
-              {c.nodos.map((n) => (
-                <li class:list={{ vivo: n.vivo }}>
+              {c.movil.map((n) => (
+                <li class:list={{ vivo: n.alPanel || c.modo === 'campo' }}>
                   <b>{n.nombre}</b>
                   <span>{n.movil}</span>
                 </li>
               ))}
+              <li class="vivo destino"><b>{c.centro}</b><span>{c.centroSub}</span></li>
             </ol>
           </div>
         </article>
@@ -138,13 +202,19 @@ const lista = (casos.lista as Caso[]).map((c) => {
 
   .diagrama { padding: var(--diagrama-pad); border-radius: var(--r-panel); background: var(--hundido); }
   svg { display: block; width: 100%; height: auto; font-family: var(--fuente); }
-  .via { stroke: var(--malla); stroke-width: var(--trazo-fino); stroke-dasharray: var(--trazo-punteado); }
-  .via--viva { stroke: var(--caribe-claro); stroke-width: var(--trazo-vivo); stroke-dasharray: none; }
+  .via { stroke-width: var(--trazo-vivo); }
+  .via--anillo { stroke: var(--caribe); }
+  .via--entrada { stroke: var(--caribe-claro); }
+  .via--panel { stroke: var(--caribe-claro); stroke-dasharray: var(--trazo-punteado); }
+  .via--bus { stroke: var(--caribe-claro); }
+  .punta { fill: var(--caribe); }
+  .columna { fill: var(--texto-suave); font-size: var(--circ-fs-sub); }
   .pulso, .punto { fill: var(--sol); }
   .centro { fill: var(--noche); }
   .centro-t { fill: var(--superficie); font-size: var(--circ-fs-centro); font-weight: var(--peso-medio); }
+  .centro-s { fill: var(--principio-etiqueta); font-size: var(--circ-fs-sub); }
   .nodo rect { fill: var(--superficie); stroke: var(--linea); }
-  .nodo--vivo rect { stroke: var(--nodo-panel); }
+  .nodo--panel rect { stroke: var(--nodo-panel); }
   .nodo-n { fill: var(--tinta); font-size: var(--circ-fs-nombre); font-weight: var(--peso-medio); }
   .nodo-s { fill: var(--texto-suave); font-size: var(--circ-fs-sub); }
 
@@ -168,6 +238,7 @@ const lista = (casos.lista as Caso[]).map((c) => {
     .nodos li { display: grid; grid-template-columns: var(--nodo-lista-punto) minmax(0, 1fr); column-gap: var(--s-3); padding-block: var(--s-3); border-top: var(--linea-puntos); }
     .nodos li::before { content: ''; grid-row: span 2; width: var(--nodo-lista-punto); height: var(--nodo-lista-punto); margin-top: var(--fino-7); border-radius: 50%; background: var(--linea); }
     .nodos li.vivo::before { background: var(--sol); }
+    .nodos li.destino b { color: var(--caribe); }
     .nodos b { font-weight: var(--peso-medio); }
     .nodos span { grid-column: 2; font-size: var(--fs-peq); color: var(--texto-suave); }
   }

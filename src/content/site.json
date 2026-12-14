@@ -738,7 +738,7 @@
   "casos": {
     "titulo": "Casos: cómo se conectan los sistemas",
     "kicker": "Casos",
-    "diagramaEtiqueta": "Circuito de {nombre}: {nodos}, conectados a {centro}.",
+    "diagramaEtiqueta": "Cómo funciona {nombre}: {nodos}. Todo llega a {centro}.",
     "selectorEtiqueta": "Elige un caso",
     "cta": "Cuéntanos tu caso",
     "lista": [
@@ -746,50 +746,50 @@
         "id": "kredix",
         "nombre": "Kredix",
         "tipo": "caso real",
-        "real": true,
-        "modo": "circuito",
+        "modo": "anillo",
         "titulo": "No son módulos sueltos. Es un solo sistema.",
-        "bajada": "Lo construimos para un comercio que vende a cuotas. Cada pago que entra recorre el circuito: se concilia, ordena la cartera y llega al panel admin, sin que nadie lo pase a mano.",
-        "centro": "Panel admin",
-        "nodos": [
+        "bajada": "Lo construimos para un comercio que vende a cuotas y tiene taller. Cada venta o servicio cae en la cuenta del cliente; la cartera dice quién debe, la cobranza sale por WhatsApp y cada pago se valida antes de bajar el saldo. El dueño ve el dinero en la calle sin pedir reportes.",
+        "centro": "Panel del dueño",
+        "centroSub": "En la calle y cobrado hoy",
+        "entradas": [
           {
-            "icono": "doc",
-            "nombre": "Venta a crédito",
-            "sub": "Plan de abonos armado",
-            "movil": "Plan de abonos armado"
+            "nombre": "Venta",
+            "sub": "De contado o a cuotas",
+            "movil": "Venta de contado o a cuotas, con su plan de pagos"
           },
           {
-            "icono": "cobro",
-            "nombre": "Cobro",
+            "nombre": "Taller",
+            "sub": "Si no paga, se carga solo",
+            "movil": "Servicio de taller: si no se paga en el momento, se carga solo a la cuenta"
+          }
+        ],
+        "anillo": [
+          {
+            "nombre": "Cuenta del cliente",
+            "sub": "Un solo saldo",
+            "movil": "Cada cliente tiene un solo saldo con todo lo que compró y pagó"
+          },
+          {
+            "nombre": "Cartera",
+            "sub": "Quién debe y desde cuándo",
+            "movil": "La cartera ordena quién debe y desde cuándo, por colores",
+            "alPanel": true
+          },
+          {
+            "nombre": "Cobranza",
+            "sub": "Recordatorio por WhatsApp",
+            "movil": "La cobranza sale por WhatsApp con mensajes listos"
+          },
+          {
+            "nombre": "Abono",
             "sub": "Efectivo o electrónico",
-            "movil": "Efectivo o electrónico, con referencia y comprobante"
+            "movil": "El cliente abona en efectivo o en pago electrónico, con su comprobante"
           },
           {
-            "icono": "check",
             "nombre": "Conciliación",
             "sub": "Cada pago validado",
-            "movil": "Cada pago validado; ninguno se pierde",
+            "movil": "Cada pago electrónico se valida antes de bajar el saldo",
             "alPanel": true
-          },
-          {
-            "icono": "semaforo",
-            "nombre": "Cartera",
-            "sub": "Semáforo por antigüedad",
-            "movil": "Semáforo por antigüedad: quién debe y desde cuándo",
-            "alPanel": true
-          },
-          {
-            "icono": "barras",
-            "nombre": "Indicadores",
-            "sub": "Otorgado contra cobrado",
-            "movil": "Dinero en la calle, otorgado contra cobrado",
-            "alPanel": true
-          },
-          {
-            "icono": "llave",
-            "nombre": "Taller",
-            "sub": "Mismos clientes, otro servicio",
-            "movil": "Los mismos clientes, otro servicio"
           }
         ],
         "cierre": "El primer cliente que lo usó se lo recomendó a otra empresa."
@@ -798,47 +798,41 @@
         "id": "finca",
         "nombre": "SYNTIfinca",
         "tipo": "prototipo",
-        "real": false,
-        "modo": "hub",
+        "modo": "campo",
         "titulo": "Lo que pasa en el campo, el dueño lo ve al instante.",
-        "bajada": "Un prototipo de gestión para fincas: almacén, ganado, vehículos y personal comparten datos con un mismo panel. Listo para desarrollarse con quien lo necesite.",
+        "bajada": "Un prototipo para fincas: cada trabajador registra desde su celular, con botones grandes, y el panel del dueño se actualiza solo. Listo para desarrollarse con quien lo necesite.",
         "centro": "Panel del dueño",
+        "centroSub": "Stock, rebaño y flota",
+        "columnas": [
+          "En el campo",
+          "Se actualiza solo",
+          "El dueño lo ve"
+        ],
         "nodos": [
           {
-            "icono": "parcelas",
-            "nombre": "Finca",
-            "sub": "Parcelas y configuración",
-            "movil": "Parcelas y configuración"
-          },
-          {
-            "icono": "caja",
             "nombre": "Almacén",
-            "sub": "Insumos y stock",
-            "movil": "Insumos y stock"
+            "sub": "Entradas y salidas",
+            "movil": "Entradas, salidas y devoluciones de insumos"
           },
           {
-            "icono": "ganado",
             "nombre": "Ganado",
-            "sub": "Salud y vacunas",
-            "movil": "Salud y vacunas"
+            "sub": "Vacunas y tratamientos",
+            "movil": "Atención diaria, vacunas y tratamientos"
           },
           {
-            "icono": "tractor",
             "nombre": "Vehículos",
-            "sub": "Flota y mantenimiento",
-            "movil": "Flota y mantenimiento"
+            "sub": "Mantenimiento y averías",
+            "movil": "Mantenimiento y averías de la flota"
           },
           {
-            "icono": "persona",
             "nombre": "Personal",
-            "sub": "Cada quien en su módulo",
-            "movil": "Cada quien en su módulo"
+            "sub": "Cada rol ve solo lo suyo",
+            "movil": "Cada rol ve solo su módulo"
           },
           {
-            "icono": "clima",
-            "nombre": "Clima",
-            "sub": "Para decidir la siembra",
-            "movil": "Para decidir la siembra"
+            "nombre": "Operario",
+            "sub": "Despachos del día",
+            "movil": "Registra los despachos del día desde el celular"
           }
         ],
         "cierre": "¿Tienes una finca o un negocio parecido? Este prototipo puede ser el tuyo."
