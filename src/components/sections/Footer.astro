@@ -124,9 +124,15 @@ const cresta = ola(100, 12, false);
     .pie__ola--fondo { animation: pie-oleaje var(--pie-t-ola-fondo) linear infinite reverse; }
     .pie__ola--frente { animation: pie-oleaje var(--pie-t-ola-frente) linear infinite; }
     @supports (animation-timeline: view()) {
+      /* La línea de tiempo es la palabra entera: si fuera el grupo que se mueve, se perseguiría a sí mismo */
+      .pie__palabra { view-timeline: --pie block; }
       .pie__marea {
-        animation: pie-sube linear both;
-        animation-timeline: view();
+        /* Longhands: el minificador fusiona animation-timeline en el shorthand y Chrome lo descarta */
+        animation-name: pie-sube;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-duration: auto;
+        animation-timeline: --pie;
         animation-range: entry 0% entry 100%;
       }
     }
