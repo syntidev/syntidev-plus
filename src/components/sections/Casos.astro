@@ -17,7 +17,7 @@ interface Pt { x: number; y: number }
 interface Caja extends Pt { n: Nodo }
 
 const W = 85, H = 28;               // media caja de nodo
-const PANEL = { x: 360, y: 285, w: 92, h: 38 };
+const PANEL = { x: 380, y: 300, w: 88, h: 36 };
 
 // Recorta el segmento a→b al borde de las cajas (para que las flechas no entren en ellas)
 function borde(a: Pt, b: Pt, wa: number, ha: number, wb: number, hb: number, hueco = 6): [Pt, Pt] {
@@ -30,8 +30,8 @@ function borde(a: Pt, b: Pt, wa: number, ha: number, wb: number, hb: number, hue
 }
 const r = (n: number): string => n.toFixed(1);
 
-const ANILLO: Pt[] = [{ x: 360, y: 95 }, { x: 575, y: 215 }, { x: 505, y: 435 }, { x: 215, y: 435 }, { x: 145, y: 215 }];
-const ENTRADAS: Pt[] = [{ x: 115, y: 60 }, { x: 605, y: 60 }];
+const ANILLO: Pt[] = [{ x: 380, y: 110 }, { x: 655, y: 235 }, { x: 565, y: 470 }, { x: 195, y: 470 }, { x: 105, y: 235 }];
+const ENTRADAS: Pt[] = [{ x: 115, y: 50 }, { x: 645, y: 50 }];
 const CAMPO_Y = [110, 200, 290, 380, 470];
 
 const lista = (casos.lista as Caso[]).map((c) => {
@@ -48,17 +48,19 @@ const lista = (casos.lista as Caso[]).map((c) => {
     an.forEach((_, i) => {
       const [a, b] = borde(ANILLO[i], ANILLO[(i + 1) % an.length], W, H, W, H);
       lineas.push({ a, b, clase: 'via via--anillo' });
+      pulsos.push({ d: `M${r(a.x)},${r(a.y)} L${r(b.x)},${r(b.y)}`, dur: 2.6, begin: i * 0.52 });
     });
-    ENTRADAS.forEach((e) => { const [a, b] = borde(e, ANILLO[0], W, H, W, H); lineas.push({ a, b, clase: 'via via--entrada' }); });
+    ENTRADAS.forEach((e, i) => {
+      const [a, b] = borde(e, ANILLO[0], W, H, W, H);
+      lineas.push({ a, b, clase: 'via via--entrada' });
+      pulsos.push({ d: `M${r(a.x)},${r(a.y)} L${r(b.x)},${r(b.y)}`, dur: 2.2, begin: 0.4 + i * 1.1 });
+    });
     an.forEach((n, i) => {
       if (!n.alPanel) return;
       const [a, b] = borde(ANILLO[i], PANEL, W, H, PANEL.w, PANEL.h);
       lineas.push({ a, b, clase: 'via via--panel' });
-      pulsos.push({ d: `M${r(a.x)},${r(a.y)} L${r(b.x)},${r(b.y)}`, dur: 2.4, begin: 1.2 + i * 0.5 });
+      pulsos.push({ d: `M${r(a.x)},${r(a.y)} L${r(b.x)},${r(b.y)}`, dur: 2.4, begin: 0.8 + i * 0.6 });
     });
-    const giro = ANILLO.slice(0, an.length).map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join(' ') + ' Z';
-    pulsos.push({ d: giro, dur: 10, begin: 0 }, { d: giro, dur: 10, begin: 5 });
-    ENTRADAS.forEach((e, i) => pulsos.push({ d: `M${e.x},${e.y} L${ANILLO[0].x},${ANILLO[0].y}`, dur: 3, begin: 0.6 + i * 1.5 }));
     movil = [...c.entradas, ...an];
   }
 
@@ -77,11 +79,12 @@ const lista = (casos.lista as Caso[]).map((c) => {
   }
 
   const pc: Pt = c.modo === 'campo' ? { x: 585, y: 290 } : PANEL;
+  const caja = c.modo === 'campo' ? '0 0 720 520' : '0 0 760 540';
   const etiqueta = casos.diagramaEtiqueta
     .replace('{nombre}', c.nombre)
     .replace('{nodos}', movil.map((n) => n.nombre.toLowerCase()).join(', '))
     .replace('{centro}', c.centro.toLowerCase());
-  return { ...c, cajas, lineas, pulsos, movil, columnas, pc, etiqueta };
+  return { ...c, cajas, lineas, pulsos, movil, columnas, pc, caja, etiqueta };
 });
 ---
 
@@ -109,7 +112,7 @@ const lista = (casos.lista as Caso[]).map((c) => {
           </div>
 
           <div class="diagrama">
-            <svg viewBox="0 0 720 520" role="img" aria-label={c.etiqueta}>
+            <svg viewBox={c.caja} role="img" aria-label={c.etiqueta}>
               <defs>
                 <marker id={`flecha-${c.id}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                   <path class="punta" d="M1,1 L9,5 L1,9 z" />
@@ -121,15 +124,13 @@ const lista = (casos.lista as Caso[]).map((c) => {
                   marker-end={l.clase.includes('sin-flecha') ? undefined : `url(#flecha-${c.id})`} />
               ))}
               {c.pulsos.map((p) => (
-                <circle class="pulso" r="5">
+                <circle class="pulso" r="4.5">
                   <animateMotion dur={`${p.dur}s`} begin={`-${p.begin}s`} repeatCount="indefinite" path={p.d} />
                 </circle>
               ))}
               <rect class="centro" x={c.pc.x - PANEL.w} y={c.pc.y - PANEL.h} width={PANEL.w * 2} height={PANEL.h * 2} rx="18" />
               <text class="centro-t" x={c.pc.x} y={c.pc.y - 4} text-anchor="middle">{c.centro}</text>
               <text class="centro-s" x={c.pc.x} y={c.pc.y + 17} text-anchor="middle">{c.centroSub}</text>
-              <circle class="punto" cx={c.pc.x + PANEL.w} cy={c.pc.y - PANEL.h} r="7" />
-              <circle class="punto" cx={c.pc.x - PANEL.w} cy={c.pc.y + PANEL.h} r="7" />
               {c.cajas.map((k) => (
                 <g class:list={['nodo', { 'nodo--panel': k.n.alPanel || c.modo === 'campo' }]}>
                   <rect x={k.x - W} y={k.y - H} width={W * 2} height={H * 2} rx="14" />
