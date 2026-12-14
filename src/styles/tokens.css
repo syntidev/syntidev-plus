@@ -241,7 +241,7 @@
   --mascara-escalera: radial-gradient(ellipse 60% 45% at 50% 60%, #000, transparent);
   --legal-ancho: 1040px;
   --fs-voz-frase: 24px;  --fs-voz-cita: 27px;  --fs-voz-sol: 22px;
-  --check: 20px;  --forma-col: 76px;
+  --check: 20px;  --forma-col: 76px;  --fs-comilla: 72px;  --comilla-alto: 40px;
   --icono-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' d='M10 0a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm4.3 6.3-5.6 5.6-2.9-2.9-1.4 1.4 4.3 4.3 7-7z'/%3E%3C/svg%3E") center / contain no-repeat;
   --cab-alto: 88px;  /* altura de la cabecera fija + aire, para scroll-margin */
   --medida-titulo-legal: 20ch;  --medida-lectura: 68ch;

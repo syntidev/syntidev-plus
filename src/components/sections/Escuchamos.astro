@@ -8,7 +8,7 @@ const { escuchamos } = site.hero;
   <h2>{escuchamos.titulo}</h2>
   <div class="frases">
     {escuchamos.frases.map((f) => (
-      <blockquote class="frase">“{f}”</blockquote>
+      <blockquote class="frase">{f}</blockquote>
     ))}
   </div>
 </section>
@@ -16,10 +16,11 @@ const { escuchamos } = site.hero;
 <style>
   .escucha { max-width: var(--ancho-escucha); margin-inline: auto; padding: var(--s-7) var(--s-5) var(--s-9); text-align: center; }
   h2 { margin-bottom: var(--s-5); font-size: var(--fs-meta); font-weight: 400; letter-spacing: normal; line-height: var(--texto-interlinea); color: var(--texto-suave); }
-  .frases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: left; }
+  /* Sin bordes: cada frase cuelga de unas comillas grandes en sol (la comilla es la marca) */
+  .frases { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6); text-align: left; }
   .frase {
-    padding: var(--s-2) var(--s-5);
-    border-left: var(--linea-puntos);
+    position: relative;
+    padding-top: var(--comilla-alto);
     font-family: var(--fuente-voz);
     font-style: italic;
     font-size: var(--fs-voz-frase);
@@ -27,14 +28,16 @@ const { escuchamos } = site.hero;
     letter-spacing: -.01em;
     color: var(--tinta);
   }
-  .frase:first-child { border-left: 0; }
-  @media (max-width: 1099px) {
-    .frases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-5); }
-    .frase:nth-child(3) { border-left: 0; }
+  .frase::before {
+    content: '“';
+    position: absolute;
+    top: 0;
+    left: calc(var(--fino-4) * -1);
+    font-size: var(--fs-comilla);
+    line-height: 1;
+    color: var(--sol);
   }
-  @media (max-width: 759px) {
-    .frases { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-    .frase { padding: var(--s-4) 0; border-left: 0; border-top: var(--linea-puntos); }
-    .frase:first-child { border-top: 0; }
-  }
+  .frase::after { content: '”'; }
+  @media (max-width: 1099px) { .frases { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); } }
+  @media (max-width: 759px)  { .frases { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); } }
 </style>
