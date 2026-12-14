@@ -33,7 +33,11 @@ export interface EmuLleva {
   categorias: string[];
   productos: { nombre: string; precio: string; icono: string }[];
   pedir: string;
+  etiquetaTotal: string;
+  totalAntes: string;
   total: string;
+  mensaje: string;
+  enviado: string;
 }
 
 export interface EmuOrdena {

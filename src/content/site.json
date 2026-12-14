@@ -498,20 +498,14 @@
             "nombre": "Gorra",
             "precio": "$9",
             "icono": "gorra"
-          },
-          {
-            "nombre": "Bolso",
-            "precio": "$22",
-            "icono": "bolso"
-          },
-          {
-            "nombre": "Reloj",
-            "precio": "$35",
-            "icono": "reloj"
           }
         ],
         "pedir": "Pedir por WhatsApp",
-        "total": "$43"
+        "etiquetaTotal": "Total",
+        "totalAntes": "$12",
+        "total": "$21",
+        "mensaje": "Hola, quiero pedir: Franela y Gorra. Total $21",
+        "enviado": "Enviado a la tienda"
       },
       "ordena": {
         "local": "Brasa 44",
