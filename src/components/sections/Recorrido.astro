@@ -20,6 +20,7 @@ const total = pasos.length;
       <ol class="pasos">
         {pasos.map((p, i) => (
           <li class="paso" data-n={i}>
+            <span class:list={['mini', i === total - 1 && 'mini--tuya']} aria-hidden="true"></span>
             <span class="num">{esc.etiquetaPieza} {i + 1} {r.de} {total}</span>
             <h3>{p.titulo}</h3>
             <p>{p.texto}</p>
@@ -35,7 +36,7 @@ const total = pasos.length;
       <Marco />
       <div class="escalera">
         {pasos.map((p, i) => (
-          <div class:list={['escalon', i === total - 1 && 'escalon--tuya']} data-n={i}><span>{p.corto}</span></div>
+          <div class:list={['escalon', i === total - 1 && 'escalon--tuya']} data-n={i}><i>{p.corto}</i><b>{p.corto}</b></div>
         ))}
       </div>
     </div>
@@ -57,6 +58,8 @@ const total = pasos.length;
   .escalera { position: absolute; inset: var(--s-6) var(--s-6) 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--fino-10); align-items: end; overflow: hidden; }
   /* Cada escalón es una pieza: bloque con dos tacos arriba, como las que encajan */
   .escalon { position: relative; display: flex; justify-content: center; padding-top: var(--fino-14); border-radius: var(--r-escalon) var(--r-escalon) 0 0; background: var(--superficie); box-shadow: var(--e-tarjeta); font-size: var(--fs-escalon); font-weight: var(--peso-medio); }
+  .escalon b { font-weight: inherit; }
+  .escalon i { display: none; }
   .escalon::before, .escalon::after { content: ''; position: absolute; top: calc(var(--taco-alto) * -1 + var(--fino-1)); width: var(--taco); height: var(--taco-alto); border-radius: var(--taco-alto) var(--taco-alto) 0 0; background: var(--sol); }
   .escalon::before { left: calc(50% - var(--taco) - var(--fino-3)); } .escalon::after { left: calc(50% + var(--fino-3)); }
   .escalon[data-n='0'] { height: var(--escalon-1); } .escalon[data-n='1'] { height: var(--escalon-2); } .escalon[data-n='2'] { height: var(--escalon-3); }
@@ -64,13 +67,24 @@ const total = pasos.length;
   .escalon--tuya { background: var(--sol-fondo); box-shadow: none; border: var(--borde-por-armar); border-bottom: 0; }
   .cierre { max-width: var(--medida-480); margin-top: var(--s-6); padding-top: var(--s-4); border-top: var(--linea-puntos); font-size: var(--fs-meta); color: var(--texto-suave); }
 
-  /* Fijado y guiado por el scroll: solo en escritorio, con soporte y con movimiento permitido */
-  @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+  /* Lista sin fijar (sin soporte o con movimiento reducido): cada paso lleva su escalón en pequeño */
+  .paso { display: grid; grid-template-columns: var(--fino-44) minmax(0, 1fr); column-gap: var(--s-4); }
+  .paso > :not(.mini) { grid-column: 2; }
+  .mini { grid-row: 1 / span 4; align-self: end; position: relative; margin-bottom: var(--fino-4); border-radius: var(--fino-10) var(--fino-10) var(--fino-3) var(--fino-3); background: var(--superficie); box-shadow: var(--e-tarjeta); }
+  .mini::before, .mini::after { content: ''; position: absolute; top: calc(var(--fino-5) * -1 + var(--fino-1)); width: var(--fino-10); height: var(--fino-5); border-radius: var(--fino-5) var(--fino-5) 0 0; background: var(--sol); }
+  .mini::before { left: calc(50% - var(--fino-12)); } .mini::after { left: calc(50% + var(--fino-2)); }
+  .paso[data-n='0'] .mini { height: var(--fino-20); } .paso[data-n='1'] .mini { height: var(--fino-30); } .paso[data-n='2'] .mini { height: var(--fino-40); }
+  .paso[data-n='3'] .mini { height: var(--fino-52); } .paso[data-n='4'] .mini { height: var(--medida-64); }
+  .mini--tuya { background: var(--sol-fondo); box-shadow: none; border: var(--borde-por-armar); }
+
+  /* Fijado y guiado por el scroll: en cualquier ancho, con soporte y con movimiento permitido */
+  @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .recorrido { height: calc(100svh + 5 * var(--recorrido-paso)); padding-block: 0; view-timeline: --recorrido block; }
       .pin { position: sticky; top: var(--cab-alto); height: calc(100svh - var(--cab-alto)); }
-      .pasos { display: grid; margin-top: var(--s-6); }
-      .paso { grid-area: 1 / 1; }
+      .pasos { display: grid; min-height: var(--medida-300); margin-top: var(--s-6); align-content: start; }
+      .paso { display: block; grid-area: 1 / 1; }
+      .mini { display: none; }
       h3 { font-size: var(--fs-paso); letter-spacing: var(--tracking-h1); line-height: 1.02; }
       .paso p { font-size: var(--fs-paso-texto); }
       .paso, .escalon { animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: --recorrido; }
@@ -88,16 +102,28 @@ const total = pasos.length;
       .escalon[data-n='2'] { animation-range: contain 34% contain 46%; }
       .escalon[data-n='3'] { animation-range: contain 54% contain 66%; }
       .escalon[data-n='4'] { animation-range: contain 74% contain 86%; }
-      .pasos { min-height: var(--medida-300); align-content: start; }
+      /* El escalón del paso que se está leyendo se enciende en Caribe */
+      .escalon i { position: absolute; inset: 0; z-index: 1; display: flex; justify-content: center; padding-top: var(--fino-14); border-radius: inherit; background: var(--caribe); color: var(--superficie); font-style: normal; opacity: 0; animation-name: escalon-actual; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: --recorrido; }
+      .escalon--tuya i { inset: calc(var(--fino-2) * -1) calc(var(--fino-2) * -1) 0; background: var(--sol); color: var(--tinta); }
+      .escalon[data-n='0'] i { animation-range: contain 0% contain 20%; }
+      .escalon[data-n='1'] i { animation-range: contain 20% contain 40%; }
+      .escalon[data-n='2'] i { animation-range: contain 40% contain 60%; }
+      .escalon[data-n='3'] i { animation-range: contain 60% contain 80%; }
+      .escalon[data-n='4'] i { animation-range: contain 80% contain 100%; }
+      .escalon[data-n='0'] i { animation-name: escalon-actual-primero; }
+      .escalon[data-n='4'] i { animation-name: escalon-actual-ultimo; }
     }
   }
   @keyframes paso-pasa { 0% { opacity: 0; transform: translateY(var(--fino-24)); visibility: hidden; } 18%, 82% { opacity: 1; transform: none; visibility: visible; } 100% { opacity: 0; transform: translateY(calc(var(--fino-24) * -1)); visibility: hidden; } }
   @keyframes paso-sale { 0%, 82% { opacity: 1; transform: none; visibility: visible; } 100% { opacity: 0; transform: translateY(calc(var(--fino-24) * -1)); visibility: hidden; } }
   @keyframes paso-entra { 0% { opacity: 0; transform: translateY(var(--fino-24)); visibility: hidden; } 18%, 100% { opacity: 1; transform: none; visibility: visible; } }
   @keyframes escalon-sube { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
+  @keyframes escalon-actual { 0%, 100% { opacity: 0; } 18%, 82% { opacity: 1; } }
+  @keyframes escalon-actual-primero { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes escalon-actual-ultimo { 0% { opacity: 0; } 18%, 100% { opacity: 1; } }
 
   @media (max-width: 1099px) {
-    .pin { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+    .pin { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-content: start; }
     .marco { order: -1; }
     .texto { display: contents; }
     h2 { order: -2; max-width: none; }
@@ -107,5 +133,25 @@ const total = pasos.length;
   @media (max-width: 759px) {
     .recorrido { padding: var(--s-8) var(--fino-20) var(--s-7); }
     .escalera { inset: var(--s-5) var(--s-3) 0; gap: var(--fino-6); }
+  }
+  /* Fijado en pantallas angostas: título, escalera y un paso a la vez, todo dentro de una pantalla */
+  @media (max-width: 1099px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pin { padding-top: var(--s-4); }
+      h2 { font-size: var(--fs-recorrido-movil); }
+      .marco { height: var(--recorrido-alto-fijo); margin-inline: var(--fino-6); }
+      .pasos { min-height: 0; margin-top: var(--s-2); }
+      .cierre { display: none; }
+    }
+  }
+  /* Pantallas bajas: se achica el título y la escalera para que el paso quepa entero */
+  @media (max-width: 1099px) and (max-height: 679px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .pin { gap: var(--s-4); padding-top: var(--s-3); }
+      h2 { font-size: var(--fs-h3); }
+      .marco { height: var(--recorrido-alto-bajo); }
+      h3 { font-size: var(--fs-ficha); }
+      .paso p { font-size: var(--fs-texto); }
+    }
   }
 </style>

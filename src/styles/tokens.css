@@ -258,10 +258,11 @@
   /* Pie: la marea dentro de la palabra (sube con el scroll y oscila como el horizonte del hero) */
   --palabra-ancho: min(1040px, 100%);
   --pie-libre-movil: 88px;   /* bajo la palabra, para que el botón flotante de WhatsApp no la tape */
-  --pie-marea-baja: 112px;   /* en unidades del viewBox: el agua empieza bajo la línea base */
-  --pie-agua-fondo: .16;  --pie-agua-frente: .22;  --pie-agua-cresta: .9;
-  --pie-palabra-fs: 240px;  --pie-cresta: 2px;  --pie-periodo: 250px;  /* periodo = PERIODO de Footer.astro */
-  --pie-t-ola-frente: 24s;  --pie-t-ola-fondo: 38s;
+  --pie-marea-baja: 150px;  --pie-marea-baja-alta: 304px;   /* en unidades del viewBox: el agua empieza bajo la palabra */
+  --pie-agua-fondo: .5;  --pie-agua-frente: 1;  --pie-agua-cresta: 1;
+  --fs-pie-principio: 40px;  --pie-principio-sep: 72px;
+  --pie-palabra-fs: 240px;  --pie-cresta: 3.5px;  --pie-periodo: 250px;  /* periodo = PERIODO de Footer.astro */
+  --pie-t-ola-frente: 13s;  --pie-t-ola-fondo: 21s;
   /* Piezas vivas: teclas con altura (cara + base) y un ciclo que muestra el sistema trabajando */
   --tecla-alto: 3px;  --emu-ciclo: 7s;
   --tecla-sombra: 0 6px 10px -6px rgba(10,22,40,.55);
@@ -291,7 +292,7 @@
   --hilo-borde: 2px dotted var(--caribe-claro);
 
   /* Recorrido (escalera que se arma con el scroll) */
-  --recorrido-ancho: 1280px;  --recorrido-paso: 46svh;  --recorrido-alto: 520px;  --recorrido-alto-max: 58svh;
+  --recorrido-ancho: 1280px;  --recorrido-paso: 46svh;  --recorrido-alto: 520px;  --recorrido-alto-max: 58svh;  --recorrido-alto-fijo: 34svh;  --recorrido-alto-bajo: 26svh;  --fs-recorrido-movil: 30px;
   --fs-paso: 56px;  --fs-paso-texto: 19px;  --fs-escalon: 14px;
   --escalon-1: 22%;  --escalon-2: 37%;  --escalon-3: 52%;  --escalon-4: 67%;  --escalon-5: 82%;
   --taco: 18px;  --taco-alto: 7px;  --r-escalon: 16px;
@@ -322,5 +323,6 @@
     --recorrido-alto: 260px;  --fs-paso: 30px;  --fs-paso-texto: 17px;  --fs-escalon: 12px;  --taco: 12px;  --taco-alto: 5px;  --r-escalon: 12px;
     --fs-frase: 33px;  --r-frase: 30px;  --frase-pad: 64px 0 44px;  --frase-margen: 8px;  --forma-glifo: 44px;  --fs-forma: 21px;
     --fs-cita-puertas: 29px;  --fs-puerta: 26px;  --puerta-ir: 48px;
+    --fs-pie-principio: 28px;  --pie-principio-sep: 48px;  --pie-cresta: 4.5px;
   }
 }

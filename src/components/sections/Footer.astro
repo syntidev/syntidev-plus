@@ -4,22 +4,29 @@ import site from '../../content/site.json';
 import Isotipo from '../ui/Isotipo.astro';
 import SelloColitas from '../ui/SelloColitas.astro';
 
-const { footer, contacto, social } = site;
+const { footer, contacto, social, principio, nav } = site;
 const ultimo = footer.legal.length - 1;
 
 // La palabra del pie se llena de mar: una ola de fondo y otra de frente, recortadas por las letras.
-// Unidades del viewBox (1000 × 190). La ola se dibuja el doble de ancho para poder desplazarse en bucle.
+// Dos dibujos: en una línea (pantallas anchas) y en dos líneas, más grande (teléfono).
+// Unidades del viewBox. La ola se dibuja más ancha que el dibujo para desplazarse en bucle.
 const PERIODO = 250; // igual a --pie-periodo en tokens.css
-function ola(nivel: number, amplitud: number, cerrada: boolean): string {
+function ola(ancho: number, alto: number, nivel: number, amplitud: number, cerrada: boolean): string {
   let d = `M0 ${nivel}`;
-  for (let x = 0; x < 2000; x += PERIODO) {
+  for (let x = 0; x < ancho + PERIODO; x += PERIODO) {
     d += ` Q${x + PERIODO / 4} ${nivel - amplitud} ${x + PERIODO / 2} ${nivel} T${x + PERIODO} ${nivel}`;
   }
-  return cerrada ? `${d} V190 H0 Z` : d;
+  return cerrada ? `${d} V${alto} H0 Z` : d;
 }
-const olaFondo = ola(88, 9, true);
-const olaFrente = ola(100, 12, true);
-const cresta = ola(100, 12, false);
+const palabras = [
+  { clase: 'pie__palabra--ancha', id: 'pie-letras', ancho: 1000, alto: 190, nivel: 66, lineas: [{ texto: footer.palabra, y: 180 }] },
+  { clase: 'pie__palabra--alta', id: 'pie-letras-alta', ancho: 620, alto: 386, nivel: 112, lineas: [{ texto: nav.marca, y: 180 }, { texto: nav.marcaSufijo, y: 376 }] },
+].map((p) => ({
+  ...p,
+  fondo: ola(p.ancho, p.alto, p.nivel - 13, 11, true),
+  frente: ola(p.ancho, p.alto, p.nivel, 15, true),
+  cresta: ola(p.ancho, p.alto, p.nivel, 15, false),
+}));
 ---
 
 <footer class="pie">
@@ -52,21 +59,24 @@ const cresta = ola(100, 12, false);
       </nav>
     </div>
   </div>
-  <svg class="pie__palabra" viewBox="0 0 1000 190" aria-hidden="true" focusable="false">
-    <defs>
-      <clipPath id="pie-letras"><text x="500" y="180">{footer.palabra}</text></clipPath>
-    </defs>
-    <text class="pie__letras" x="500" y="180">{footer.palabra}</text>
-    <g clip-path="url(#pie-letras)">
-      <g class="pie__marea">
-        <path class="pie__ola pie__ola--fondo" d={olaFondo} />
-        <g class="pie__ola pie__ola--frente">
-          <path class="pie__agua" d={olaFrente} />
-          <path class="pie__cresta" d={cresta} />
+  <p class="pie__principio">{principio.titulo}</p>
+  {palabras.map((p) => (
+    <svg class:list={['pie__palabra', p.clase]} viewBox={`0 0 ${p.ancho} ${p.alto}`} aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id={p.id}>{p.lineas.map((l) => <text x={p.ancho / 2} y={l.y}>{l.texto}</text>)}</clipPath>
+      </defs>
+      {p.lineas.map((l) => <text class="pie__letras" x={p.ancho / 2} y={l.y}>{l.texto}</text>)}
+      <g clip-path={`url(#${p.id})`}>
+        <g class="pie__marea">
+          <path class="pie__ola pie__ola--fondo" d={p.fondo} />
+          <g class="pie__ola pie__ola--frente">
+            <path class="pie__agua" d={p.frente} />
+            <path class="pie__cresta" d={p.cresta} />
+          </g>
         </g>
       </g>
-    </g>
-  </svg>
+    </svg>
+  ))}
 </footer>
 
 <style>
@@ -105,9 +115,15 @@ const cresta = ola(100, 12, false);
   @media (max-width: 759px) {
     .pie__legal, .pie__enlaces { justify-content: center; text-align: center; }
   }
-  /* La palabra se llena de mar al llegar al final: el sitio abre con el horizonte y cierra con la marea. */
-  .pie__palabra { display: block; width: var(--palabra-ancho); margin: var(--s-3) auto 0; padding-bottom: var(--s-4); overflow: visible; }
-  @media (max-width: 759px) { .pie__palabra { padding-bottom: var(--pie-libre-movil); } }
+  /* El cierre: el principio de la casa y, debajo, la palabra que se llena de mar al llegar al final. */
+  .pie__principio { max-width: var(--medida-680); margin: var(--pie-principio-sep) auto 0; font-size: var(--fs-pie-principio); font-weight: var(--peso-titulo); letter-spacing: var(--tracking-titulo); line-height: 1.08; color: var(--tinta); text-wrap: balance; }
+  .pie__palabra { display: block; width: var(--palabra-ancho); margin: var(--s-5) auto 0; padding-bottom: var(--s-4); overflow: visible; }
+  .pie__palabra--ancha { --baja: var(--pie-marea-baja); }
+  .pie__palabra--alta { --baja: var(--pie-marea-baja-alta); display: none; }
+  @media (max-width: 759px) {
+    .pie__palabra--ancha { display: none; }
+    .pie__palabra--alta { display: block; padding-bottom: var(--pie-libre-movil); }
+  }
   .pie__palabra text {
     font-family: var(--fuente);
     font-size: var(--pie-palabra-fs);
@@ -133,10 +149,10 @@ const cresta = ola(100, 12, false);
         animation-fill-mode: both;
         animation-duration: auto;
         animation-timeline: --pie;
-        animation-range: entry 0% entry 100%;
+        animation-range: entry 10% entry 100%;
       }
     }
   }
   @keyframes pie-oleaje { to { transform: translateX(calc(-1 * var(--pie-periodo))); } }
-  @keyframes pie-sube { from { transform: translateY(var(--pie-marea-baja)); } to { transform: translateY(0); } }
+  @keyframes pie-sube { from { transform: translateY(var(--baja)); } to { transform: translateY(0); } }
 </style>
