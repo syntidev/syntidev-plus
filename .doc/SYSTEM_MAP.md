@@ -17,7 +17,7 @@
   - Retirado en V3-6: `ui/Trazo`, `ui/Transformacion`, fuentes IBM Plex y Source Serif, capturas `img/pantallas/`, clases v2 de `global.css` y el bloque de tokens heredado.
   - RIF en pie y legales: V-12361774-2 (persona natural). Razón social de la empresa: [POR CONFIRMAR CARLOS].
 - `chore/maquinaria` (M0): fusionada en `main`, sin deploy.
-- `diseno/v4` (2026-12-15), fusionada en `main`: la portada pasa de 11 secciones a 5 escenas y la profundidad se muda a 4 salas. Punto de retorno: etiqueta `v3-final` (`548d21c`).
+- `diseno/v4` (2026-12-15), fusionada en `main`: la portada pasa de 11 secciones a 5 escenas y la profundidad se muda a 4 salas. Punto de retorno: rama `diseno/vivas` (`548d21c`).
   - Portada v4: mostrador (el visitante elige su problema y la pieza viva aparece en el marco del isotipo; radio + `:checked`, sin JS), recorrido (la escalera se arma con el scroll, sección fijada, solo CSS), frase de «cómo trabajamos» con las tres formas, puertas a las salas y contacto.
   - Salas nuevas: `/soluciones` (vitrina, 8 pares y cómo trabajamos), `/casos`, `/cuaderno`, `/quien` (quién y principio). Cada una con su `h1`, su descripción y el formulario de contacto.
   - Retirados de la portada: `Hero`, `Escuchamos` y `Escalera` (su contenido vive en el mostrador y el recorrido).
