@@ -2,7 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://synti.dev/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://synti.dev/soluciones</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://synti.dev/casos</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://synti.dev/cuaderno</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://synti.dev/quien</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://synti.dev/privacidad</loc>

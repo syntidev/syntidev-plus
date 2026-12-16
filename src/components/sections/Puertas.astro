@@ -1,0 +1,47 @@
+---
+// Las puertas: la cita del fundador y las entradas a las salas (Soluciones, Casos, Cuaderno, Quién).
+import site from '../../content/site.json';
+
+const { puertas, principio, quien } = site;
+---
+
+<section class="puertas" id="mas">
+  <div class="voz">
+    <p class="cita">{principio.cita}</p>
+    <p class="firma"><b>{quien.firma}</b><span>{quien.cargo}</span></p>
+    <p class="anios">{quien.confianza.resumen}</p>
+  </div>
+  <nav aria-label={puertas.aria}>
+    {puertas.items.map((p) => (
+      <a class="puerta" href={p.href}>
+        <span class="puerta__titulo">{p.titulo}</span>
+        <span class="puerta__texto">{p.texto}</span>
+        <span class="puerta__ir" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" /></svg></span>
+      </a>
+    ))}
+  </nav>
+</section>
+
+<style>
+  .puertas { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--medida-88); align-items: start; max-width: var(--mostrador-ancho); margin-inline: auto; padding: var(--sec-pad-top) var(--fino-40) var(--s-8); }
+  .cita { font-family: var(--fuente-voz); font-style: italic; font-size: var(--fs-cita-puertas); line-height: 1.16; letter-spacing: -.018em; text-wrap: balance; }
+  .cita::before { content: '“'; display: block; height: var(--fino-44); font-size: var(--fs-comilla-puertas); line-height: 1; color: var(--sol); }
+  .firma { margin-top: var(--fino-28); font-size: var(--fs-peq); line-height: 1.5; }
+  .firma b { display: block; font-weight: var(--peso-fuerte); }
+  .firma span, .anios { color: var(--texto-suave); }
+  .anios { max-width: var(--medida-380); margin-top: var(--fino-22); padding-top: var(--fino-22); border-top: var(--linea-puntos); }
+
+  .puerta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--fino-6) var(--fino-28); padding: var(--fino-28) 0; border-top: var(--linea-puntos); color: inherit; text-decoration: none; }
+  .puerta:last-child { border-bottom: var(--linea-puntos); }
+  .puerta__titulo { font-size: var(--fs-puerta); font-weight: var(--peso-titulo); letter-spacing: var(--tracking-titulo); line-height: 1.1; }
+  .puerta__texto { grid-column: 1; max-width: var(--medida-520); color: var(--texto-suave); }
+  .puerta__ir { grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: var(--puerta-ir); height: var(--puerta-ir); border-radius: 50%; background: var(--superficie); box-shadow: var(--e-tarjeta); transition: background var(--t-rapido), color var(--t-rapido); }
+  .puerta__ir svg { width: var(--fino-20); height: var(--fino-20); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .puerta:hover .puerta__ir, .puerta:focus-visible .puerta__ir { background: var(--noche); color: var(--superficie); }
+
+  @media (max-width: 1099px) { .puertas { gap: var(--fino-56); } }
+  @media (max-width: 759px) {
+    .puertas { grid-template-columns: minmax(0, 1fr); gap: var(--fino-44); padding: var(--s-8) var(--fino-20) var(--s-6); }
+    .puerta { padding: var(--fino-22) 0; gap: var(--fino-4) var(--s-4); }
+  }
+</style>

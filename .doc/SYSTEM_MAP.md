@@ -1,6 +1,6 @@
 # SYSTEM_MAP.md — syntidev-plus
 # Árbitro único del estado real. Se actualiza al cerrar cada fase.
-# Última actualización: 2026-12-13 · Fase actual: F1 en producción con la v3
+# Última actualización: 2026-12-15 · Fase actual: F1 con la v4 en `main` (pendiente de deploy)
 
 ---
 
@@ -17,6 +17,12 @@
   - Retirado en V3-6: `ui/Trazo`, `ui/Transformacion`, fuentes IBM Plex y Source Serif, capturas `img/pantallas/`, clases v2 de `global.css` y el bloque de tokens heredado.
   - RIF en pie y legales: V-12361774-2 (persona natural). Razón social de la empresa: [POR CONFIRMAR CARLOS].
 - `chore/maquinaria` (M0): fusionada en `main`, sin deploy.
+- `diseno/v4` (2026-12-15), fusionada en `main`: la portada pasa de 11 secciones a 5 escenas y la profundidad se muda a 4 salas. Punto de retorno: etiqueta `v3-final` (`548d21c`).
+  - Portada v4: mostrador (el visitante elige su problema y la pieza viva aparece en el marco del isotipo; radio + `:checked`, sin JS), recorrido (la escalera se arma con el scroll, sección fijada, solo CSS), frase de «cómo trabajamos» con las tres formas, puertas a las salas y contacto.
+  - Salas nuevas: `/soluciones` (vitrina, 8 pares y cómo trabajamos), `/casos`, `/cuaderno`, `/quien` (quién y principio). Cada una con su `h1`, su descripción y el formulario de contacto.
+  - Retirados de la portada: `Hero`, `Escuchamos` y `Escalera` (su contenido vive en el mostrador y el recorrido).
+  - Comprobado en local sobre lo compilado: `astro check` 0 errores; 11 pruebas E2E en verde; JS público 3,2 KB de 25; home 297 KB de 600; Lighthouse móvil 0,98, LCP 2,0 s, CLS 0; axe sin errores en la portada a 1440 y 390.
+  - Pendiente de Carlos: aprobar las tres frases nuevas del mostrador (pedidos por WhatsApp, carta en fotos, «me buscan en internet»).
 
 **Producción** (`curl` y lectura externa, 2026-12-13 15:51)
 - https://synti.dev sirve la **v3** (merge `21f37d0` en `main`; en el VPS, merge local `01a5dd7`). HTTP/2 200, `content-encoding: gzip`, `/cookies` 200, sin `[PENDIENTE]` en la home.

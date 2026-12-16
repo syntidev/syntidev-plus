@@ -272,3 +272,55 @@
   --burbuja-ancho: 150px;  --burbuja-sombra: 0 18px 30px -14px rgba(17,27,33,.45), 0 2px 6px -2px rgba(17,27,33,.18);
   --telefono-zona-movil: 336px;  --telefono-escala-movil: 1.22;
 }
+
+/* ── v4 «La vitrina que responde»: mostrador, recorrido, frase y puertas ── */
+:root {
+  --fino-5: 5px;  --fino-11: 11px;  --fino-13: 13px;  --fino-24: 24px;  --fino-30: 30px;  --fino-36: 36px;  --fino-52: 52px;  --fino-56: 56px;
+  --medida-64: 64px;  --medida-88: 88px;  --medida-116: 116px;  --medida-132: 132px;  --medida-300: 300px;  --medida-330: 330px;  --medida-540: 540px;  --medida-580: 580px;  --medida-680: 680px;  --medida-1360: 1360px;
+
+  /* Mostrador */
+  --mostrador-ancho: 1360px;  --mostrador-centro: 680px;  --mostrador-hueco: 46px;  --mostrador-sangria: -28px;
+  --fs-mostrador: 62px;  --tracking-mostrador: -.038em;  --fs-pregunta: 19px;
+  --fs-voz: 24px;  --fs-quien: 13px;  --voz-quieta: .66;  /* 4,3:1 a 24px: texto grande, pide 3:1 */
+  --vitrina-alto: 404px;  --r-vitrina: 36px;  --vitrina-borde: 0 1px 0 rgba(255,255,255,.9) inset, 0 0 0 1px rgba(14,42,58,.05);
+  --corchete: 64px;  --corchete-trazo: 7px;  --corchete-radio: 26px;  --corchete-salida: -14px;
+  --punto-marco: 22px;  --punto-salida: -11px;  --punto-hilo: 12px;  --hilo-largo: 36px;
+  --pieza-zoom: 1.17;  --pieza-zoom-tel: 1.32;
+  --fichas-alto: 172px;  --fs-ficha: 28px;
+  --mostrador-vuelta: 42s;  /* 6 problemas × --emu-ciclo */
+  --hilo-borde: 2px dotted var(--caribe-claro);
+
+  /* Recorrido (escalera que se arma con el scroll) */
+  --recorrido-ancho: 1280px;  --recorrido-paso: 46svh;  --recorrido-alto: 520px;  --recorrido-alto-max: 58svh;
+  --fs-paso: 56px;  --fs-paso-texto: 19px;  --fs-escalon: 14px;
+  --escalon-1: 22%;  --escalon-2: 37%;  --escalon-3: 52%;  --escalon-4: 67%;  --escalon-5: 82%;
+  --taco: 18px;  --taco-alto: 7px;  --r-escalon: 16px;
+  --borde-por-armar: 2px dashed var(--sol);
+
+  /* Frase (hoja de noche) */
+  --fs-frase: 68px;  --frase-quieta: .4;  /* 3,4:1 sobre noche a tamaño de titular */
+  --r-frase: 44px;  --frase-pad: 116px 0 68px;  --frase-margen: 20px;
+  --sobre-noche-suave: rgba(255,255,255,.76);  --sobre-noche-linea: 1px dashed rgba(255,255,255,.26);
+  --forma-glifo: 52px;  --fs-forma: 24px;
+
+  /* Puertas */
+  --fs-cita-puertas: 38px;  --fs-comilla-puertas: 84px;  --fs-puerta: 34px;  --puerta-ir: 56px;
+  --fs-sala: 15px;
+  --flotante-desde: 40svh;  --flotante-hasta: 70svh;
+}
+@media (max-width: 1399px) {
+  :root { --mostrador-centro: 620px;  --pieza-zoom: 1.08;  --pieza-zoom-tel: 1.26;  --mostrador-sangria: -20px;  --fs-frase: 60px; }
+}
+@media (max-width: 1239px) {
+  :root { --fs-mostrador: 52px;  --fs-voz: 24px;  --fs-frase: 48px;  --fs-paso: 44px; }
+}
+@media (max-width: 759px) {
+  :root {
+    --fs-mostrador: 42px;  --fs-pregunta: 17px;  --fs-voz: 27px;
+    --vitrina-alto: 372px;  --r-vitrina: 28px;  --corchete: 46px;  --corchete-trazo: 6px;  --corchete-radio: 20px;  --corchete-salida: -9px;
+    --punto-marco: 17px;  --punto-salida: -8px;  --pieza-zoom: 1;  --pieza-zoom-tel: 1;  --fichas-alto: 268px;
+    --recorrido-alto: 260px;  --fs-paso: 30px;  --fs-paso-texto: 17px;  --fs-escalon: 12px;  --taco: 12px;  --taco-alto: 5px;  --r-escalon: 12px;
+    --fs-frase: 33px;  --r-frase: 30px;  --frase-pad: 64px 0 44px;  --frase-margen: 8px;  --forma-glifo: 44px;  --fs-forma: 21px;
+    --fs-cita-puertas: 29px;  --fs-puerta: 26px;  --puerta-ir: 48px;
+  }
+}

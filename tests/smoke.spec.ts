@@ -50,3 +50,34 @@ for (const ancho of [1440, 390]) {
     await page.screenshot({ path: `tests/capturas/home-${ancho}.png`, fullPage: true });
   });
 }
+
+test('el mostrador responde: al elegir un problema cambia la solución', async ({ page }) => {
+  await page.goto('/');
+  const visible = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('.mostrador .ficha')]
+        .filter((f) => getComputedStyle(f).visibility === 'visible')
+        .map((f) => f.querySelector('h2')?.textContent),
+    );
+  await page.locator('.mostrador label.voz[data-n="3"]').click();
+  await expect.poll(visible).toEqual(['Kredix']);
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(visible).toEqual(['MecaFlow']);
+});
+
+for (const sala of ['soluciones', 'casos', 'cuaderno', 'quien']) {
+  test(`la sala /${sala} responde 200, tiene un solo h1 y no desborda a 390px`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const respuesta = await page.goto(`/${sala}`);
+    expect(respuesta?.status()).toBe(200);
+    await expect(page.locator('h1')).toHaveCount(1);
+    const sobra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(sobra).toBeLessThanOrEqual(0);
+    const rotas = await page.evaluate(() =>
+      [...document.querySelectorAll('a[href^="#"]')]
+        .map((a) => a.getAttribute('href') ?? '')
+        .filter((href) => href.length > 1 && !document.getElementById(decodeURIComponent(href.slice(1)))),
+    );
+    expect(rotas).toEqual([]);
+  });
+}

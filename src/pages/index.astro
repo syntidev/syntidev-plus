@@ -2,33 +2,21 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/sections/Header.astro';
 import Footer from '../components/sections/Footer.astro';
-import Hero from '../components/sections/Hero.astro';
-import Escuchamos from '../components/sections/Escuchamos.astro';
-import Transformacion from '../components/sections/Transformacion.astro';
-import Escalera from '../components/sections/Escalera.astro';
-import Piezas from '../components/sections/Piezas.astro';
-import Como from '../components/sections/Como.astro';
-import Casos from '../components/sections/Casos.astro';
-import Cuaderno from '../components/sections/Cuaderno.astro';
-import Quien from '../components/sections/Quien.astro';
-import Principio from '../components/sections/Principio.astro';
+import Mostrador from '../components/sections/Mostrador.astro';
+import Recorrido from '../components/sections/Recorrido.astro';
+import Frase from '../components/sections/Frase.astro';
+import Puertas from '../components/sections/Puertas.astro';
 import Contacto from '../components/sections/Contacto.astro';
 import WhatsFlotante from '../components/ui/WhatsFlotante.astro';
 ---
 
 <Base>
-  <Header />
+  <Header contacto="#contacto" />
   <main id="contenido">
-    <Hero />
-    <Escuchamos />
-    <Transformacion />
-    <Escalera />
-    <Piezas />
-    <Como />
-    <Casos />
-    <Cuaderno />
-    <Quien />
-    <Principio />
+    <Mostrador />
+    <Recorrido />
+    <Frase />
+    <Puertas />
     <Contacto />
   </main>
   <Footer />

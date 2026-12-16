@@ -1,0 +1,17 @@
+---
+// El marco del isotipo como vitrina: dos corchetes Caribe y dos puntos sol en las esquinas. Decorativo.
+---
+
+<span class="corchete corchete--a" aria-hidden="true"></span>
+<span class="corchete corchete--b" aria-hidden="true"></span>
+<span class="punto punto--a" aria-hidden="true"></span>
+<span class="punto punto--b" aria-hidden="true"></span>
+
+<style>
+  .corchete { position: absolute; width: var(--corchete); height: var(--corchete); border: var(--corchete-trazo) solid var(--caribe); pointer-events: none; }
+  .corchete--a { top: var(--corchete-salida); left: var(--corchete-salida); border-right: 0; border-bottom: 0; border-radius: var(--corchete-radio) 0 0 0; }
+  .corchete--b { bottom: var(--corchete-salida); right: var(--corchete-salida); border-left: 0; border-top: 0; border-radius: 0 0 var(--corchete-radio) 0; }
+  .punto { position: absolute; width: var(--punto-marco); height: var(--punto-marco); border-radius: 50%; background: var(--sol); pointer-events: none; }
+  .punto--a { top: var(--punto-salida); right: var(--punto-salida); }
+  .punto--b { bottom: var(--punto-salida); left: var(--punto-salida); }
+</style>

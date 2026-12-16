@@ -1,0 +1,93 @@
+---
+// Cómo trabajamos, en una hoja de noche: una sola frase que se ilumina palabra por palabra
+// al bajar (solo CSS) y las tres formas de comprar, dibujadas con la gramática del isotipo.
+import site from '../../content/site.json';
+
+const { hero, como, frase } = site;
+const palabras = hero.bajada.split(' ');
+---
+
+<section class="frase" id="como" aria-labelledby="como-t">
+  <div class="frase__in">
+    <h2 id="como-t" aria-label={hero.bajada}>
+      {palabras.map((p) => <span aria-hidden="true">{p} </span>)}
+    </h2>
+
+    <h3 class="visual-oculto">{como.formasTitulo}</h3>
+    <ul class="formas">
+      {como.formas.map((f, i) => (
+        <li class="forma">
+          <svg viewBox="0 0 52 52" aria-hidden="true">
+            {i > 0 && <path class="corchete" d="M4 22V11a7 7 0 0 1 7-7h11M48 30v11a7 7 0 0 1-7 7H30" />}
+            {i < 2 && <rect class="pieza" x="14" y="14" width="24" height="24" rx="7" />}
+            {i === 2 && (
+              <>
+                <rect class="pieza" x="14" y="14" width="10.5" height="10.5" rx="3.5" />
+                <rect class="pieza" x="27.5" y="14" width="10.5" height="10.5" rx="3.5" />
+                <rect class="pieza" x="14" y="27.5" width="10.5" height="10.5" rx="3.5" />
+                <rect class="falta" x="28.5" y="28.5" width="8.5" height="8.5" rx="3" />
+              </>
+            )}
+          </svg>
+          <p class="forma__titulo">{f.titulo}</p>
+          <p class="forma__texto">{f.texto}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="pie">
+      <p>{como.pasos[1].texto}</p>
+      <a href="/soluciones#como">{frase.verPasos}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .frase { margin-inline: var(--frase-margen); padding: var(--frase-pad); border-radius: var(--r-frase); background: var(--noche); color: var(--superficie); }
+  .frase__in { max-width: var(--mostrador-ancho); margin-inline: auto; padding-inline: var(--fino-40); }
+  h2 { font-size: var(--fs-frase); letter-spacing: var(--tracking-mostrador); line-height: 1.08; text-wrap: pretty; }
+  .visual-oculto { position: absolute; width: var(--fino-1); height: var(--fino-1); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .formas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s-9); border-top: var(--sobre-noche-linea); }
+  .forma { padding: var(--fino-34) var(--fino-40) 0 0; }
+  .forma + .forma { padding-left: var(--fino-40); border-left: var(--sobre-noche-linea); }
+  svg { display: block; width: var(--forma-glifo); height: var(--forma-glifo); }
+  .corchete { fill: none; stroke: var(--caribe-claro); stroke-width: 5; }
+  .pieza { fill: var(--sol); }
+  .falta { fill: none; stroke: var(--sol); stroke-width: 2; stroke-dasharray: 3 3; }
+  .forma__titulo { margin-top: var(--fino-22); font-size: var(--fs-forma); font-weight: var(--peso-medio); letter-spacing: -.02em; }
+  .forma__texto { max-width: var(--medida-330); margin-top: var(--s-2); color: var(--sobre-noche-suave); }
+  .pie { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); margin-top: var(--s-8); font-size: var(--fs-peq); color: var(--sobre-noche-suave); }
+  .pie a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); color: var(--superficie); font-weight: var(--peso-medio); text-underline-offset: var(--fino-4); }
+
+  /* La frase se ilumina al paso del scroll; sin soporte o con movimiento reducido se lee entera */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      h2 { view-timeline: --frase block; }
+      h2 span { animation-name: frase-palabra; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: --frase; }
+      h2 span:nth-child(1) { animation-range: cover 18% cover 27%; } h2 span:nth-child(2) { animation-range: cover 19.7% cover 28.7%; }
+      h2 span:nth-child(3) { animation-range: cover 21.4% cover 30.4%; } h2 span:nth-child(4) { animation-range: cover 23.1% cover 32.1%; }
+      h2 span:nth-child(5) { animation-range: cover 24.8% cover 33.8%; } h2 span:nth-child(6) { animation-range: cover 26.5% cover 35.5%; }
+      h2 span:nth-child(7) { animation-range: cover 28.2% cover 37.2%; } h2 span:nth-child(8) { animation-range: cover 29.9% cover 38.9%; }
+      h2 span:nth-child(9) { animation-range: cover 31.6% cover 40.6%; } h2 span:nth-child(10) { animation-range: cover 33.3% cover 42.3%; }
+      h2 span:nth-child(11) { animation-range: cover 35% cover 44%; } h2 span:nth-child(12) { animation-range: cover 36.7% cover 45.7%; }
+      h2 span:nth-child(13) { animation-range: cover 38.4% cover 47.4%; } h2 span:nth-child(14) { animation-range: cover 40.1% cover 49.1%; }
+      h2 span:nth-child(15) { animation-range: cover 41.8% cover 50.8%; } h2 span:nth-child(16) { animation-range: cover 43.5% cover 52.5%; }
+      h2 span:nth-child(17) { animation-range: cover 45.2% cover 54.2%; } h2 span:nth-child(18) { animation-range: cover 46.9% cover 55.9%; }
+      h2 span:nth-child(19) { animation-range: cover 48.6% cover 57.6%; } h2 span:nth-child(20) { animation-range: cover 50.3% cover 59.3%; }
+      h2 span:nth-child(n + 21) { animation-range: cover 52% cover 61%; }
+    }
+  }
+  @keyframes frase-palabra { from { opacity: var(--frase-quieta); } to { opacity: 1; } }
+
+  @media (max-width: 759px) {
+    .frase__in { padding-inline: var(--fino-20); }
+    .formas { grid-template-columns: minmax(0, 1fr); margin-top: var(--fino-52); }
+    .forma, .forma + .forma { display: grid; grid-template-columns: var(--forma-glifo) minmax(0, 1fr); gap: 0 var(--fino-18); padding: var(--fino-24) 0; border-left: 0; }
+    .forma + .forma { border-top: var(--sobre-noche-linea); }
+    svg { grid-row: 1 / span 2; }
+    .forma__titulo { margin-top: 0; }
+    .forma__texto { margin-top: var(--fino-4); }
+    .pie { flex-direction: column; align-items: flex-start; gap: var(--fino-4); margin-top: var(--fino-20); }
+  }
+</style>

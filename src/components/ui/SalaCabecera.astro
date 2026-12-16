@@ -1,0 +1,20 @@
+---
+// Encabezado de una sala (página interior): dónde estás y cómo volver. El h1 es el nombre de la sala.
+import site from '../../content/site.json';
+
+interface Props { nombre: string }
+const { nombre } = Astro.props;
+const { salas } = site;
+---
+
+<nav class="sala" aria-label={salas.aria}>
+  <a href="/">{salas.inicio}</a>
+  <span aria-hidden="true">/</span>
+  <h1>{nombre}</h1>
+</nav>
+
+<style>
+  .sala { display: flex; align-items: center; gap: var(--s-2); max-width: var(--sec-ancho-ancho); margin-inline: auto; padding: var(--s-5) var(--s-5) 0; font-size: var(--fs-sala); color: var(--texto-suave); }
+  a { display: inline-flex; align-items: center; min-height: var(--toque-compacto); color: var(--caribe); text-underline-offset: var(--fino-4); }
+  h1 { font-size: inherit; font-weight: var(--peso-medio); letter-spacing: 0; line-height: inherit; color: var(--tinta); }
+</style>

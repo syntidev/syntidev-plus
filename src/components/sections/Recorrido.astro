@@ -1,0 +1,111 @@
+---
+// El recorrido: la escalera de piezas se arma con el scroll. La sección se fija en pantalla y cada
+// tramo de scroll sube un escalón dentro del marco del isotipo (solo CSS, animation-timeline).
+// Sin soporte, en teléfono o con movimiento reducido es una lista normal con la escalera completa.
+import site from '../../content/site.json';
+import Marco from '../ui/Marco.astro';
+
+const { escalera: esc, recorrido: r } = site;
+const pasos = [
+  ...esc.peldanos.map((p) => ({ titulo: p.titulo, corto: p.titulo, texto: p.texto, marca: p.marca, cta: '' })),
+  { titulo: esc.quinta.titulo, corto: esc.quinta.corto, texto: esc.quinta.texto, marca: '', cta: esc.quinta.cta },
+];
+const total = pasos.length;
+---
+
+<section class="recorrido" id="recorrido" aria-labelledby="recorrido-t">
+  <div class="pin">
+    <div class="texto">
+      <h2 id="recorrido-t">{esc.titulo}</h2>
+      <ol class="pasos">
+        {pasos.map((p, i) => (
+          <li class="paso" data-n={i}>
+            <span class="num">{esc.etiquetaPieza} {i + 1} {r.de} {total}</span>
+            <h3>{p.titulo}</h3>
+            <p>{p.texto}</p>
+            {p.marca && <p class="marca">{p.marca}</p>}
+            {p.cta && <p class="accion"><a class="boton boton--noche" href="#contacto">{p.cta}</a></p>}
+          </li>
+        ))}
+      </ol>
+      <p class="cierre">{esc.cierre}</p>
+    </div>
+
+    <div class="marco" aria-hidden="true">
+      <Marco />
+      <div class="escalera">
+        {pasos.map((p, i) => (
+          <div class:list={['escalon', i === total - 1 && 'escalon--tuya']} data-n={i}><span>{p.corto}</span></div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .recorrido { max-width: var(--recorrido-ancho); margin-inline: auto; padding: var(--s-9) var(--fino-40) var(--s-8); }
+  .pin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s-8); align-items: center; }
+  h2 { max-width: var(--medida-480); font-size: var(--fs-h2); letter-spacing: var(--tracking-titulo); line-height: var(--interlinea-titulo); text-wrap: balance; }
+  .pasos { display: grid; gap: var(--s-5); margin-top: var(--s-6); }
+  .num { display: block; font-size: var(--fs-meta); color: var(--texto-suave); }
+  h3 { margin-top: var(--fino-4); font-size: var(--fs-h3); letter-spacing: -.02em; line-height: 1.1; }
+  .paso p { max-width: var(--medida-480); margin-top: var(--fino-6); color: var(--texto-suave); }
+  .paso .marca { font-size: var(--fs-meta); font-weight: var(--peso-medio); color: var(--caribe); }
+  .accion { margin-top: var(--s-4); }
+
+  .marco { position: relative; height: min(var(--recorrido-alto), var(--recorrido-alto-max)); border-radius: var(--r-vitrina); background: var(--bandeja); box-shadow: var(--vitrina-borde); }
+  .escalera { position: absolute; inset: var(--s-6) var(--s-6) 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--fino-10); align-items: end; overflow: hidden; }
+  /* Cada escalón es una pieza: bloque con dos tacos arriba, como las que encajan */
+  .escalon { position: relative; display: flex; justify-content: center; padding-top: var(--fino-14); border-radius: var(--r-escalon) var(--r-escalon) 0 0; background: var(--superficie); box-shadow: var(--e-tarjeta); font-size: var(--fs-escalon); font-weight: var(--peso-medio); }
+  .escalon::before, .escalon::after { content: ''; position: absolute; top: calc(var(--taco-alto) * -1 + var(--fino-1)); width: var(--taco); height: var(--taco-alto); border-radius: var(--taco-alto) var(--taco-alto) 0 0; background: var(--sol); }
+  .escalon::before { left: calc(50% - var(--taco) - var(--fino-3)); } .escalon::after { left: calc(50% + var(--fino-3)); }
+  .escalon[data-n='0'] { height: var(--escalon-1); } .escalon[data-n='1'] { height: var(--escalon-2); } .escalon[data-n='2'] { height: var(--escalon-3); }
+  .escalon[data-n='3'] { height: var(--escalon-4); } .escalon[data-n='4'] { height: var(--escalon-5); }
+  .escalon--tuya { background: var(--sol-fondo); box-shadow: none; border: var(--borde-por-armar); border-bottom: 0; }
+  .cierre { max-width: var(--medida-480); margin-top: var(--s-6); padding-top: var(--s-4); border-top: var(--linea-puntos); font-size: var(--fs-meta); color: var(--texto-suave); }
+
+  /* Fijado y guiado por el scroll: solo en escritorio, con soporte y con movimiento permitido */
+  @media (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .recorrido { height: calc(100svh + 5 * var(--recorrido-paso)); padding-block: 0; view-timeline: --recorrido block; }
+      .pin { position: sticky; top: var(--cab-alto); height: calc(100svh - var(--cab-alto)); }
+      .pasos { display: grid; margin-top: var(--s-6); }
+      .paso { grid-area: 1 / 1; }
+      h3 { font-size: var(--fs-paso); letter-spacing: var(--tracking-h1); line-height: 1.02; }
+      .paso p { font-size: var(--fs-paso-texto); }
+      .paso, .escalon { animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: --recorrido; }
+      .paso { animation-name: paso-pasa; }
+      .paso[data-n='0'] { animation-name: paso-sale; }
+      .paso[data-n='4'] { animation-name: paso-entra; }
+      .escalon { animation-name: escalon-sube; }
+      .escalon[data-n='0'] { animation-name: none; }
+      .paso[data-n='0'] { animation-range: contain 0% contain 20%; }
+      .paso[data-n='1'] { animation-range: contain 20% contain 40%; }
+      .paso[data-n='2'] { animation-range: contain 40% contain 60%; }
+      .paso[data-n='3'] { animation-range: contain 60% contain 80%; }
+      .paso[data-n='4'] { animation-range: contain 80% contain 100%; }
+      .escalon[data-n='1'] { animation-range: contain 14% contain 26%; }
+      .escalon[data-n='2'] { animation-range: contain 34% contain 46%; }
+      .escalon[data-n='3'] { animation-range: contain 54% contain 66%; }
+      .escalon[data-n='4'] { animation-range: contain 74% contain 86%; }
+      .pasos { min-height: var(--medida-300); align-content: start; }
+    }
+  }
+  @keyframes paso-pasa { 0% { opacity: 0; transform: translateY(var(--fino-24)); visibility: hidden; } 18%, 82% { opacity: 1; transform: none; visibility: visible; } 100% { opacity: 0; transform: translateY(calc(var(--fino-24) * -1)); visibility: hidden; } }
+  @keyframes paso-sale { 0%, 82% { opacity: 1; transform: none; visibility: visible; } 100% { opacity: 0; transform: translateY(calc(var(--fino-24) * -1)); visibility: hidden; } }
+  @keyframes paso-entra { 0% { opacity: 0; transform: translateY(var(--fino-24)); visibility: hidden; } 18%, 100% { opacity: 1; transform: none; visibility: visible; } }
+  @keyframes escalon-sube { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 1099px) {
+    .pin { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+    .marco { order: -1; }
+    .texto { display: contents; }
+    h2 { order: -2; max-width: none; }
+    .pasos { margin-top: 0; }
+    .cierre { margin-top: 0; }
+  }
+  @media (max-width: 759px) {
+    .recorrido { padding: var(--s-8) var(--fino-20) var(--s-7); }
+    .escalera { inset: var(--s-5) var(--s-3) 0; gap: var(--fino-6); }
+  }
+</style>

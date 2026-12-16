@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../content/site.json';
+import Header from '../components/sections/Header.astro';
+import Footer from '../components/sections/Footer.astro';
+import SalaCabecera from '../components/ui/SalaCabecera.astro';
+import Cuaderno from '../components/sections/Cuaderno.astro';
+import Contacto from '../components/sections/Contacto.astro';
+import WhatsFlotante from '../components/ui/WhatsFlotante.astro';
+
+const sala = site.salas.cuaderno;
+---
+
+<Base titulo={sala.titulo} descripcion={sala.descripcion} ruta="/cuaderno">
+  <Header contacto="#contacto" />
+  <main id="contenido">
+    <SalaCabecera nombre={sala.nombre} />
+    <Cuaderno />
+    <Contacto />
+  </main>
+  <Footer />
+  <WhatsFlotante />
+</Base>

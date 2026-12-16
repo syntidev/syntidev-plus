@@ -37,4 +37,9 @@ const href = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(conta
   .flotante circle { fill: var(--sol); }
   .flotante:focus-visible { outline-color: var(--sol); }
   @media (max-width: 759px) { .flotante { display: inline-flex; } }
+  /* Aparece al dejar la primera pantalla, para no tapar la vitrina ni competir con su botón */
+  @supports (animation-timeline: scroll()) {
+    .flotante { animation-name: flotante-llega; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: scroll(root); animation-range-start: var(--flotante-desde); animation-range-end: var(--flotante-hasta); }
+  }
+  @keyframes flotante-llega { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
 </style>

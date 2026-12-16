@@ -2,6 +2,9 @@
 import site from '../../content/site.json';
 import Isotipo from '../ui/Isotipo.astro';
 
+// Dónde abre «Cuéntanos tu caso»: el formulario de la propia página si lo tiene; si no, el de la portada.
+interface Props { contacto?: string }
+const { contacto: destino = '/#contacto' } = Astro.props;
 const { nav, contacto } = site;
 const whatsapp = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`;
 ---
@@ -25,7 +28,7 @@ const whatsapp = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(c
   </details>
   <div class="cab__botones">
     <a class="boton boton--claro cab__secundario" href={whatsapp}>{nav.secundario}</a>
-    <a class="boton boton--noche" href="/#contacto">{nav.cta}</a>
+    <a class="boton boton--noche" href={destino}>{nav.cta}</a>
   </div>
 </header>
 
